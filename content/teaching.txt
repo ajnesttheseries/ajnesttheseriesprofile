@@ -1,0 +1,51 @@
+Software Engineering
+Information System Analysis and Design
+BU STARTUP PROJECT Season 2 and 3
+Computer Programming I (C Programming)
+Computer Programming II (C/C++ and Arduino Programming)
+Computer Programming for Multimedia (Java Programming)
+Engineering Drawing
+Calculus I
+Calculus II
+Calculus III
+Mathematics for Computer Engineering
+Mathematics for Multimedia and Internet System Engineering
+Computer Game Design and Development
+Fundamental Laboratory for Computer Engineering
+Digital System Laboratory I
+Digital System Laboratory II
+Electronics Laboratory I
+Electronics Laboratory II
+Microprocessor Laboratory
+General Physics Laboratory I
+General Physics Laboratory II
+Basic Circuit and Electronics Laboratory
+Data Structures and Algorithms Laboratory (C# and Python)
+Information Technology and the Future World
+Entrepreneurship for Engineers
+The Art of Life
+Digital Systems I
+Basic Visual Computing
+General Physics II
+Information and Service Management
+Probability and Statistics for Engineering, Sciences, and Data Science
+Data Structures and Algorithms for Games
+Advanced Marketing Management (YMBA, NIDA Business School)
+Exploratory Data Analysis and Data Visualization (BADS, NIDA)
+Idea Generation for Entrepreneur
+Object-Oriented Programming Lecture and Laboratory (Java)
+Engineering Drawing and Mechanical Design
+Agile Management with Scrum Framework
+Machine Learning for New Generation of Engineers
+Business Model Canvas in Idea Generation and Seminar of Games and Interactive Media
+Design Thinking for Start-Up of CEO Chula
+Real-Life Data Challenges
+Automation System and Control Laboratory with Factory I/O
+Multimedia Programming with HTML, CSS, JavaScript, Node.js and SQL
+Database Management Systems with SQL Programming
+Business Analytics and Data Visualization
+Artificial Intelligence for Communication Arts
+Business Intelligence
+Excel Data Analyst for Business
+Tableau Prep Builder and Tableau Desktop
+Effective Presentation and Communication with Data

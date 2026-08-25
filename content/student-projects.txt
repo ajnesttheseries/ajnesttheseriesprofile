@@ -1,0 +1,26 @@
+2025|ระบบคัดเลือกผู้สมัครสายอาชีพโปรแกรมเมอร์ด้วย Agentic AI|Agentic AI for Programmer Recruitment|
+2025|ระบบบ่มเพาะทักษะและเลือกเส้นทางอาชีพด้วย Agentic AI|SkillNest: Self-Learning and Career Growth through Agentic AI Empowerment|
+2024|เว็บแอปพลิเคชันสอนการดีดกีตาร์พื้นฐานด้วยปัญญาประดิษฐ์|Web Application for Teaching Basic Guitar with Artificial Intelligence|
+2024|ระบบจัดหาสังคมใหม่ผ่านงานอดิเรก|A System for Providing New Society through Hobbies|
+2023|ระบบผู้ช่วยสอนการเขียนโปรแกรมคอมพิวเตอร์|Computer Programming Tutoring Systems|
+2023|โปรแกรมประยุกต์บนอุปกรณ์เคลื่อนที่สำหรับเลือกเสื้อผ้าให้เหมาะสม|Mobile Applications for Tailored Attire Selection|
+2022|ระบบผู้ช่วยเสมือนสำหรับแนะนำและขายสินค้า|Virtual Assistant for Recommending and Selling Products|
+2022|ระบบให้คำปรึกษาเรื่องความรักโดยใช้กรอบแนวคิดแบบพัฒนาได้|A Love Counselling System using Growth Mindset|
+2021|ระบบสอนการเขียนโปรแกรมส่วนบุคคล|A Personalized Programming Tutoring System|
+2021|ระบบเรียนและทดสอบการเจาะระบบสำหรับความปลอดภัยทางไซเบอร์|Learning and Penetration Testing System for Cybersecurity|
+2020|ระบบฝึกทักษะการฟังคำศัพท์ภาษาอังกฤษด้วยเทคโนโลยีการตรวจจับวัตถุ|An English Vocabulary Tutoring System using Object Detection|
+2020|ระบบการจัดการแผ่นวางอัจฉริยะสำหรับร้านค้าปลีก|Smart Plate Management System for Retail Stores|
+2019|เกมการ์ดวางแผนการลงทุนสู่อิสรภาพทางการเงิน|INVESTOR RACE Investment Planning Card Game for Financial Freedom|
+2019|ระบบการเรียนการเขียนโปรแกรมภาษาไพธอนเบื้องต้น|The Basic Python Programming Learning Systems|
+2018|บีสต๊อก ระบบเรียนรู้และวิเคราะห์หุ้นอย่างเหมาะสมสำหรับนักลงทุน|BeStock Optimizing Learning and Analysis System for Investors|ผ่านเข้ารอบแรก NSC2019 · ทุนสนับสนุน 3,000 บาท
+2018|แชทบอทปลอบโยนสำหรับผู้ป่วยโรคซึมเศร้า|Comforting Chatbot for Patients of Major Depressive Disorder|รางวัลผลงานดี NSC2019 · ทุนสนับสนุน 12,000 บาท
+2017|ระบบสนทนาอัตโนมัติให้คำปรึกษาด้านการเรียน คณะวิศวกรรมศาสตร์ ม.กรุงเทพ|Educational Consultant Chatbot, Case Study: School of Engineering, Bangkok University|
+2016|ระบบตรวจจับท่าทางการนั่งสำหรับโรคออฟฟิศซินโดรม|A Sitting Posture Detection System for Office Syndrome|รางวัลผลงานดี NSC2017 · ทุนสนับสนุน 12,000 บาท
+2016|ระบบวิเคราะห์ทักษะทางสังคมด้านการเขียนภาษาไทยด้วยเหมืองข้อความ|A Soft Skill Analysis System for Thai Language Writing with Text Mining|ผ่านเข้ารอบแรก NSC2017 · ทุนสนับสนุน 3,000 บาท
+2015|ระบบตรวจจับการนั่งเพื่อสุขภาพด้วยการรู้จำท่าทางและอารมณ์บนใบหน้า|A Healthy Sitting Detection System with Posture and Emotional Face Recognition|ผ่านเข้ารอบแรก NSC2016
+2015|เกมฝึกคำศัพท์ภาษาอังกฤษด้วยวิธีรู้จำเสียงพูด|An English Vocabulary Game with Speech Recognition|
+2014|โปรแกรมประยุกต์บนอุปกรณ์เคลื่อนที่เพื่อบริหารจัดการความสุขในชีวิตประจำวัน|A Happy Management in Daily Life on Mobile Application|รางวัลผลงานดี NSC2015 · ทุนสนับสนุน 12,000 บาท
+2014|เกมปฏิรูปการดูแลสุขภาพสำหรับกลุ่มโรคเอ็นซีดี|Health Care Reform Game for NCDs (NCDs Hunter Game)|ผ่านเข้ารอบแรก NSC2015 · ทุนสนับสนุน 3,000 บาท
+2013|การพัฒนาเกมต่อต้านการทุจริตบนอุปกรณ์เคลื่อนที่ "โตไปไม่โกง"|A Development of Game Against Corruption on Mobile Device (Growing Good)|เข้ารอบชิงชนะเลิศ TRUE LAB CONTEST 2014 · ทุนสนับสนุน 30,000 บาท
+2013|โปรแกรมนำทัวร์ผ่านพิกัดที่ตั้งด้วยโลกเสมือนจริง กรณีศึกษา ม.กรุงเทพ|A Mobile Application in Location Based Tour with Augmented Reality for AEC|รางวัลผลงานดี NSC2014 · ทุนสนับสนุน 9,000 บาท
+2012|ระบบสืบค้นข้อมูลภูมิปัญญาชาวบ้านของไทย|Thai Indigenous Knowledge Data Searching System|

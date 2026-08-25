@@ -1,0 +1,993 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NesT Signal Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --ink:#070A12; --ink-2:#0C1120; --surface:#111830; --line:#222D4F; --line-soft:#1A2340;
+  --text:#E9EDF9; --text-2:#A4AECB; --muted:#7E88A6;
+  --amber:#FFB020; --amber-dim:#C4830F; --amber-glow:rgba(255,176,32,.15);
+  --teal:#4FD8C4; --ember:#FF6A4D; --violet:#8E8CFF;
+  --maxw:1220px;
+  --s--1:clamp(.78rem,.76rem + .1vw,.86rem);
+  --s-0:clamp(.97rem,.93rem + .18vw,1.05rem);
+  --s-1:clamp(1.14rem,1.06rem + .34vw,1.32rem);
+  --s-2:clamp(1.42rem,1.25rem + .7vw,1.85rem);
+  --s-3:clamp(1.85rem,1.5rem + 1.5vw,2.8rem);
+  --s-4:clamp(2.5rem,1.7rem + 3.4vw,5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--ink);color:var(--text);
+  font-family:"IBM Plex Sans Thai","Bai Jamjuree",system-ui,sans-serif;font-size:var(--s-0);
+  font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;font-weight:600;line-height:1.16;text-wrap:balance;margin:0}
+p{margin:0} a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:var(--amber);color:var(--ink)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+#field{position:fixed;inset:0;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% -10%,rgba(255,176,32,.10),transparent 55%),
+             radial-gradient(90% 60% at 92% 108%,rgba(79,216,196,.07),transparent 60%),
+             linear-gradient(180deg,rgba(7,10,18,0),rgba(7,10,18,.55) 60%,rgba(7,10,18,.93))}
+.grid-lines{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:88px 88px;mask-image:radial-gradient(120% 90% at 50% 18%,#000 20%,transparent 78%)}
+.page{position:relative;z-index:2}
+
+.wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
+section{padding-block:clamp(4rem,8vw,7.5rem)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:var(--s--1);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--amber);flex:none}
+.sec-head{display:grid;gap:.9rem;margin-bottom:clamp(2rem,4vw,3.2rem);max-width:64ch}
+.sec-head h2{font-size:var(--s-3)}
+.sec-head p{color:var(--text-2);max-width:62ch}
+
+/* topbar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:1rem;
+  padding:.8rem clamp(1rem,3vw,2rem);background:rgba(7,10,18,.55);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .35s,background .35s}
+.topbar.stuck{border-bottom-color:var(--line-soft);background:rgba(7,10,18,.88)}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:"Bai Jamjuree",sans-serif;font-weight:600;white-space:nowrap}
+.sigil{width:33px;height:33px;flex:none;display:grid;place-items:center;border:1px solid var(--amber);
+  color:var(--amber);font-family:"IBM Plex Mono",monospace;font-size:.85rem;background:var(--amber-glow);
+  clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%)}
+.navlinks{display:flex;gap:.15rem;margin-left:auto;flex-wrap:wrap}
+.navlinks a{font-size:var(--s--1);color:var(--text-2);padding:.42rem .62rem;transition:.25s;white-space:nowrap}
+.navlinks a:hover,.navlinks a.on{color:var(--amber);background:var(--amber-glow)}
+.langtoggle{display:flex;border:1px solid var(--line);flex:none;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em}
+.langtoggle button{background:none;border:0;color:var(--muted);padding:.4rem .55rem;cursor:pointer;font:inherit;transition:.2s}
+.langtoggle button.on{background:var(--amber);color:var(--ink)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:.4rem .6rem;cursor:pointer}
+
+.rail{position:fixed;right:clamp(.5rem,1.4vw,1.3rem);top:50%;transform:translateY(-50%);z-index:55;display:grid;gap:.8rem}
+.rail a{display:flex;align-items:center;gap:.55rem;justify-content:flex-end}
+.rail .dot{width:7px;height:7px;border:1px solid var(--muted);transform:rotate(45deg);transition:.3s}
+.rail a.on .dot,.rail a:hover .dot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 12px var(--amber)}
+.rail .tag{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);opacity:0;transform:translateX(6px);transition:.3s;white-space:nowrap}
+.rail a:hover .tag,.rail a.on .tag{opacity:1;transform:none;color:var(--amber)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:6rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;width:100%}
+.hero h1{font-size:var(--s-4);letter-spacing:-.02em;line-height:.98;margin-block:.55rem .1rem;
+  background:linear-gradient(178deg,#FFF 8%,#C7D0EA 52%,#6C769B 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .th-name{font-size:var(--s-1);color:var(--text-2);font-weight:400;letter-spacing:.03em}
+.hero .role-static{margin-top:.7rem;color:var(--text);font-size:var(--s-1);font-weight:400;max-width:46ch}
+.hero .role-static b{color:var(--amber);font-weight:600}
+.roleline{margin-top:1.2rem;font-family:"Bai Jamjuree",sans-serif;font-size:var(--s-2);font-weight:500;
+  color:var(--amber);min-height:1.6em;display:flex;align-items:center}
+.caret{width:2px;height:1.05em;background:var(--amber);animation:blink 1.05s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lede{margin-top:1.3rem;color:var(--text-2);max-width:54ch;font-size:var(--s-1);line-height:1.68}
+.cta-row{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.82rem 1.45rem;
+  font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:var(--s-0);cursor:pointer;
+  border:1px solid var(--amber);color:var(--ink);background:var(--amber);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  transition:transform .2s,box-shadow .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(255,176,32,.6)}
+.btn.ghost{background:transparent;color:var(--amber);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--amber);background:var(--amber-glow);box-shadow:none}
+.btn.sm{padding:.5rem .9rem;font-size:var(--s--1);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+
+.readout{border:1px solid var(--line);padding:1.35rem;position:relative;backdrop-filter:blur(6px);
+  background:linear-gradient(160deg,rgba(22,30,57,.9),rgba(12,17,32,.75))}
+.readout::before,.readout::after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--amber)}
+.readout::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.readout::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.portrait{aspect-ratio:1;display:grid;place-items:center;position:relative;margin-bottom:1.2rem;
+  background:radial-gradient(circle at 50% 42%,rgba(255,176,32,.18),transparent 62%);border:1px dashed var(--line)}
+.portrait .mono-mark{font-family:"Bai Jamjuree",sans-serif;font-size:clamp(3.2rem,9vw,5.2rem);font-weight:700;
+  color:transparent;-webkit-text-stroke:1.5px var(--amber);letter-spacing:-.04em}
+.portrait .ring{position:absolute;inset:14%;border:1px solid rgba(255,176,32,.35);border-radius:50%;animation:spin 22s linear infinite}
+.portrait .ring:nth-child(2){inset:24%;border-style:dashed;animation-duration:34s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait small{position:absolute;bottom:.6rem;font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.16em;color:var(--muted)}
+.readout dl{display:grid;gap:.7rem;margin:0}
+.readout .row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px dotted var(--line);padding-bottom:.5rem}
+.readout dt{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex:none}
+.readout dd{margin:0;font-size:var(--s--1);color:var(--text);text-align:right}
+.status{display:inline-flex;align-items:center;gap:.4rem;color:var(--teal)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 1.8s ease-in-out infinite;font-style:normal}
+@keyframes pulse{50%{opacity:.35}}
+
+.marquee{margin-top:clamp(2.2rem,4.5vw,3.6rem);border-block:1px solid var(--line-soft);overflow:hidden;padding-block:.85rem}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:slide 46s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee span{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.stat{background:var(--ink-2);padding:1.5rem 1.3rem;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--amber);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.stat.seen::after{width:100%}
+.stat b{display:block;font-family:"Bai Jamjuree",sans-serif;font-size:var(--s-3);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{display:block;margin-top:.45rem;font-size:var(--s--1);color:var(--muted)}
+
+/* domains */
+.dom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.05rem}
+.dom{border:1px solid var(--line-soft);padding:1.5rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;
+  background:linear-gradient(165deg,rgba(17,24,48,.85),rgba(9,13,25,.7))}
+.dom:hover{border-color:var(--amber);transform:translateY(-4px)}
+.dom .spot{position:absolute;width:280px;height:280px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle,var(--amber-glow),transparent 70%);transform:translate(-50%,-50%)}
+.dom:hover .spot{opacity:1}
+.dom .idx{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--amber);letter-spacing:.16em}
+.dom h3{font-size:var(--s-1);margin:.6rem 0 .5rem}
+.dom p{color:var(--text-2);font-size:var(--s--1);line-height:1.66}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem}
+.tag-chip{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-2);border:1px solid var(--line);padding:.18rem .45rem}
+
+/* controls */
+.controls{display:grid;gap:.9rem;margin-bottom:1.5rem}
+.searchbar{display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);background:var(--ink-2);padding:.7rem .95rem}
+.searchbar input{flex:1;background:none;border:0;color:var(--text);font:inherit;font-size:var(--s-0);outline:none}
+.searchbar input::placeholder{color:var(--muted)}
+.searchbar .mag{color:var(--amber);font-family:"IBM Plex Mono",monospace}
+.chiprow{display:flex;gap:.4rem;flex-wrap:wrap}
+.chiprow button{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;border:1px solid var(--line);color:var(--text-2);padding:.42rem .8rem;cursor:pointer;transition:.25s}
+.chiprow button:hover{border-color:var(--amber);color:var(--amber)}
+.chiprow button.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.resultline{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.resultline b{color:var(--amber)}
+
+/* training rows */
+.rows{border:1px solid var(--line-soft);max-height:640px;overflow-y:auto}
+.rows::-webkit-scrollbar{width:5px}
+.rows::-webkit-scrollbar-track{background:var(--ink-2)}
+.rows::-webkit-scrollbar-thumb{background:var(--line)}
+.row-i{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:1rem;align-items:start;
+  padding:1rem 1.1rem;border-bottom:1px solid var(--line-soft);transition:background .2s}
+.row-i:last-child{border-bottom:0}
+.row-i:hover{background:var(--surface)}
+.row-i .no{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--amber);padding-top:.2rem}
+.row-i h4{font-size:var(--s-0);font-weight:600;line-height:1.45}
+.row-i p{font-size:var(--s--1);color:var(--text-2);margin-top:.25rem}
+.row-i .side{display:grid;gap:.35rem;justify-items:end;text-align:right;max-width:220px}
+.cl-badge{font-size:.72rem;color:var(--text);border-left:2px solid var(--amber);padding-left:.5rem;line-height:1.35}
+.kchip{font-family:"IBM Plex Mono",monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:.15rem .42rem;border:1px solid currentColor}
+.k-ai{color:var(--amber)} .k-data{color:var(--teal)} .k-excel{color:var(--violet)}
+.k-design{color:var(--ember)} .k-code{color:#7FB3FF} .k-other{color:var(--muted)}
+
+/* client wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:1.4rem}
+.tile{background:var(--ink-2);padding:.95rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;transition:.25s;border-left:2px solid transparent}
+.tile:hover{background:var(--surface)}
+.tile span{font-size:var(--s--1);line-height:1.35}
+.tile b{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--muted);flex:none}
+.s-fin{border-left-color:var(--teal)} .s-edu{border-left-color:var(--amber)}
+.s-mfg{border-left-color:var(--ember)} .s-tech{border-left-color:#7FB3FF}
+.s-gov{border-left-color:var(--violet)} .s-util{border-left-color:#FFD66B}
+.s-health{border-left-color:#6BE3A0} .s-corp{border-left-color:var(--muted)}
+.s-retail{border-left-color:#FF9AC4} .s-tour{border-left-color:#B6E36B}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:2px;margin-right:.4rem;vertical-align:middle;font-style:normal}
+
+/* books */
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(1.4rem,3vw,2.4rem);perspective:1500px}
+.book{display:grid;gap:1rem;justify-items:center;text-align:center}
+.cover3d{width:100%;max-width:200px;aspect-ratio:2/3;position:relative;transform:rotateY(-17deg) rotateX(4deg);
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:20px 24px 56px -22px rgba(0,0,0,.9)}
+.book:hover .cover3d{transform:rotateY(-4deg) rotateX(1deg) translateY(-8px)}
+.cover3d .face{position:absolute;inset:0;padding:1.2rem 1rem;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.13)}
+.cover3d .face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:rgba(0,0,0,.35);border-right:1px solid rgba(255,255,255,.13)}
+.cover3d h3{font-size:.95rem;line-height:1.3;text-align:left;padding-left:.75rem}
+.cover3d .by{font-family:"IBM Plex Mono",monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;text-align:left;padding-left:.75rem;opacity:.8}
+.book .info{display:grid;gap:.35rem;justify-items:center}
+.book .info b{font-size:var(--s-0);font-weight:600;line-height:1.4}
+.book .info span{font-size:var(--s--1);color:var(--muted)}
+.book .price{font-family:"Bai Jamjuree",sans-serif;color:var(--amber);font-size:var(--s-1);font-weight:600}
+.book details{width:100%;text-align:left;border-top:1px solid var(--line-soft);margin-top:.4rem;padding-top:.6rem}
+.book summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);list-style:none}
+.book summary::-webkit-details-marker{display:none}
+.book summary::before{content:"▸ ";}
+.book details[open] summary::before{content:"▾ ";}
+.book ol{margin:.6rem 0 0;padding-left:1.15rem;color:var(--text-2);font-size:var(--s--1);display:grid;gap:.28rem;line-height:1.5}
+.buyrow{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.buy{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--line);padding:.28rem .55rem;color:var(--text-2);transition:.25s}
+.buy:hover{border-color:var(--amber);color:var(--amber)}
+
+/* publications */
+.pubs{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.pub{background:var(--ink-2);padding:1.1rem 1.2rem;display:grid;grid-template-columns:64px minmax(0,1fr);gap:1rem;transition:background .2s}
+.pub:hover{background:var(--surface)}
+.pub .yr{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--amber);letter-spacing:.08em}
+.pub h4{font-size:var(--s-0);font-weight:600;line-height:1.45}
+.pub .au{font-size:var(--s--1);color:var(--text-2);margin-top:.3rem}
+.pub .vn{font-size:var(--s--1);color:var(--muted);margin-top:.15rem;font-style:italic}
+.pub .flags{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
+.award-chip{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);background:var(--amber);padding:.16rem .48rem;font-weight:500}
+
+/* chips grid (teaching) */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.chip-i{background:var(--ink-2);padding:.8rem 1rem;display:flex;gap:.75rem;align-items:baseline;transition:.2s;font-size:var(--s--1)}
+.chip-i:hover{background:var(--surface);color:var(--amber)}
+.chip-i i{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--muted);font-style:normal;flex:none}
+
+/* spark + archive */
+.spark{display:flex;align-items:flex-end;gap:clamp(3px,.6vw,8px);height:110px;border-bottom:1px solid var(--line);margin-bottom:1.5rem;overflow-x:auto}
+.spark button{flex:1 0 22px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;
+  justify-content:flex-end;align-items:center;gap:.4rem;height:100%;font:inherit;color:var(--muted);position:relative}
+.spark .bar{width:100%;background:linear-gradient(180deg,var(--amber-dim),rgba(255,176,32,.22));
+  border-top:2px solid var(--amber-dim);transition:.25s}
+.spark button:hover .bar,.spark button.on .bar{background:linear-gradient(180deg,var(--amber),var(--amber-glow));border-top-color:var(--amber)}
+.spark .yl{font-family:"IBM Plex Mono",monospace;font-size:.6rem;transition:color .25s}
+.spark button:hover .yl,.spark button.on .yl{color:var(--amber)}
+.spark .cnt{position:absolute;top:-.1rem;font-family:"IBM Plex Mono",monospace;font-size:.6rem;color:var(--amber);opacity:0;transition:.2s}
+.spark button:hover .cnt,.spark button.on .cnt{opacity:1}
+.arc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.arc{background:var(--ink-2);padding:1.2rem;display:grid;gap:.45rem;align-content:start;transition:.2s}
+.arc:hover{background:var(--surface)}
+.arc .yr{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;color:var(--amber)}
+.arc h3{font-size:var(--s-0);font-weight:600;line-height:1.42}
+.arc .en{font-size:var(--s--1);color:var(--text-2);font-style:italic}
+.arc .aw{margin-top:.3rem;font-size:var(--s--1);color:var(--amber);display:flex;gap:.4rem;align-items:baseline}
+.arc .aw::before{content:"★";flex:none}
+
+/* education + certs */
+.two-col{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.edu{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.edu-i{background:var(--ink-2);padding:1.3rem;display:grid;gap:.35rem}
+.edu-i .deg{font-family:"Bai Jamjuree",sans-serif;font-size:var(--s-1);font-weight:600;color:var(--text)}
+.edu-i .inst{font-size:var(--s--1);color:var(--text-2)}
+.edu-i .note{font-size:var(--s--1);color:var(--muted);border-left:2px solid var(--line);padding-left:.7rem;margin-top:.4rem}
+.edu-i .hon{justify-self:start;margin-top:.3rem}
+.certlist{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);max-height:520px;overflow-y:auto}
+.certlist::-webkit-scrollbar{width:5px}
+.certlist::-webkit-scrollbar-track{background:var(--ink-2)}
+.certlist::-webkit-scrollbar-thumb{background:var(--line)}
+.cert{background:var(--ink-2);padding:.8rem 1rem;display:grid;gap:.15rem}
+.cert b{font-size:var(--s--1);font-weight:500}
+.cert span{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.08em;color:var(--muted)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+form{display:grid;gap:.95rem}
+.field{display:grid;gap:.35rem}
+label{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+input,textarea,select{background:var(--ink-2);border:1px solid var(--line);color:var(--text);padding:.7rem .85rem;
+  font:inherit;font-size:var(--s--1);border-radius:0;transition:border-color .25s}
+input:focus,textarea:focus,select:focus{border-color:var(--amber);outline:none}
+textarea{resize:vertical;min-height:110px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.95rem}
+.formnote{font-size:var(--s--1);color:var(--muted)}
+.channels{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.chan{background:var(--ink-2);padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;transition:.25s}
+.chan:hover{background:var(--surface);color:var(--amber)}
+.chan .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex:none}
+.callout{border:1px solid var(--amber);background:var(--amber-glow);padding:1.2rem;margin-top:1.1rem;display:grid;gap:.45rem}
+.callout b{font-family:"Bai Jamjuree",sans-serif;color:var(--amber)}
+.callout p{font-size:var(--s--1);color:var(--text-2)}
+
+footer{border-top:1px solid var(--line-soft);padding-block:2.2rem;color:var(--muted);font-size:var(--s--1)}
+.foot-grid{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.seen{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero-grid,.contact-grid,.two-col{grid-template-columns:1fr}
+  .hero{padding-top:6.5rem;min-height:auto;padding-bottom:3rem}
+  .rail{display:none}
+  .navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(7,10,18,.98);border-bottom:1px solid var(--line);padding:.5rem}
+  .navlinks.open{display:flex}
+  .burger{display:block;margin-left:auto;order:3}
+  .langtoggle{order:2}
+}
+@media (max-width:620px){
+  .two{grid-template-columns:1fr}
+  .row-i{grid-template-columns:38px minmax(0,1fr)}
+  .row-i .side{grid-column:1/-1;justify-items:start;text-align:left;max-width:none;flex-direction:row}
+  .pub{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head><body><canvas id="field" aria-hidden="true"></canvas>
+<div class="grid-lines" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top"><span class="sigil">N</span>NesT<span style="color:var(--amber)">.</span>the Series</a>
+  <nav class="navlinks" id="navlinks">
+    <a href="#expertise" data-th="ความเชี่ยวชาญ" data-en="Expertise">ความเชี่ยวชาญ</a>
+    <a href="#record" data-th="บันทึกการอบรม" data-en="Track record">บันทึกการอบรม</a>
+    <a href="#books" data-th="หนังสือ" data-en="Books">หนังสือ</a>
+    <a href="#research" data-th="ผลงานตีพิมพ์" data-en="Publications">ผลงานตีพิมพ์</a>
+    <a href="#teaching" data-th="รายวิชา" data-en="Teaching">รายวิชา</a>
+    <a href="#studio" data-th="ผลงานนักศึกษา" data-en="Student work">ผลงานนักศึกษา</a>
+    <a href="#credentials" data-th="การศึกษา" data-en="Credentials">การศึกษา</a>
+    <a href="#book-me" data-th="ติดต่อจ้างงาน" data-en="Book me">ติดต่อจ้างงาน</a>
+  </nav>
+  <div class="langtoggle" role="group" aria-label="Language">
+    <button type="button" data-lang="th" class="on">TH</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">≡</button>
+</header>
+
+<nav class="rail" aria-label="Section progress">
+  <a href="#top"><span class="tag">Intro</span><span class="dot"></span></a>
+  <a href="#expertise"><span class="tag">Expertise</span><span class="dot"></span></a>
+  <a href="#record"><span class="tag">Record</span><span class="dot"></span></a>
+  <a href="#books"><span class="tag">Books</span><span class="dot"></span></a>
+  <a href="#research"><span class="tag">Research</span><span class="dot"></span></a>
+  <a href="#teaching"><span class="tag">Teaching</span><span class="dot"></span></a>
+  <a href="#studio"><span class="tag">Student work</span><span class="dot"></span></a>
+  <a href="#credentials"><span class="tag">Credentials</span><span class="dot"></span></a>
+  <a href="#book-me"><span class="tag">Contact</span><span class="dot"></span></a>
+</nav>
+
+<div class="page">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Corporate AI Trainer · Engineering Educator · Author</p>
+        <p class="th-name">ทศพล บ้านคลองสี่ · Todsapon Banklongsi</p>
+        <h1>Aj. NesT<br>the Series</h1>
+        <p class="role-static"
+           data-th="หัวหน้าภาควิชาวิศวกรรมระบบอัจฉริยะและนวัตกรรมดิจิทัล คณะวิศวกรรมศาสตร์ <b>มหาวิทยาลัยกรุงเทพ</b>"
+           data-en="Head of Department, Intelligent Systems and Digital Innovation Engineering, School of Engineering, <b>Bangkok University</b>"></p>
+        <div class="roleline"><span id="role"></span><span class="caret" aria-hidden="true"></span></div>
+        <p class="lede"
+           data-th="119 หลักสูตรอบรมองค์กร ให้กับธนาคารแห่งประเทศไทย การไฟฟ้านครหลวง SCG True Cisco AIG Isuzu และอีกกว่า 50 องค์กร — ผมออกแบบการเรียนรู้จากบริบทงานจริงของคุณ ไม่ใช่สไลด์ทฤษฎีสำเร็จรูป"
+           data-en="119 in-house programs delivered to the Bank of Thailand, MEA, SCG, True, Cisco, AIG, Isuzu and 50+ other organizations — built from your real work context, not off-the-shelf theory decks.">
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#book-me" data-th="จ้างเป็นวิทยากร →" data-en="Book me to speak →">จ้างเป็นวิทยากร →</a>
+          <a class="btn ghost" href="#record" data-th="ดูบันทึกการอบรม 119 หลักสูตร" data-en="See all 119 programs">ดูบันทึกการอบรม 119 หลักสูตร</a>
+        </div>
+      </div>
+
+      <aside class="readout" aria-label="Profile summary">
+        <div class="portrait">
+          <span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+          <span class="mono-mark">N</span>
+          <small data-th="ใส่รูปจริงตรงนี้" data-en="portrait slot">ใส่รูปจริงตรงนี้</small>
+        </div>
+        <dl>
+          <div class="row"><dt>Status</dt><dd><span class="status"><i></i><span data-th="เปิดรับงานบรรยาย" data-en="Open for bookings">เปิดรับงานบรรยาย</span></span></dd></div>
+          <div class="row"><dt>Role</dt><dd data-th="หัวหน้าภาควิชา · ม.กรุงเทพ" data-en="Head of Dept · Bangkok University">หัวหน้าภาควิชา · ม.กรุงเทพ</dd></div>
+          <div class="row"><dt>Degrees</dt><dd>Ph.D. Cand. · M.Eng (CU) · B.Eng (Hons)</dd></div>
+          <div class="row"><dt>Language</dt><dd>ไทย / English</dd></div>
+          <div class="row" style="border:0;padding:0"><dt>Platform</dt><dd>GlurGeek.com</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="marquee" aria-label="Selected clients">
+      <div class="marquee-track" id="mq"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-label="Impact">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b data-count="119">0</b><span data-th="หลักสูตรอบรมองค์กร" data-en="In-house programs">หลักสูตรอบรมองค์กร</span></div>
+      <div class="stat"><b data-count="50" data-suffix="+">0</b><span data-th="องค์กรที่ร่วมงาน" data-en="Organizations served">องค์กรที่ร่วมงาน</span></div>
+      <div class="stat"><b data-count="51">0</b><span data-th="รายวิชาที่เคยสอน" data-en="University courses taught">รายวิชาที่เคยสอน</span></div>
+      <div class="stat"><b data-count="25">0</b><span data-th="ผลงานตีพิมพ์" data-en="Publications">ผลงานตีพิมพ์</span></div>
+      <div class="stat"><b data-count="4">0</b><span data-th="หนังสือที่เขียน" data-en="Books authored">หนังสือที่เขียน</span></div>
+      <div class="stat"><b data-count="18" data-suffix="+">0</b><span data-th="ปีในการสอน (ตั้งแต่ 2007)" data-en="Years teaching (since 2007)">ปีในการสอน (ตั้งแต่ 2007)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">01 — Domains</p>
+      <h2 data-th="ความเชี่ยวชาญที่องค์กรจ้างผมไปทำ" data-en="What organizations hire me for">ความเชี่ยวชาญที่องค์กรจ้างผมไปทำ</h2>
+      <p data-th="จุดแข็งของผมคือการอยู่ตรงจุดตัดของสามโลก — วิศวกรรมคอมพิวเตอร์ ข้อมูลและการวิเคราะห์ และการออกแบบการเรียนรู้ เนื้อหาจึงลึกพอสำหรับทีมเทคนิค แต่ยังสื่อสารได้กับผู้บริหาร"
+         data-en="My edge is sitting where three worlds meet — computer engineering, data and analytics, and learning design. Deep enough for technical teams, clear enough for the boardroom.">
+      </p>
+    </div>
+    <div class="dom-grid" id="domains"></div>
+  </div>
+</section>
+
+<section id="record">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">02 — Track record</p>
+      <h2 data-th="บันทึกการอบรมองค์กร ครบทั้ง 119 หลักสูตร" data-en="Every one of 119 in-house programs">บันทึกการอบรมองค์กร ครบทั้ง 119 หลักสูตร</h2>
+      <p data-th="ไม่ใช่รายการที่คัดมาโชว์ แต่คือบันทึกทั้งหมดที่ค้นได้ พิมพ์ชื่อองค์กรหรือหัวข้อที่สนใจเพื่อดูว่าผมเคยทำงานกับบริบทแบบเดียวกับคุณมาแล้วหรือยัง"
+         data-en="Not a curated highlight reel — the complete, searchable record. Type an organization or a topic to see whether I've already worked in a context like yours.">
+      </p>
+    </div>
+    <div class="controls rv">
+      <div class="searchbar">
+        <span class="mag" aria-hidden="true">⌕</span>
+        <input id="q" type="search" autocomplete="off"
+          data-th-ph="ค้นหา เช่น ธนาคารแห่งประเทศไทย, Tableau, HR, Copilot, Prompt…"
+          data-en-ph="Search e.g. Bank of Thailand, Tableau, HR, Copilot, Prompt…">
+      </div>
+      <div class="chiprow" id="catrow"></div>
+      <div class="chiprow" id="secrow"></div>
+      <p class="resultline" id="resline"></p>
+    </div>
+    <div class="rows rv" id="trainRows"></div>
+
+    <div class="sec-head rv" style="margin-top:clamp(3rem,6vw,5rem)">
+      <p class="eyebrow">02b — Client wall</p>
+      <h2 data-th="องค์กรที่เคยร่วมงาน" data-en="Organizations I've worked with">องค์กรที่เคยร่วมงาน</h2>
+      <p data-th="ตัวเลขคือจำนวนครั้งที่กลับไปสอนซ้ำ — การถูกเชิญกลับคือคำรับรองที่ดีที่สุด" data-en="The number is how many times they invited me back. Repeat bookings are the strongest reference there is.">
+      </p>
+    </div>
+    <div class="wall rv" id="wall"></div>
+    <p class="legend rv" id="legend"></p>
+  </div>
+</section>
+
+<section id="books">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">03 — Published books</p>
+      <h2 data-th="หนังสือที่วางแผงทั่วประเทศ" data-en="Books on shelves nationwide">หนังสือที่วางแผงทั่วประเทศ</h2>
+      <p data-th="มีจำหน่ายที่ SE-ED Book, B2S, ร้านนายอินทร์, Kinokuniya, ศูนย์หนังสือจุฬาฯ และช่องทางออนไลน์" data-en="Available at SE-ED, B2S, Naiin, Kinokuniya, Chula Book Centre, and online.">
+      </p>
+    </div>
+    <div class="shelf rv" id="shelf"></div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">04 — Peer-reviewed work</p>
+      <h2 data-th="ผลงานตีพิมพ์ 25 เรื่อง (2008–2025)" data-en="25 publications (2008–2025)">ผลงานตีพิมพ์ 25 เรื่อง (2008–2025)</h2>
+      <p data-th="รวมรางวัล Best Paper Award 2 รางวัล — งานวิจัยคือเหตุผลที่เนื้อหาในห้องอบรมไม่ใช่แค่ความเห็น แต่มีฐานทางวิชาการรองรับ"
+         data-en="Including two Best Paper Awards. Research is why what I teach isn't opinion — it has an evidence base.">
+      </p>
+    </div>
+    <div class="chiprow rv" id="pubfilter" style="margin-bottom:1.2rem"></div>
+    <div class="pubs rv" id="pubList"></div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">05 — Classroom range</p>
+      <h2 data-th="51 รายวิชาที่เคยสอน ตั้งแต่ปี 2007" data-en="51 university courses taught since 2007">51 รายวิชาที่เคยสอน ตั้งแต่ปี 2007</h2>
+      <p data-th="ตั้งแต่แคลคูลัส วงจรดิจิทัล ไปจนถึง Machine Learning และ Business Intelligence — ความกว้างนี้คือเหตุผลที่ผมเชื่อมเรื่องเทคนิคกับเรื่องธุรกิจให้เห็นภาพเดียวกันได้"
+         data-en="From calculus and digital circuits to machine learning and business intelligence. That range is why I can connect the technical and the commercial in one picture.">
+      </p>
+    </div>
+    <div class="chips rv" id="teachGrid"></div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">06 — Student projects &amp; awards</p>
+      <h2 data-th="ผลงานนักศึกษาที่ผมเป็นที่ปรึกษา" data-en="Student projects I supervised">ผลงานนักศึกษาที่ผมเป็นที่ปรึกษา</h2>
+      <p data-th="แท่งกราฟคือจำนวนโปรเจกต์แต่ละปี คลิกเพื่อดูรายการ — หลายชิ้นได้รางวัลระดับชาติ NSC และ TRUE LAB CONTEST"
+         data-en="Each bar is one year's projects — click to open. Several won national NSC and TRUE LAB awards.">
+      </p>
+    </div>
+    <div class="spark rv" id="spark" role="group" aria-label="Select year"></div>
+    <div class="arc-grid rv" id="arcGrid"></div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">07 — Credentials</p>
+      <h2 data-th="การศึกษาและการอบรมเพิ่มเติม" data-en="Education &amp; continuing training">การศึกษาและการอบรมเพิ่มเติม</h2>
+    </div>
+    <div class="two-col rv">
+      <div>
+        <p class="resultline" style="margin-bottom:.9rem" data-th="การศึกษา" data-en="Education">การศึกษา</p>
+        <div class="edu" id="eduList"></div>
+      </div>
+      <div>
+        <p class="resultline" style="margin-bottom:.9rem"><span data-th="ประกาศนียบัตรและการอบรม" data-en="Certificates &amp; training">ประกาศนียบัตรและการอบรม</span> · <b id="certN"></b></p>
+        <div class="certlist" id="certList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book-me">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">08 — Book me</p>
+      <h2 data-th="คุยเรื่องหลักสูตรขององค์กรคุณ" data-en="Let's design your program">คุยเรื่องหลักสูตรขององค์กรคุณ</h2>
+      <p data-th="ส่งรายละเอียดคร่าว ๆ มา ผมจะตอบกลับพร้อมโครงหลักสูตรที่ปรับให้ตรงบริบทของคุณและใบเสนอราคา"
+         data-en="Send a few details and you'll get a tailored outline and a quote.">
+      </p>
+    </div>
+    <div class="contact-grid rv">
+      <form id="bookForm" novalidate>
+        <div class="two">
+          <div class="field"><label for="f-name" data-th="ชื่อผู้ติดต่อ" data-en="Your name">ชื่อผู้ติดต่อ</label><input id="f-name" required></div>
+          <div class="field"><label for="f-org" data-th="องค์กร" data-en="Organization">องค์กร</label><input id="f-org"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="f-mail" data-th="อีเมล" data-en="Email">อีเมล</label><input id="f-mail" type="email" required></div>
+          <div class="field"><label for="f-date" data-th="วันที่ต้องการ" data-en="Preferred date">วันที่ต้องการ</label><input id="f-date" type="date"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="f-type" data-th="รูปแบบงาน" data-en="Format">รูปแบบงาน</label>
+            <select id="f-type">
+              <option>Keynote (1–2 ชม.)</option><option>Half-day workshop</option><option>Full-day workshop</option>
+              <option>หลักสูตร in-house หลายวัน</option><option>Hackathon / Mentoring</option><option>ที่ปรึกษา / Consulting</option>
+            </select></div>
+          <div class="field"><label for="f-size" data-th="จำนวนผู้เข้าร่วม" data-en="Audience size">จำนวนผู้เข้าร่วม</label><input id="f-size" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="f-msg" data-th="โจทย์ที่อยากให้ช่วย" data-en="What do you need?">โจทย์ที่อยากให้ช่วย</label><textarea id="f-msg"></textarea></div>
+        <button class="btn" type="submit" data-th="ส่งคำขอ →" data-en="Send request →">ส่งคำขอ →</button>
+        <p class="formnote" id="formnote" role="status"
+           data-th="ต้นแบบนี้ยังไม่ได้ต่อระบบส่งเมล — ในเว็บจริงคำขอจะเข้ากล่องข้อความหน้าแอดมินและส่งอีเมลแจ้งเตือนทันที"
+           data-en="This prototype has no mail backend yet — the live site saves it to your admin inbox and emails you."></p>
+      </form>
+      <div>
+        <div class="channels">
+          <a class="chan" href="mailto:todsapon.b@bu.ac.th"><span class="k">Work email</span><span>todsapon.b@bu.ac.th</span></a>
+          <a class="chan" href="mailto:ajnesttheseries@gmail.com"><span class="k">Direct email</span><span>ajnesttheseries@gmail.com</span></a>
+          <a class="chan" href="https://www.youtube.com/ajnesttheseries" target="_blank" rel="noopener"><span class="k">YouTube</span><span>@ajnesttheseries</span></a>
+          <a class="chan" href="https://www.facebook.com/ajnesttheseries/" target="_blank" rel="noopener"><span class="k">Facebook</span><span>Aj. NesT the Series</span></a>
+          <a class="chan" href="https://www.instagram.com/ajnesttheseries/" target="_blank" rel="noopener"><span class="k">Instagram</span><span>@ajnesttheseries</span></a>
+          <a class="chan" href="http://www.glurgeek.com/" target="_blank" rel="noopener"><span class="k">Community</span><span>GlurGeek.com</span></a>
+          <div class="chan"><span class="k">Office</span><span data-th="คณะวิศวกรรมศาสตร์ มหาวิทยาลัยกรุงเทพ" data-en="School of Engineering, Bangkok University">คณะวิศวกรรมศาสตร์ มหาวิทยาลัยกรุงเทพ</span></div>
+        </div>
+        <div class="callout">
+          <b data-th="รูปแบบงานที่ทำบ่อยที่สุด" data-en="How engagements usually run">รูปแบบงานที่ทำบ่อยที่สุด</b>
+          <p data-th="คุยโจทย์กับ HR/ผู้บริหาร → ออกแบบหลักสูตรและเคสจากงานจริงของทีม → เวิร์กชอปลงมือทำ (มี Hackathon ได้) → ส่งมอบชุด prompt / dashboard / template ที่ทีมใช้ต่อได้ทันที"
+             data-en="Scope with HR or leadership → build the curriculum and cases from the team's real work → hands-on workshop (hackathon optional) → hand over prompts, dashboards and templates the team keeps using.">
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <span>© <span id="yr"></span> Todsapon Banklongsi · Aj. NesT the Series · GlurGeek.com</span>
+    <span class="mono" style="font-size:.66rem;letter-spacing:.14em;text-transform:uppercase">Design prototype · editable via admin panel</span>
+  </div>
+</footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const TRAINING = [{"n": 119, "t": "AI & Digital Transformation with Microsoft Copilot for Work ปลดล็อกศักยภาพการทำงานด้วย MS Copilot", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน MS Copilot เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงานฝ่าย Sales และ Supply Chain บริษัท Motul (Thailand) จำกัด", "c": "Motul (Thailand)", "s": "mfg", "k": "ai"}, {"n": 118, "t": "AI for Managers: Equipping the Modern Manager with AI ติดอาวุธผู้จัดการยุคใหม่ด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI Workflow Redesign และ AI Governance ให้กับกลุ่มผู้จัดการฝ่าย บริษัท Innovex Holdings จำกัด", "c": "Innovex Holdings", "s": "tech", "k": "ai"}, {"n": 117, "t": "AI & Digital Transformation with Microsoft Copilot for Work ปลดล็อกศักยภาพการทำงานด้วย MS Copilot", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน MS Copilot เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงานฝ่าย Finance, Marketing, Product, Technical, HR และ Admin บริษัท Motul (Thailand) จำกัด", "c": "Motul (Thailand)", "s": "mfg", "k": "ai"}, {"n": 116, "t": "AI for Executives: Empowering the Modern Executive with AI ยกระดับการบริหารองค์กรยุคใหม่ด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI Transformation และ AI Governance ให้กับผู้บริหารระดับสูง C-Levels บริษัท Innovex Holdings จำกัด", "c": "Innovex Holdings", "s": "tech", "k": "ai"}, {"n": 115, "t": "AI-Powered Productivity ปลดล็อกศักยภาพการทำงานด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับผู้บริหารพนักงาน บริษัท EPE Packaging (Thailand) จำกัด", "c": "EPE Packaging (Thailand)", "s": "mfg", "k": "ai"}, {"n": 114, "t": "Working with AI Agents ทักษะใหม่ของการทำงานแห่งอนาคต", "d": "วิทยากรบรรยายความรู้รูปแบบออนไลน์ เรื่อง การนำเทคโนโลยี AI Agents มาประยุกต์ใช้ในการทำงานให้กับองค์กรชั้นนำต่าง ๆ", "c": "องค์กรชั้นนำต่าง ๆ", "s": "corp", "k": "ai"}, {"n": 113, "t": "Intelligent HR Transformation Preparing for the AI Era", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้านทรัพยากรบุคคล ให้กับพนักงานฝ่าย HR การไฟฟ้านครหลวง MEA", "c": "การไฟฟ้านครหลวง (MEA)", "s": "util", "k": "ai"}, {"n": 112, "t": "AI & Automation for Everyone ปลดล็อกศักยภาพการทำงานด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับพนักงาน บริษัท บุญถาวร รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)", "c": "บุญถาวร รีเทล คอร์ปอเรชั่น", "s": "retail", "k": "ai"}, {"n": 111, "t": "AI-Powered Productivity ปลดล็อกศักยภาพการทำงานด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับพนักงาน บริษัท SCG Chemical จำกัด (มหาชน)", "c": "SCG Chemicals", "s": "mfg", "k": "ai"}, {"n": 110, "t": "AI & Digital Transformation for Work ปลดล็อกศักยภาพการทำงานด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับผู้บริหารและพนักงาน บริษัท Loxley จำกัด (มหาชน)", "c": "Loxley", "s": "tech", "k": "ai"}, {"n": 109, "t": "AI for Executives for Family Business", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพการทำงาน ให้กับผู้บริหารธุรกิจครอบครัว ในหลักสูตร IMFAM By HOWE : Integrated Management Of Family Business รุ่นที่ 6", "c": "IMFAM by HOWE", "s": "corp", "k": "ai"}, {"n": 108, "t": "Tableau Basics Workshop for Data Analysts", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 107, "t": "AI ในระบบสุขภาพ", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับบุคลากรทางการแพทย์ โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร", "c": "สำนักการแพทย์ กรุงเทพมหานคร", "s": "health", "k": "ai"}, {"n": 106, "t": "เริ่มใช้ AI แบบง่าย ๆ แต่เวิร์กมาก", "d": "วิทยากรบรรยายออนไลน์เรื่องการรู้เท่าทันการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและคืนความสุขในการทำงานให้กับพนักงานองค์กรต่าง ๆ", "c": "องค์กรชั้นนำต่าง ๆ", "s": "corp", "k": "ai"}, {"n": 105, "t": "Smart Excel for Modern Business เจาะลึกเทคนิคการใช้ Excel เพื่อวิเคราะห์ข้อมูลธุรกิจสมัยใหม่", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Microsoft Excel เพื่อบริหารจัดการโครงสร้างข้อมูล สร้างระบบค้นหาและวิเคราะห์ข้อมูลทางธุรกิจ ให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)", "c": "AIG ประกันภัย (ประเทศไทย)", "s": "fin", "k": "excel"}, {"n": 104, "t": "AI Application in Supply Chain and Manufacturing", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI และเทคนิค Prompt Engineering สำหรับงานการจัดการห่วงโซ่อุปทานและการปฏิบัติการ ให้กับทีมวิศวกร บริษัท Cisco Systems (Thailand) จำกัด", "c": "Cisco Systems (Thailand)", "s": "tech", "k": "ai"}, {"n": 103, "t": "Tableau Basics Workshop for Data Analysts", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 102, "t": "AI-Powered Productivity Hacking ปลดล็อกศักยภาพการบริหารสู่การเป็นผู้นำยุค AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการบริหารงานยุคใหม่ให้กับผู้บริหาร Directors การไฟฟ้านครหลวง MEA", "c": "การไฟฟ้านครหลวง (MEA)", "s": "util", "k": "ai"}, {"n": 101, "t": "AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR องค์การเภสัชกรรม GPO", "c": "องค์การเภสัชกรรม (GPO)", "s": "health", "k": "ai"}, {"n": 100, "t": "Tableau Advanced Workshop for Data Experts", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นสูง สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 99, "t": "AI for PR and Creative Content Creator หลักสูตรการพัฒนาศักยภาพการสื่อสารองค์กรยุคดิจิทัล", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อการประชาสัมพันธ์และสร้างสื่อมัลติมีเดียเชิงสร้างสรรค์ให้กับฝ่ายสื่อสารองค์กร มหาวิทยาลัยราชภัฏสวนสุนันทา", "c": "ม.ราชภัฏสวนสุนันทา", "s": "edu", "k": "ai"}, {"n": 98, "t": "Excel Essentials for Modern Business Productivity ปูพื้นฐานงาน Excel เพื่อการทำงานธุรกิจสมัยใหม่", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Microsoft Excel เพื่อการทำงานธุรกิจสมัยใหม่ให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)", "c": "AIG ประกันภัย (ประเทศไทย)", "s": "fin", "k": "excel"}, {"n": 97, "t": "Smart Selling with AI Prompt Engineering & Hackathon ปลดล็อกศักยภาพงานขายด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)", "c": "AIG ประกันภัย (ประเทศไทย)", "s": "fin", "k": "ai"}, {"n": 96, "t": "AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR การไฟฟ้านครหลวง MEA", "c": "การไฟฟ้านครหลวง (MEA)", "s": "util", "k": "ai"}, {"n": 95, "t": "AI-Powered Prototyping สร้างต้นแบบธุรกิจด้วยเครื่องมือ AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI ให้กับทีมพัฒนานวัตกรรม การประปาส่วนภูมิภาค PWA", "c": "การประปาส่วนภูมิภาค (PWA)", "s": "util", "k": "ai"}, {"n": 94, "t": "AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI", "d": "วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR การประปานครหลวง MWA", "c": "การประปานครหลวง (MWA)", "s": "util", "k": "ai"}, {"n": 93, "t": "Smart Engineering with GenAI & Prompting Techniques on Supply Chain", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI และเทคนิค Prompt Engineering ให้กับทีมวิศวกร บริษัท Cisco Systems (Thailand) จำกัด", "c": "Cisco Systems (Thailand)", "s": "tech", "k": "ai"}, {"n": 92, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 8", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ให้กับเจ้าของธุรกิจ นักศึกษา อาจารย์ นักวิชาการ และบุคคลทั่วไป จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 91, "t": "Tableau Workshop for Data Analysts", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 90, "t": "Generative AI for Productivity for Workplace", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI for Productivity เพิ่มประสิทธิภาพในการทำงานสำหรับองค์กร ให้กับผู้บริหาร พนักงาน บริษัท Computer Union จำกัด", "c": "Computer Union", "s": "tech", "k": "ai"}, {"n": 89, "t": "Unlock Your Potential with Gemini รุ่นที่ 2", "d": "วิทยากรอบรมเชิงปฏิบัติการสอนการใช้งาน Gemini เพิ่ม Productivity ในการทำงานให้กับพนักงานบริษัท Tri Petch Isuzu Sales จำกัด", "c": "Tri Petch Isuzu Sales", "s": "mfg", "k": "ai"}, {"n": 88, "t": "AI for Productivity Boost รุ่นที่ 2", "d": "วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Isuzu Motors (Thailand) จำกัด", "c": "Isuzu Motors (Thailand)", "s": "mfg", "k": "ai"}, {"n": 87, "t": "AI for Productivity Boost รุ่นที่ 1", "d": "วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Isuzu Motors (Thailand) จำกัด", "c": "Isuzu Motors (Thailand)", "s": "mfg", "k": "ai"}, {"n": 86, "t": "AI for Workplace", "d": "วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Innovex Holdings จำกัด", "c": "Innovex Holdings", "s": "tech", "k": "ai"}, {"n": 85, "t": "Unlock Your Potential with Gemini รุ่นที่ 1", "d": "วิทยากรอบรมเชิงปฏิบัติการสอนการใช้งาน Gemini เพิ่ม Productivity ในการทำงานให้กับพนักงานบริษัท Tri Petch Isuzu Sales จำกัด", "c": "Tri Petch Isuzu Sales", "s": "mfg", "k": "ai"}, {"n": 84, "t": "AI Prompt Engineering for Professional", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI เพื่อเพิ่มประสิทธิภาพในการทำงาน ให้กับแพทย์ พยาบาล และบุคลากรทางการแพทย์ จัดโดยสำนักการแพทย์ กรุงเทพมหานคร", "c": "สำนักการแพทย์ กรุงเทพมหานคร", "s": "health", "k": "ai"}, {"n": 83, "t": "AI Prompt Engineering", "d": "วิทยากรอบรมเชิงปฏิบัติการสอนการใช้ Software สั่งงาน LLM ด้วยเทคนิค Prompt Engineering ให้กับหัวหน้าและพนักงานการไฟฟ้านครหลวง MEA ร่วมกับบริษัท MFEC จำกัด (มหาชน)", "c": "การไฟฟ้านครหลวง (MEA)", "s": "util", "k": "ai"}, {"n": 82, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 7", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 81, "t": "Tableau Basics Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 80, "t": "Generative AI for Productivity สำหรับคนทำงานในองค์กร รุ่นที่ 1", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI for Productivity ให้กับผู้บริหาร พนักงาน บริษัท Computer Union จำกัด", "c": "Computer Union", "s": "tech", "k": "ai"}, {"n": 79, "t": "Tableau Basics Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 78, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 6", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 77, "t": "AI Prompt Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการเขียน Prompt สั่งงาน AI เพิ่ม Productivity ให้กับอาจารย์ฝ่ายวิชาการ ฝ่ายสนับสนุนวิชาการ และนักเรียนทุน ของมหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 76, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 5", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 75, "t": "Canva AI สร้างงาน Presentation ด้วยเอไอให้สุดปัง", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Canva AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)", "c": "TK Park (OKMD)", "s": "gov", "k": "ai"}, {"n": 74, "t": "Tableau Basics Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 73, "t": "Knowledge Management for Project Development", "d": "วิทยากรเสวนาเรื่อง Knowledge Management และกรรมการตัดสินการประกวดการแลกเปลี่ยนเรียนรู้แนวปฏิบัติที่ดี VRU KM Day 2025", "c": "ม.ราชภัฏวไลยอลงกรณ์", "s": "edu", "k": "design"}, {"n": 72, "t": "Tableau Advanced Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 71, "t": "AI101 Battle of Screens สื่อไทยจะอยู่รอดอย่างไรในยุค AI DISRUPTION", "d": "วิทยากรอบรมการใช้งาน AI101 ให้กับนักศึกษา อาจารย์ นักข่าว บรรณาธิการ จัดโดยคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 70, "t": "การใช้ Generative AI สร้างรูปภาพวิดีโอและเสียงสำหรับงาน Multimedia", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)", "c": "TK Park (OKMD)", "s": "gov", "k": "ai"}, {"n": 69, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 4", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 68, "t": "AI Technology for Event Production and MICE Management", "d": "วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์สำหรับการผลิตอีเว้นท์และการจัดการธุรกิจไมซ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 67, "t": "การใช้งานโปรแกรม Miro Workshop for Brainstorming and UX/UI Design", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้โปรแกรม Miro ให้กับนักวิชาการ ขององค์การพิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ National Science Museum", "c": "อพวช. (NSM)", "s": "gov", "k": "ai"}, {"n": 66, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 3", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 65, "t": "เปิดโลก AI เสริมอาวุธการท่องเที่ยว", "d": "วิทยากรอบรมเรื่องการใช้งาน Generative AI สำหรับธุรกิจท่องเที่ยว จัดโดยสมาคมธุรกิจท่องเที่ยวภายในประเทศ (สทน.)", "c": "สมาคมธุรกิจท่องเที่ยวภายในประเทศ", "s": "tour", "k": "ai"}, {"n": 64, "t": "การใช้ Generative AI สร้างสรรค์ไอเดียและงานเขียน", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)", "c": "TK Park (OKMD)", "s": "gov", "k": "ai"}, {"n": 63, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 2", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 62, "t": "AI Prompt Engineering Workshop for AI Business รุ่นที่ 1", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 61, "t": "Tableau Prep Builder Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Prep Builder ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 60, "t": "AI Prompt Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการเขียน Prompt สั่งงาน AI เพิ่ม Productivity ให้กับอาจารย์ฝ่ายวิชาการ ฝ่ายสนับสนุนวิชาการ และนักเรียนทุน ของมหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 59, "t": "Tableau Basics Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 58, "t": "Design Thinking Workshop for Value & Soft Power Transforming Ideas into Impact", "d": "วิทยากรอบรมเชิงปฏิบัติการคิดและสร้างนวัตกรรมใหม่ด้วยการคิดเชิงออกแบบ โครงการ Sci-Soft Power Innovation Hackathon 2024 จัดโดยคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต", "c": "มหาวิทยาลัยธรรมศาสตร์", "s": "edu", "k": "design"}, {"n": 57, "t": "MS Excel for Data Visualization and Analysis", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม MS Excel สำหรับการสร้างภาพข้อมูลและวิเคราะห์ข้อมูล ให้กับพนักงาน บริษัท HIKVision จำกัด", "c": "HIKVision", "s": "tech", "k": "excel"}, {"n": 56, "t": "Generative AI Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ในงานสัมมนาเชิงปฏิบัติการเพื่อพัฒนาสมรรถนะนักวิจัยกองทัพบก สำนักงานวิจัยและพัฒนาการทางทหารกองทัพบก", "c": "กองทัพบก", "s": "gov", "k": "ai"}, {"n": 55, "t": "AI Prompt Engineering Workshop รุ่นที่ 1", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 54, "t": "Generative AI Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)", "c": "TK Park (OKMD)", "s": "gov", "k": "ai"}, {"n": 53, "t": "Tableau Advanced Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "data"}, {"n": 52, "t": "เปลี่ยนคนธรรมดาให้ทำงานเก่งด้วย ChatGPT x Generative AI", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้เครื่องมือ Generative AI เพิ่มประสิทธิภาพในการทำงานให้กับอาจารย์และหัวหน้าสายบริหาร มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 51, "t": "Notion and ClickUp for Creating Work Life Balance and Project Management", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้โปรแกรม Notion และ ClickUp ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์", "c": "True Corporation · CPF · CPALL", "s": "corp", "k": "design"}, {"n": 50, "t": "Generative AI for Increasing Productivity in the Workplace", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้เครื่องมือ Generative AI ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์", "c": "True Corporation · CPF · CPALL", "s": "corp", "k": "ai"}, {"n": 49, "t": "Tableau Basics Training for Data Experts", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นพื้นฐานให้กับพนักงานและผู้เชี่ยวชาญด้านข้อมูล ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "ai"}, {"n": 48, "t": "Tableau Advanced Training for Data Experts", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นสูงให้กับพนักงานและผู้เชี่ยวชาญด้านข้อมูล ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "ai"}, {"n": 47, "t": "Miro and Figma Innovative Applications for Increasing Productivity", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้โปรแกรม Miro และ Figma ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์", "c": "True Corporation · CPF · CPALL", "s": "corp", "k": "design"}, {"n": 46, "t": "UX/UI Design เพื่อเตรียมพร้อมในการประกอบอาชีพ", "d": "วิทยากรอบรมการออกแบบ UX/UI ให้กับนักศึกษามหาวิทยาลัยธรรมศาสตร์ ในงาน TU Tutoring and Jobfair", "c": "มหาวิทยาลัยธรรมศาสตร์", "s": "edu", "k": "design"}, {"n": 45, "t": "Artificial Intelligence Technology for Event Production and MICE Management", "d": "วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์สำหรับการผลิตอีเว้นท์และการจัดการธุรกิจไมซ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 44, "t": "Technology Mentor for SET Hackathon 2023", "d": "Mentor ทางด้านเทคโนโลยี ให้คำปรึกษารอบชิงชนะเลิศโครงการ SET Hackathon 2023 จัดโดย RISE และตลาดหลักทรัพย์แห่งประเทศไทย", "c": "ตลาดหลักทรัพย์แห่งประเทศไทย (SET)", "s": "fin", "k": "other"}, {"n": 43, "t": "Data Visualization with ESG Data และ Tableau Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ด้วย ESG Data สำหรับโครงการ SET Hackathon 2023 จัดโดย RISE และตลาดหลักทรัพย์แห่งประเทศไทย", "c": "ตลาดหลักทรัพย์แห่งประเทศไทย (SET)", "s": "fin", "k": "data"}, {"n": 42, "t": "Data Visualization and Power BI Workshop for MICE Business", "d": "วิทยากรอบรมเชิงปฏิบัติการ Data Visualization และการใช้งานโปรแกรม Power BI ให้กับนิสิตคณะมนุษยศาสตร์ มหาวิทยาลัยเกษตรศาสตร์", "c": "มหาวิทยาลัยเกษตรศาสตร์", "s": "edu", "k": "data"}, {"n": 41, "t": "Exclusive Power BI Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI Data Visualization, Data Preparation, DAX ให้กับพนักงานบริษัท Cargill จำกัด", "c": "Cargill", "s": "mfg", "k": "data"}, {"n": 40, "t": "Business Data Visualization and Analytics with MS Excel", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้ Excel เพื่อสร้างภาพและวิเคราะห์ข้อมูลเชิงธุรกิจ ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์", "c": "True Corporation · CPF · CPALL", "s": "corp", "k": "excel"}, {"n": 39, "t": "Ma Make Money ด้วย ChatGPT หาเงินง่าย ๆ ฉบับจับมือทำ", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้ ChatGPT เพื่อส่งเสริมการสร้างรายได้ ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์", "c": "True Corporation · CPF · CPALL", "s": "corp", "k": "ai"}, {"n": 38, "t": "Work Hard Work Smart ด้วย ChatGPT เพิ่มประสิทธิภาพในการทำงาน", "d": "วิทยากรอบรมเชิงปฏิบัติการใช้ ChatGPT เพิ่มประสิทธิภาพในการทำงาน ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์", "c": "True Corporation · CPF · CPALL", "s": "corp", "k": "ai"}, {"n": 37, "t": "Data Visualization and Analytics with Tableau", "d": "วิทยากรอบรมโครงการบัณฑิตพันธุ์ใหม่ หลักสูตรยกระดับทักษะและสมรรถนะทางด้านดิจิทัล จัดโดยกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม", "c": "กระทรวง อว.", "s": "gov", "k": "data"}, {"n": 36, "t": "Tableau Data Visualization and Analytics", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau เพื่อสร้างภาพข้อมูล ให้กับตัวแทนพนักงานของบริษัทชั้นนำในประเทศไทย", "c": "องค์กรชั้นนำในประเทศไทย", "s": "corp", "k": "data"}, {"n": 35, "t": "Power BI Data Cleaning Bootcamp", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI เพื่อทำความสะอาดข้อมูล ให้กับตัวแทนกลุ่มพนักงานของบริษัทชั้นนำในประเทศไทย", "c": "องค์กรชั้นนำในประเทศไทย", "s": "corp", "k": "data"}, {"n": 34, "t": "Data Visualization with Power BI Bootcamp", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI เพื่อสร้างภาพข้อมูล ให้กับตัวแทนกลุ่มพนักงานของบริษัทชั้นนำในประเทศไทย", "c": "องค์กรชั้นนำในประเทศไทย", "s": "corp", "k": "data"}, {"n": 33, "t": "Excel HR Dashboard Bootcamp", "d": "วิทยากรอบรมเชิงปฏิบัติการสร้าง Dashboard ด้วยโปรแกรม MS Excel ให้กับตัวแทนฝ่ายทรัพยากรมนุษย์ ของบริษัทชั้นนำในประเทศไทย", "c": "องค์กรชั้นนำในประเทศไทย", "s": "corp", "k": "excel"}, {"n": 32, "t": "Data Visualization", "d": "วิทยากรอบรม Data Visualization ให้กับนักศึกษาปริญญาโท สาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์อุตสาหกรรม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ", "c": "มจพ. (KMUTNB)", "s": "edu", "k": "data"}, {"n": 31, "t": "Data Visualization and Analytics Training", "d": "วิทยากรอบรมเชิงปฏิบัติการ Data Visualization และ Analytics ให้กับกลุ่มผู้บริหาร Supervisor บริษัท เจียไต๋ จำกัด", "c": "เจียไต๋", "s": "mfg", "k": "ai"}, {"n": 30, "t": "Artificial Intelligence Applications for Event Production and MICE Management", "d": "วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 29, "t": "Business Model Canvas Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการเขียนแผนธุรกิจให้กับนักศึกษาสาขา Games and Interactive Media คณะเทคโนโลยีสารสนเทศและนวัตกรรม มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "design"}, {"n": 28, "t": "Tableau Desktop Training", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "ai"}, {"n": 27, "t": "Visualization Analytics Design Training รุ่นที่ 2", "d": "วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ให้กับพนักงานกลุ่ม Talent บริษัท เจียไต๋ จำกัด", "c": "เจียไต๋", "s": "mfg", "k": "ai"}, {"n": 26, "t": "Visualization Analytics Design Training รุ่นที่ 1", "d": "วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ให้กับพนักงานกลุ่ม Talent บริษัท เจียไต๋ จำกัด", "c": "เจียไต๋", "s": "mfg", "k": "ai"}, {"n": 25, "t": "Tableau Prep Builder Training", "d": "วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Prep Builder ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand", "c": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "k": "ai"}, {"n": 24, "t": "Python Programming for Data Science", "d": "วิทยากรอบรมการเขียนโปรแกรมภาษาไพธอนสำหรับงานวิทยาศาสตร์ข้อมูลให้กับคุณครู โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม", "c": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม", "s": "edu", "k": "code"}, {"n": 23, "t": "โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP) SEASON 3", "d": "วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์", "c": "ม.ราชภัฏวไลยอลงกรณ์", "s": "edu", "k": "design"}, {"n": 22, "t": "Data Visualization for MICE Business", "d": "วิทยากรอบรมเชิงปฏิบัติการการสร้างภาพข้อมูลสำหรับธุรกิจไมซ์ จัดโดย TCEB สำนักงานส่งเสริมการจัดประชุมและนิทรรศการ (องค์การมหาชน) และ RISE", "c": "TCEB สำนักงานส่งเสริมการจัดประชุมฯ", "s": "gov", "k": "data"}, {"n": 21, "t": "Artificial Intelligence Technology for Event Production and MICE Management", "d": "วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "ai"}, {"n": 20, "t": "Design Thinking Builds Strong Teams", "d": "วิทยากรอบรมการคิดเชิงออกแบบให้กับนักศึกษาคณะศิลปศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลกรุงเทพ", "c": "มทร.กรุงเทพ", "s": "edu", "k": "design"}, {"n": 19, "t": "Python Data Wrangling with Pandas", "d": "วิทยากรอบรมเชิงปฏิบัติการการเขียนโปรแกรมภาษาไพธอนสำหรับงานทำความสะอาดข้อมูล ให้กับข้าราชการและพนักงาน กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม", "c": "กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม", "s": "gov", "k": "code"}, {"n": 18, "t": "Microsoft Excel for Data Visualization", "d": "วิทยากรอบรมเชิงปฏิบัติการการสร้างภาพข้อมูลด้วยโปรแกรม Microsoft Excel จัดโดย RISE Corporate Innovation Powerhouse", "c": "RISE Corporate Innovation", "s": "tech", "k": "excel"}, {"n": 17, "t": "Artificial Intelligence, Machine Learning Applied Skill for Business", "d": "วิทยากรอบรมเชิงปฏิบัติการทักษะการประยุกต์ใช้เทคโนโลยีปัญญาประดิษฐ์ ในโครงการ Brain Power Skill Up จัดโดย STEM CMU อุทยานวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยเชียงใหม่", "c": "STEM CMU ม.เชียงใหม่", "s": "edu", "k": "ai"}, {"n": 16, "t": "โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP) SEASON 2", "d": "วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์", "c": "ม.ราชภัฏวไลยอลงกรณ์", "s": "edu", "k": "design"}, {"n": 15, "t": "Data-Driven Marketing การทำธุรกิจให้ประสบความสำเร็จด้วยการตลาดที่ขับเคลื่อนด้วยข้อมูล", "d": "วิทยากรอบรมออนไลน์ให้กับคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์", "c": "ม.ราชภัฏวไลยอลงกรณ์", "s": "edu", "k": "data"}, {"n": 14, "t": "Design Thinking Workshop for Start-UP of CEO Chula", "d": "วิทยากรอบรมเชิงปฏิบัติการการคิดเชิงออกแบบให้กับนิสิตจุฬาลงกรณ์มหาวิทยาลัย ในโครงการ Beat the Biz 2020", "c": "จุฬาลงกรณ์มหาวิทยาลัย", "s": "edu", "k": "design"}, {"n": 13, "t": "Business Model Canvas Workshop", "d": "วิทยากรอบรมเชิงปฏิบัติการการเขียนแผนธุรกิจให้กับนักศึกษาสาขา Games and Interactive Media มหาวิทยาลัยกรุงเทพ", "c": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "k": "design"}, {"n": 12, "t": "Google Apps & E-Sport Training for Digital Transformation", "d": "วิทยากรอบรมให้กับข้าราชการ พนักงานราชการ ลูกจ้างประจำ กระทรวงการคลัง", "c": "กระทรวงการคลัง", "s": "gov", "k": "ai"}, {"n": 11, "t": "โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP)", "d": "วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์", "c": "ม.ราชภัฏวไลยอลงกรณ์", "s": "edu", "k": "design"}, {"n": 10, "t": "Online Data Visualization Training with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)", "d": "อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง", "c": "NIDA Business School", "s": "edu", "k": "ai"}, {"n": 9, "t": "Enrich Data Solution Marketing Data Visualization Workshop for International Students", "d": "วิทยากรอบรมให้กับนักศึกษาต่างชาติที่ Bangkok University International", "c": "Bangkok University International", "s": "edu", "k": "data"}, {"n": 8, "t": "Design Thinking Training Workshop for Social Innovation Education", "d": "วิทยากรอบรมเชิงปฏิบัติการการคิดเชิงออกแบบให้กับผู้บริหารและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์", "c": "ม.ราชภัฏวไลยอลงกรณ์", "s": "edu", "k": "ai"}, {"n": 7, "t": "Data Visualization Training with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)", "d": "อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง", "c": "NIDA Business School", "s": "edu", "k": "ai"}, {"n": 6, "t": "Data Analytics Training with Tableau", "d": "วิทยากรอบรมให้กับพนักงานฝ่าย Business ฝ่าย IT และฝ่ายวิจัย บริษัท ซัมมิท คอมพิวเตอร์ จำกัด", "c": "ซัมมิท คอมพิวเตอร์", "s": "tech", "k": "ai"}, {"n": 5, "t": "Design Thinking for Effective Data Visualization หลักสูตร BADS คณะสถิติประยุกต์ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)", "d": "อาจารย์บรรยายพิเศษ วิชา Exploratory Data Analysis and Data Visualization", "c": "NIDA Business School", "s": "edu", "k": "data"}, {"n": 4, "t": "Data Visualization for Data Analytics with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)", "d": "อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง", "c": "NIDA Business School", "s": "edu", "k": "data"}, {"n": 3, "t": "Data Analytics Training with Tableau", "d": "วิทยากรอบรมให้กับอาจารย์และนักศึกษาสาขาวิชาการบัญชี คณะบริหารธุรกิจ มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน", "c": "มทร.อีสาน", "s": "edu", "k": "ai"}, {"n": 2, "t": "Tableau Training for Data Science at SCG", "d": "วิทยากรอบรมให้กับพนักงานฝ่าย Engineering ฝ่าย IT และฝ่ายวิจัย บริษัท SCG จำกัด (มหาชน)", "c": "SCG", "s": "mfg", "k": "ai"}, {"n": 1, "t": "Data Visualization with Tableau Desktop Basic and Advanced", "d": "วิทยากรอบรมให้กับพนักงานฝ่ายวิเคราะห์ข้อมูล บริษัท Baania จำกัด", "c": "Baania", "s": "tech", "k": "data"}];
+const PUBS = [{"n": 25, "y": 2025, "t": "Development of an E-Learning System for Competency Enhancement and Learning Assessment in Computer Programming Course", "v": "The 21st National Conference on Computing and Information Technology (NCCIT2025), Kanchanaburi, Thailand, pp. 447-452", "a": "Todsapon Banklongsi, Thanyarat Nomponkrang and Charun Sanrach", "k": "conf", "aw": 0}, {"n": 24, "y": 2025, "t": "Development of an E-learning System to Enhance Programming Competency", "v": "The 17th Conference on Application Research and Development (ECTI-CARD 2025), Udon Thani, Thailand, pp. 384-388", "a": "Todsapon Banklongsi, Thanyarat Nomponkrang and Charun Sanrach", "k": "conf", "aw": 0}, {"n": 23, "y": 2023, "t": "Development of Personalized Programming Tutoring Systems", "v": "The 19th National Conference on Computing and Information Technology (NCCIT2023), Bangkok, Thailand, pp. 185-190", "a": "Todsapon Banklongsi and Charun Sanrach", "k": "conf", "aw": 0}, {"n": 22, "y": 2021, "t": "Data Visualization using Tableau for the Understanding of COVID-19", "v": "Technical Education Journal, King Mongkut's University of Technology North Bangkok, Vol 12 No 2, pp. 203-215", "a": "Todsapon Banklongsi and Charun Sanrach", "k": "journal", "aw": 0}, {"n": 21, "y": 2021, "t": "Development of Investment Planning Card Game for Financial Freedom", "v": "The 13th Conference on Application Research and Development (ECTI-CARD2021), Nakhon Pathom, Thailand", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 20, "y": 2021, "t": "Development of Project-based Learning with Design Thinking using Online Supporting Tools for Creativity Assessment", "v": "The 13th Conference on Application Research and Development (ECTI-CARD2021), Nakhon Pathom, Thailand", "a": "Todsapon Banklongsi and Suthida Chaichomchuen", "k": "conf", "aw": 0}, {"n": 19, "y": 2019, "t": "A Mobile Application for Happiness Measurement in Daily Life", "v": "The 17th International and National Conference on Engineering Education (INCEE-17), Prachuap Khiri Khan, Thailand, pp. 123-132", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 18, "y": 2019, "t": "Bestock Optimizing Learning and Analysis System for Investors", "v": "The 17th International and National Conference on Engineering Education (INCEE-17), Prachuap Khiri Khan, Thailand, pp. 205-217", "a": "Sarawut Tunsamai, Pichayut Kositbenjapol, Sittikiat Sriyen, Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 17, "y": 2016, "t": "The Project-based Learning Management with Weblog and Social Media Tools for Assessing Creativity in Software Engineering Course", "v": "The 8th National Conference on Information Technology (NCIT2016), Krabi, Thailand", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 16, "y": 2016, "t": "Automatic Tour Guide Application on Mobile Using Location Detection and Augmented Reality Technology", "v": "Rajamangala University of Technology Isan Journal, Vol. 9 No. 3, pp. 190-201", "a": "Todsapon Banklongsi and Peerapon Vateekul", "k": "journal", "aw": 0}, {"n": 15, "y": 2015, "t": "Mobile Application for Location-Based Tour Guide with Augmented Reality Technology, Case Study: Bangkok University", "v": "The 7th Conference on Application Research and Development (ECTI-CARD2015), Trang, Thailand, pp. 5-8", "a": "Todsapon Banklongsi and Peerapon Vateekul", "k": "conf", "aw": 1}, {"n": 14, "y": 2015, "t": "A Development of Virtue Game for Anti-Corruption with Growing Good Knowledge Course", "v": "The 7th Conference on Application Research and Development (ECTI-CARD2015), Trang, Thailand, pp. 622-625", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 13, "y": 2015, "t": "The Learning Management using the Flipped Classroom Approach in Mathematics for Computer Engineering", "v": "The 13th International and National Conference on Engineering Education (INCEE-13), Chonburi, Thailand", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 12, "y": 2015, "t": "Integration of Project-Based Learning with Agile Methodology in Software Engineering and Computer Engineering Project I", "v": "The 13th International and National Conference on Engineering Education (INCEE-13), Chonburi, Thailand", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 11, "y": 2015, "t": "Blended Learning Management with Technology-Based Paradigm for Teaching in Fundamental Laboratory for Computer Engineering", "v": "โครงการประชุมวิชาการมหาวิทยาลัยกรุงเทพ ปี 2558, Pathumthani, Thailand, pp. 35-47", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 10, "y": 2015, "t": "The Development of Blended Learning with Digital Media Tools in Software Engineering Course", "v": "การประชุมวิชาการปัญญาภิวัฒน์ระดับชาติ ครั้งที่ 5, Nonthaburi, Thailand, pp. 188-199", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 9, "y": 2014, "t": "A Development of Thai Indigenous Knowledge Data Searching System", "v": "The 6th Conference on Application Research and Development (ECTI-CARD2014), Chiang Mai, Thailand, pp. 417-420", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 8, "y": 2014, "t": "A Development of Blended Learning Technique with Digital Tools for Teaching in Mathematics for Computer Engineering Course", "v": "The 12th International and National Conference on Engineering Education (INCEE-12), Nakhonnayok, Thailand", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 7, "y": 2014, "t": "A Development of Project-based Learning with Agile Method for Teaching in Software Engineering Course", "v": "The 12th International and National Conference on Engineering Education (INCEE-12), Nakhonnayok, Thailand", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 6, "y": 2014, "t": "Location-Based Tour Guide on Mobile Devices", "v": "The National Conference on Computer Information Technologies (CIT2014), Burapha University, Sakaeo, Thailand, pp. 106-110", "a": "Nakharin Sanguansom, Noppong Komolsubin, Thawat Nilto, Todsapol Sangsawat, Sunisa Pipatthanaggoon, Todsapon Banklongsi, Peerapon Vateekul", "k": "conf", "aw": 0}, {"n": 5, "y": 2013, "t": "A Security Evaluation of Web Service Based on Provision of Attack Countermeasures", "v": "The 10th International Joint Conference on Computer Science and Software Engineering (JCSSE'13), KhonKaen, Thailand, pp. 67-72", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 4, "y": 2013, "t": "Implementation of Agile Method for Teaching in Software Engineering Course", "v": "The 11th International and National Conference on Engineering Education (INCEE11), Phuket, Thailand", "a": "Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 3, "y": 2011, "t": "A Security Measurement Model for Web Service Based on Provision of Attack Countermeasure", "v": "The 15th Annual Symposium on Computational Science and Engineering (ANSCSE 15), Pathumthani, Thailand, pp. 593-598", "a": "Todsapon Banklongsi and Twittie Senivongse", "k": "conf", "aw": 1}, {"n": 2, "y": 2008, "t": "Knowledge Management in Engineering Drawing Course, Case: Bangkok University", "v": "การประชุมวิชาการวิศวศึกษา ครั้งที่ 6 สมัยที่ 30, Phetchaburi, Thailand", "a": "Sountaree Ratapasakorn, Sittisak Wonkanokpan, Bancha Yimjaroen, Todsapon Banklongsi", "k": "conf", "aw": 0}, {"n": 1, "y": 2008, "t": "Voltage and Reactive Power Control using Artificial Neural Network", "v": "The 31st Electrical Engineering Conference (EECON31), Nakhon Nayok, Thailand, pp. 144-147", "a": "Natthapob Nimpitiwan and Todsapon Banklongsi", "k": "conf", "aw": 0}];
+const TEACHING = ["Software Engineering", "Information System Analysis and Design", "BU STARTUP PROJECT Season 2 and 3", "Computer Programming I (C Programming)", "Computer Programming II (C/C++ and Arduino Programming)", "Computer Programming for Multimedia (Java Programming)", "Engineering Drawing", "Calculus I", "Calculus II", "Calculus III", "Mathematics for Computer Engineering", "Mathematics for Multimedia and Internet System Engineering", "Computer Game Design and Development", "Fundamental Laboratory for Computer Engineering", "Digital System Laboratory I", "Digital System Laboratory II", "Electronics Laboratory I", "Electronics Laboratory II", "Microprocessor Laboratory", "General Physics Laboratory I", "General Physics Laboratory II", "Basic Circuit and Electronics Laboratory", "Data Structures and Algorithms Laboratory (C# and Python)", "Information Technology and the Future World", "Entrepreneurship for Engineers", "The Art of Life", "Digital Systems I", "Basic Visual Computing", "General Physics II", "Information and Service Management", "Probability and Statistics for Engineering, Sciences, and Data Science", "Data Structures and Algorithms for Games", "Advanced Marketing Management (YMBA, NIDA Business School)", "Exploratory Data Analysis and Data Visualization (BADS, NIDA)", "Idea Generation for Entrepreneur", "Object-Oriented Programming Lecture and Laboratory (Java)", "Engineering Drawing and Mechanical Design", "Agile Management with Scrum Framework", "Machine Learning for New Generation of Engineers", "Business Model Canvas in Idea Generation and Seminar of Games and Interactive Media", "Design Thinking for Start-Up of CEO Chula", "Real-Life Data Challenges", "Automation System and Control Laboratory with Factory I/O", "Multimedia Programming with HTML, CSS, JavaScript, Node.js and SQL", "Database Management Systems with SQL Programming", "Business Analytics and Data Visualization", "Artificial Intelligence for Communication Arts", "Business Intelligence", "Excel Data Analyst for Business", "Tableau Prep Builder and Tableau Desktop", "Effective Presentation and Communication with Data"];
+const CERTS = [{"t": "AI Governance & Ethics", "o": "TDGA: Thailand Digital Government Academy"}, {"t": "Practical AI Development Boot Camp (ทุน 12,000 บาท)", "o": "Thai Programmer Association"}, {"t": "Big Data Certificate 120 Hrs (ทุน 59,000 บาท)", "o": "IMC Institute"}, {"t": "ASEAN Online Training on Data Science for Educator and Nonprofit Trainers", "o": "ASEAN Foundation"}, {"t": "Design Thinking - Being the Creator", "o": "Thailand Creative & Design Center (TCDC)"}, {"t": "Train the Trainer in Digital Manufacturing Transformation", "o": "Ministry of Digital Economy and Society"}, {"t": "Innovation Service Provider Course", "o": "National Innovation Agency (NIA)"}, {"t": "New Entrepreneurs Creation (NEC60)", "o": "กรมส่งเสริมอุตสาหกรรม"}, {"t": "Google Applications for Education", "o": "Google Thailand"}, {"t": "Microsoft Teams Community Meetup", "o": "Microsoft Thailand"}, {"t": "Making Game with Unity3D", "o": "School of Technology and Innovation, Bangkok University"}, {"t": "Zoom for Online Teaching Techniques", "o": "Bangkok University"}, {"t": "Microsoft Teams for Online Teaching Techniques", "o": "Bangkok University"}, {"t": "Online Teaching Design and Techniques", "o": "Southeast Asia Center"}, {"t": "Growth Mindset Workshops", "o": "Southeast Asia Center"}, {"t": "Critical Thinking & Problems Solving", "o": "Chulalongkorn University Values Integration Program"}, {"t": "จัดระเบียบชีวิต คิดอย่างเป็นระบบด้วย Notion", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Power and Communications อำนาจและการสื่อสาร", "o": "Chulalongkorn University Values Integration Program"}, {"t": "The Best Me", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Decoding Brand Concept ถอดรหัสแบรนด์", "o": "Chulalongkorn University Values Integration Program"}, {"t": "ปลดล็อกพลังความคิดสร้างสรรค์", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Business Acumen ความเข้าใจกิจการและธุรกิจ", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Insight to Delight Management เตรียมความพร้อมสู่หัวหน้างาน", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Blooming your Personality การพัฒนาบุคลิกภาพ", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Business Essential พื้นฐานองค์ประกอบธุรกิจ", "o": "Chulalongkorn University Values Integration Program"}, {"t": "User Experience 101", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Introduction to Fragrance and Perfume", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Appreciation Card with Spark Post and Canva", "o": "Chulalongkorn University Values Integration Program"}, {"t": "Fund Fact Sheet เริ่มต้นลงทุนในกองทุนรวม", "o": "Chulalongkorn University Values Integration Program"}];
+const PROJECTS = [{"y": 2025, "t": "ระบบคัดเลือกผู้สมัครสายอาชีพโปรแกรมเมอร์ด้วย Agentic AI", "e": "Agentic AI for Programmer Recruitment", "aw": ""}, {"y": 2025, "t": "ระบบบ่มเพาะทักษะและเลือกเส้นทางอาชีพด้วย Agentic AI", "e": "SkillNest: Self-Learning and Career Growth through Agentic AI Empowerment", "aw": ""}, {"y": 2024, "t": "เว็บแอปพลิเคชันสอนการดีดกีตาร์พื้นฐานด้วยปัญญาประดิษฐ์", "e": "Web Application for Teaching Basic Guitar with Artificial Intelligence", "aw": ""}, {"y": 2024, "t": "ระบบจัดหาสังคมใหม่ผ่านงานอดิเรก", "e": "A System for Providing New Society through Hobbies", "aw": ""}, {"y": 2023, "t": "ระบบผู้ช่วยสอนการเขียนโปรแกรมคอมพิวเตอร์", "e": "Computer Programming Tutoring Systems", "aw": ""}, {"y": 2023, "t": "โปรแกรมประยุกต์บนอุปกรณ์เคลื่อนที่สำหรับเลือกเสื้อผ้าให้เหมาะสม", "e": "Mobile Applications for Tailored Attire Selection", "aw": ""}, {"y": 2022, "t": "ระบบผู้ช่วยเสมือนสำหรับแนะนำและขายสินค้า", "e": "Virtual Assistant for Recommending and Selling Products", "aw": ""}, {"y": 2022, "t": "ระบบให้คำปรึกษาเรื่องความรักโดยใช้กรอบแนวคิดแบบพัฒนาได้", "e": "A Love Counselling System using Growth Mindset", "aw": ""}, {"y": 2021, "t": "ระบบสอนการเขียนโปรแกรมส่วนบุคคล", "e": "A Personalized Programming Tutoring System", "aw": ""}, {"y": 2021, "t": "ระบบเรียนและทดสอบการเจาะระบบสำหรับความปลอดภัยทางไซเบอร์", "e": "Learning and Penetration Testing System for Cybersecurity", "aw": ""}, {"y": 2020, "t": "ระบบฝึกทักษะการฟังคำศัพท์ภาษาอังกฤษด้วยเทคโนโลยีการตรวจจับวัตถุ", "e": "An English Vocabulary Tutoring System using Object Detection", "aw": ""}, {"y": 2020, "t": "ระบบการจัดการแผ่นวางอัจฉริยะสำหรับร้านค้าปลีก", "e": "Smart Plate Management System for Retail Stores", "aw": ""}, {"y": 2019, "t": "เกมการ์ดวางแผนการลงทุนสู่อิสรภาพทางการเงิน", "e": "INVESTOR RACE Investment Planning Card Game for Financial Freedom", "aw": ""}, {"y": 2019, "t": "ระบบการเรียนการเขียนโปรแกรมภาษาไพธอนเบื้องต้น", "e": "The Basic Python Programming Learning Systems", "aw": ""}, {"y": 2018, "t": "บีสต๊อก ระบบเรียนรู้และวิเคราะห์หุ้นอย่างเหมาะสมสำหรับนักลงทุน", "e": "BeStock Optimizing Learning and Analysis System for Investors", "aw": "ผ่านเข้ารอบแรก NSC2019 · ทุนสนับสนุน 3,000 บาท"}, {"y": 2018, "t": "แชทบอทปลอบโยนสำหรับผู้ป่วยโรคซึมเศร้า", "e": "Comforting Chatbot for Patients of Major Depressive Disorder", "aw": "รางวัลผลงานดี NSC2019 · ทุนสนับสนุน 12,000 บาท"}, {"y": 2017, "t": "ระบบสนทนาอัตโนมัติให้คำปรึกษาด้านการเรียน คณะวิศวกรรมศาสตร์ ม.กรุงเทพ", "e": "Educational Consultant Chatbot, Case Study: School of Engineering, Bangkok University", "aw": ""}, {"y": 2016, "t": "ระบบตรวจจับท่าทางการนั่งสำหรับโรคออฟฟิศซินโดรม", "e": "A Sitting Posture Detection System for Office Syndrome", "aw": "รางวัลผลงานดี NSC2017 · ทุนสนับสนุน 12,000 บาท"}, {"y": 2016, "t": "ระบบวิเคราะห์ทักษะทางสังคมด้านการเขียนภาษาไทยด้วยเหมืองข้อความ", "e": "A Soft Skill Analysis System for Thai Language Writing with Text Mining", "aw": "ผ่านเข้ารอบแรก NSC2017 · ทุนสนับสนุน 3,000 บาท"}, {"y": 2015, "t": "ระบบตรวจจับการนั่งเพื่อสุขภาพด้วยการรู้จำท่าทางและอารมณ์บนใบหน้า", "e": "A Healthy Sitting Detection System with Posture and Emotional Face Recognition", "aw": "ผ่านเข้ารอบแรก NSC2016"}, {"y": 2015, "t": "เกมฝึกคำศัพท์ภาษาอังกฤษด้วยวิธีรู้จำเสียงพูด", "e": "An English Vocabulary Game with Speech Recognition", "aw": ""}, {"y": 2014, "t": "โปรแกรมประยุกต์บนอุปกรณ์เคลื่อนที่เพื่อบริหารจัดการความสุขในชีวิตประจำวัน", "e": "A Happy Management in Daily Life on Mobile Application", "aw": "รางวัลผลงานดี NSC2015 · ทุนสนับสนุน 12,000 บาท"}, {"y": 2014, "t": "เกมปฏิรูปการดูแลสุขภาพสำหรับกลุ่มโรคเอ็นซีดี", "e": "Health Care Reform Game for NCDs (NCDs Hunter Game)", "aw": "ผ่านเข้ารอบแรก NSC2015 · ทุนสนับสนุน 3,000 บาท"}, {"y": 2013, "t": "การพัฒนาเกมต่อต้านการทุจริตบนอุปกรณ์เคลื่อนที่ \"โตไปไม่โกง\"", "e": "A Development of Game Against Corruption on Mobile Device (Growing Good)", "aw": "เข้ารอบชิงชนะเลิศ TRUE LAB CONTEST 2014 · ทุนสนับสนุน 30,000 บาท"}, {"y": 2013, "t": "โปรแกรมนำทัวร์ผ่านพิกัดที่ตั้งด้วยโลกเสมือนจริง กรณีศึกษา ม.กรุงเทพ", "e": "A Mobile Application in Location Based Tour with Augmented Reality for AEC", "aw": "รางวัลผลงานดี NSC2014 · ทุนสนับสนุน 9,000 บาท"}, {"y": 2012, "t": "ระบบสืบค้นข้อมูลภูมิปัญญาชาวบ้านของไทย", "e": "Thai Indigenous Knowledge Data Searching System", "aw": ""}];
+const CLIENTS = [{"n": "มหาวิทยาลัยกรุงเทพ", "s": "edu", "c": 19}, {"n": "ธนาคารแห่งประเทศไทย (BOT)", "s": "fin", "c": 15}, {"n": "ม.ราชภัฏวไลยอลงกรณ์", "s": "edu", "c": 6}, {"n": "True Corporation · CPF · CPALL", "s": "corp", "c": 6}, {"n": "การไฟฟ้านครหลวง (MEA)", "s": "util", "c": 4}, {"n": "TK Park (OKMD)", "s": "gov", "c": 4}, {"n": "องค์กรชั้นนำในประเทศไทย", "s": "corp", "c": 4}, {"n": "NIDA Business School", "s": "edu", "c": 4}, {"n": "Innovex Holdings", "s": "tech", "c": 3}, {"n": "AIG ประกันภัย (ประเทศไทย)", "s": "fin", "c": 3}, {"n": "เจียไต๋", "s": "mfg", "c": 3}, {"n": "Motul (Thailand)", "s": "mfg", "c": 2}, {"n": "องค์กรชั้นนำต่าง ๆ", "s": "corp", "c": 2}, {"n": "สำนักการแพทย์ กรุงเทพมหานคร", "s": "health", "c": 2}, {"n": "Cisco Systems (Thailand)", "s": "tech", "c": 2}, {"n": "Computer Union", "s": "tech", "c": 2}, {"n": "Tri Petch Isuzu Sales", "s": "mfg", "c": 2}, {"n": "Isuzu Motors (Thailand)", "s": "mfg", "c": 2}, {"n": "มหาวิทยาลัยธรรมศาสตร์", "s": "edu", "c": 2}, {"n": "ตลาดหลักทรัพย์แห่งประเทศไทย (SET)", "s": "fin", "c": 2}, {"n": "EPE Packaging (Thailand)", "s": "mfg", "c": 1}, {"n": "บุญถาวร รีเทล คอร์ปอเรชั่น", "s": "retail", "c": 1}, {"n": "SCG Chemicals", "s": "mfg", "c": 1}, {"n": "Loxley", "s": "tech", "c": 1}, {"n": "IMFAM by HOWE", "s": "corp", "c": 1}, {"n": "องค์การเภสัชกรรม (GPO)", "s": "health", "c": 1}, {"n": "ม.ราชภัฏสวนสุนันทา", "s": "edu", "c": 1}, {"n": "การประปาส่วนภูมิภาค (PWA)", "s": "util", "c": 1}, {"n": "การประปานครหลวง (MWA)", "s": "util", "c": 1}, {"n": "อพวช. (NSM)", "s": "gov", "c": 1}, {"n": "สมาคมธุรกิจท่องเที่ยวภายในประเทศ", "s": "tour", "c": 1}, {"n": "HIKVision", "s": "tech", "c": 1}, {"n": "กองทัพบก", "s": "gov", "c": 1}, {"n": "มหาวิทยาลัยเกษตรศาสตร์", "s": "edu", "c": 1}, {"n": "Cargill", "s": "mfg", "c": 1}, {"n": "กระทรวง อว.", "s": "gov", "c": 1}, {"n": "มจพ. (KMUTNB)", "s": "edu", "c": 1}, {"n": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม", "s": "edu", "c": 1}, {"n": "TCEB สำนักงานส่งเสริมการจัดประชุมฯ", "s": "gov", "c": 1}, {"n": "มทร.กรุงเทพ", "s": "edu", "c": 1}, {"n": "กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม", "s": "gov", "c": 1}, {"n": "RISE Corporate Innovation", "s": "tech", "c": 1}, {"n": "STEM CMU ม.เชียงใหม่", "s": "edu", "c": 1}, {"n": "จุฬาลงกรณ์มหาวิทยาลัย", "s": "edu", "c": 1}, {"n": "กระทรวงการคลัง", "s": "gov", "c": 1}, {"n": "Bangkok University International", "s": "edu", "c": 1}, {"n": "ซัมมิท คอมพิวเตอร์", "s": "tech", "c": 1}, {"n": "มทร.อีสาน", "s": "edu", "c": 1}, {"n": "SCG", "s": "mfg", "c": 1}, {"n": "Baania", "s": "tech", "c": 1}];
+
+const DOMAINS = [
+  {n:"Generative AI for Business", th:"Generative AI สำหรับองค์กร",
+   d:"73 จาก 119 หลักสูตรของผมคือเรื่องนี้ — ตั้งแต่ผู้บริหาร C-Level, ผู้จัดการ, HR, Sales, วิศวกร ไปจนถึงบุคลากรทางการแพทย์ ครอบคลุม AI Workflow Redesign และ AI Governance",
+   de:"73 of my 119 programs. C-levels, managers, HR, sales, engineers and medical staff — covering AI workflow redesign and AI governance.",
+   lvl:97, tags:["ChatGPT","Copilot","Gemini","Prompt Engineering","AI Agents","AI Governance"]},
+  {n:"Data Visualization & Analytics", th:"การสร้างภาพและวิเคราะห์ข้อมูล",
+   d:"วิทยากร Tableau ประจำของธนาคารแห่งประเทศไทยมา 15 รุ่น ทั้ง Basics, Advanced และ Prep Builder รวมถึง Power BI และ Excel Dashboard ให้องค์กรชั้นนำ",
+   de:"The Bank of Thailand's recurring Tableau instructor — 15 cohorts across Basics, Advanced and Prep Builder, plus Power BI and Excel dashboards.",
+   lvl:96, tags:["Tableau","Power BI","Excel","ESG Data","Storytelling"]},
+  {n:"Software & Systems Engineering", th:"วิศวกรรมซอฟต์แวร์และระบบ",
+   d:"สอนมาแล้ว 51 รายวิชา ตั้งแต่ C/Java/Python, โครงสร้างข้อมูล, ระบบดิจิทัล, ไมโครโปรเซสเซอร์ ไปจนถึง Full-stack และ Agile/Scrum",
+   de:"51 university courses — C/Java/Python, data structures, digital systems, microprocessors, full-stack, and Agile/Scrum.",
+   lvl:94, tags:["Python","Java","C/C++","Arduino","Agile","Full-stack"]},
+  {n:"Learning Design & EdTech", th:"การออกแบบการเรียนรู้และเทคโนโลยีการศึกษา",
+   d:"หัวข้อวิจัยปริญญาเอกของผมโดยตรง — Project-based Learning, Flipped Classroom, Blended Learning และระบบ e-Learning ที่วัดสมรรถนะได้จริง",
+   de:"My doctoral research area — project-based learning, flipped classroom, blended learning, and e-learning systems that actually measure competency.",
+   lvl:95, tags:["PBL","Flipped Classroom","Competency Assessment","e-Learning"]},
+  {n:"Design Thinking & Innovation", th:"การคิดเชิงออกแบบและนวัตกรรม",
+   d:"วิทยากรและ Mentor ให้ SET Hackathon, CEO Chula Beat the Biz, Sci-Soft Power Hackathon และโครงการบ่มเพาะผู้ประกอบการหลายรุ่น",
+   de:"Facilitator and mentor for SET Hackathon, CEO Chula Beat the Biz, Sci-Soft Power Hackathon, and multiple startup incubation cohorts.",
+   lvl:90, tags:["Design Thinking","Business Model Canvas","Miro","Figma","Hackathon"]},
+  {n:"Web Service Security & Research", th:"ความปลอดภัยเว็บเซอร์วิสและงานวิจัย",
+   d:"วิทยานิพนธ์ปริญญาโทจากจุฬาฯ ด้าน Security Measurement Model สำหรับ Web Service พร้อมรางวัล Best Paper Award 2 รางวัล",
+   de:"Chulalongkorn master's thesis on a security measurement model for web services, with two Best Paper Awards.",
+   lvl:88, tags:["Web Service Security","Research Methodology","Best Paper ×2"]}
+];
+
+const BOOKS = [
+  {t:"เก่งงานและฉลาดหาเงินด้วยเอไอ ChatGPT × Generative AI", vol:"Vol.1", price:"450.-",
+   sub:"เหมาะกับคนทำงานทั่วไปและเฉพาะทาง — เพิ่มประสิทธิภาพงาน พัฒนางานเขียน ค้นคว้า สร้างงานวิจัย บริหารโปรเจกต์",
+   sube:"For professionals — productivity, writing, research and project management with AI",
+   c1:"#2A1705", c2:"#8A5406",
+   toc:["เปลี่ยนคนธรรมดาให้เก่งแบบมืออาชีพด้วย AI","Generative AI Career &amp; Skills","Prompt Engineering: ศาสตร์แห่งการออกแบบคำสั่ง","Generative AI Tools: สำรวจเครื่องมือ","ChatGPT Voice พูดคุยและสั่งงานด้วยเสียง","Prompt Engineering Frameworks","AI-Assisted Writing ด้วย ChatGPT &amp; Claude","AI-Assisted Project Management","Modern Search Engine: ChatGPT Search &amp; Perplexity","สร้างงานวิจัยฉลาดล้ำด้วย ChatGPT &amp; SciSpace"],
+   buy:[["Shopee","https://shope.ee/40GdSo8mwL"],["Lazada","https://s.lazada.co.th/l.34g3"],["Serazu","https://serazu.com/web/S/VSkKR"],["TikTok","https://vt.tiktok.com/ZSkrT2nqg/"]]},
+  {t:"เก่งงานและฉลาดหาเงินด้วยเอไอ ChatGPT × Generative AI", vol:"Vol.2", price:"450.-",
+   sub:"เหมาะกับสายครีเอทีฟและนักพัฒนา — สร้างคอนเทนต์ ปั้นโฆษณา วิเคราะห์ตลาด พัฒนาซอฟต์แวร์ ขายของออนไลน์",
+   sube:"For creatives and developers — content, ads, market research, software and online selling",
+   c1:"#04201C", c2:"#0E6656",
+   toc:["AI-Powered Market Research Assistant","AI-Powered DataViz: เปลี่ยนข้อมูลเป็นภาพ","AI-assisted Coding: สร้างโค้ดด้วย AI","AI Image Synthesis: สร้างภาพตามสั่ง","Creative AI Videos: เปลี่ยนไอเดียเป็นวิดีโอ","AI Music + Stock Music: สร้างรายได้ด้วยเพลง","AI Presentation: งานนำเสนอเสร็จในไม่กี่วินาที","Scheduled Tasks: ให้ ChatGPT เตือนทุกงาน"],
+   buy:[["Shopee","https://s.shopee.co.th/3LF2kHy4xz"],["Lazada","https://s.lazada.co.th/s.CUewU"],["Serazu","https://serazu.com/web/S/qOmYR"],["TikTok","https://vt.tiktok.com/ZSkgvSDkF/"]]},
+  {t:"Practical Data Visualization &amp; Analytics with Tableau", vol:"", price:"425.-",
+   sub:"ปูพื้นฐานถึงประยุกต์ใช้ — นำเข้าข้อมูล สร้างชาร์ต คำสั่งสถิติ Dynamic Dashboard และการเล่าเรื่องด้วยข้อมูล",
+   sube:"Foundations to application — data prep, charts, statistics, dynamic dashboards and data storytelling",
+   c1:"#101836", c2:"#2E4794",
+   toc:["รู้จัก Tableau ในฐานะ Business Science ที่มี AI-Powered Analytics","การติดตั้งและเลือกใช้งานให้เหมาะสม","การนำเข้าข้อมูลและสร้างชาร์ตรูปแบบต่าง ๆ","คำสั่งทางสถิติ การสร้างสูตรและเงื่อนไข","การทำนายข้อมูลและ Dynamic Dashboard","Workshops: Data Visualization &amp; Storytelling แบบ Step by Step"],
+   buy:[["Shopee","https://shope.ee/2AhZa26kRG"],["Lazada","https://bit.ly/41yunRY"],["Serazu","https://serazu.com/web/product/4374"]]},
+  {t:"Practical Microcontroller Programming with Arduino", vol:"", price:"",
+   sub:"เรียนง่ายเป็นเร็ว ออกแบบมาให้เรียนได้ทั้งเด็กและผู้ใหญ่ มีทั้งเล่มกระดาษและ E-Book",
+   sube:"Designed to be learnable by both kids and adults — print and e-book",
+   c1:"#2B0A12", c2:"#8C2440",
+   toc:[],
+   buy:[["Shopee","https://shope.ee/89rPOnCvVg"],["Lazada","https://bit.ly/3NGyGTP"],["ookbee","http://bitly.ws/rnRB"],["meb","http://bitly.ws/rnRF"],["SE-ED","http://bitly.ws/rnTq"]]}
+];
+
+const EDU = [
+  {deg:"Ph.D. Candidate — Computer Education", inst:"Department of Computer Education, Faculty of Technical Education, King Mongkut's University of Technology North Bangkok",
+   note:"กำลังศึกษา · งานวิจัย: ระบบ e-Learning เพื่อพัฒนาสมรรถนะการเขียนโปรแกรม", hon:""},
+  {deg:"M.Eng. — Computer Engineering", inst:"Department of Computer Engineering, Faculty of Engineering, Chulalongkorn University",
+   note:"Advisor: Assoc.Prof.Dr. Twittie Senivongse · Thesis: A Security Measurement Model for Web Service Based on Provision of Attack Countermeasures", hon:""},
+  {deg:"B.Eng. — Computer Engineering", inst:"Department of Computer Engineering, Faculty of Engineering, Bangkok University",
+   note:"Advisor: A. Thanomsak Ajjanapanya · Senior Project: A Development of Home Robot (Image Processing and Robot Control)", hon:"First Class Honors"}
+];
+
+const CATLABEL = {ai:["Generative AI","Generative AI"], data:["Data & BI","Data & BI"], excel:["Excel","Excel"],
+  design:["Design & Tools","Design & Tools"], code:["Programming","Programming"], other:["อื่น ๆ","Other"]};
+const SECLABEL = {fin:["การเงิน/ธนาคาร","Finance"], edu:["การศึกษา","Education"], mfg:["การผลิต","Manufacturing"],
+  tech:["เทคโนโลยี","Technology"], gov:["ภาครัฐ","Government"], util:["สาธารณูปโภค","Utilities"],
+  health:["สุขภาพ","Healthcare"], corp:["องค์กรทั่วไป","Corporate"], retail:["ค้าปลีก","Retail"], tour:["ท่องเที่ยว","Tourism"]};
+
+const $ = (s,r=document) => r.querySelector(s);
+const $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[<>]/g, c => ({"<":"&lt;",">":"&gt;"}[c]));
+let lang = "th";
+const L = (th,en) => lang === "th" ? th : en;
+$("#yr").textContent = new Date().getFullYear();
+
+function applyLang(){
+  $$("[data-th]").forEach(el => {
+    const v = el.getAttribute(lang === "th" ? "data-th" : "data-en");
+    if (v == null) return;
+    if (v.includes("<")) el.innerHTML = v; else el.textContent = v;
+  });
+  $$("[data-th-ph]").forEach(el => el.placeholder = el.getAttribute(lang === "th" ? "data-th-ph" : "data-en-ph"));
+  document.documentElement.lang = lang;
+  render();
+}
+$$(".langtoggle button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  $$(".langtoggle button").forEach(x => x.classList.toggle("on", x === b));
+  roleIdx = 0; roleChar = 0; roleDel = false;
+  applyLang();
+}));
+
+/* ============ RENDER ============ */
+let catFilter = "all", secFilter = "all", query = "", pubFilter = "all";
+
+function render(){
+  /* marquee */
+  const top = CLIENTS.slice(0, 26).map(c => `<span>${c.n}</span>`).join("");
+  $("#mq").innerHTML = top + top;
+
+  /* domains */
+  $("#domains").innerHTML = DOMAINS.map((d,i) => `
+    <article class="dom rv">
+      <span class="spot" aria-hidden="true"></span>
+      <span class="idx">D/${String(i+1).padStart(2,"0")}</span>
+      <h3>${L(d.th,d.n)}</h3>
+      <p>${L(d.d,d.de)}</p>
+      <div class="tags">${d.tags.map(t => `<span class="tag-chip">${t}</span>`).join("")}</div>
+    </article>`).join("");
+
+  /* filters */
+  const catCounts = {};
+  TRAINING.forEach(t => catCounts[t.k] = (catCounts[t.k]||0)+1);
+  $("#catrow").innerHTML =
+    `<button type="button" data-c="all" class="${catFilter==="all"?"on":""}">${L("ทุกหมวด","All topics")} · ${TRAINING.length}</button>` +
+    Object.keys(CATLABEL).filter(k => catCounts[k]).map(k =>
+      `<button type="button" data-c="${k}" class="${catFilter===k?"on":""}">${L(...CATLABEL[k])} · ${catCounts[k]}</button>`).join("");
+
+  const secCounts = {};
+  TRAINING.forEach(t => secCounts[t.s] = (secCounts[t.s]||0)+1);
+  $("#secrow").innerHTML =
+    `<button type="button" data-s="all" class="${secFilter==="all"?"on":""}">${L("ทุกอุตสาหกรรม","All sectors")}</button>` +
+    Object.keys(SECLABEL).filter(k => secCounts[k]).map(k =>
+      `<button type="button" data-s="${k}" class="${secFilter===k?"on":""}">${L(...SECLABEL[k])} · ${secCounts[k]}</button>`).join("");
+
+  paintTraining();
+
+  /* client wall */
+  $("#wall").innerHTML = CLIENTS.map(c =>
+    `<div class="tile s-${c.s}" title="${L(...SECLABEL[c.s])}"><span>${c.n}</span><b>×${c.c}</b></div>`).join("");
+  $("#legend").innerHTML = Object.keys(SECLABEL).map(k =>
+    `<span><i style="background:var(--x)" class="s-${k}"></i>${L(...SECLABEL[k])}</span>`).join("");
+  $$("#legend i").forEach(i => {
+    const cls = [...i.classList].find(c => c.startsWith("s-"));
+    i.style.background = getComputedStyle(document.querySelector("." + cls)).borderLeftColor;
+  });
+
+  /* books */
+  $("#shelf").innerHTML = BOOKS.map(b => `
+    <div class="book">
+      <div class="cover3d"><div class="face" style="background:linear-gradient(150deg,${b.c2},${b.c1})">
+        <h3>${b.t}${b.vol ? ` <span style="color:var(--amber)">${b.vol}</span>` : ""}</h3>
+        <span class="by">Aj. NesT the Series</span></div></div>
+      <div class="info">
+        <b>${b.t} ${b.vol}</b>
+        <span>${L(b.sub, b.sube)}</span>
+        ${b.price ? `<span class="price">${b.price}</span>` : ""}
+        <div class="buyrow">${b.buy.map(([n,u]) => `<a class="buy" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
+        ${b.toc.length ? `<details><summary>${L("สารบัญ","Contents")} · ${b.toc.length} ${L("บท","chapters")}</summary><ol>${b.toc.map(t => `<li>${t}</li>`).join("")}</ol></details>` : ""}
+      </div>
+    </div>`).join("");
+
+  /* publications */
+  const jn = PUBS.filter(p => p.k === "journal").length, aw = PUBS.filter(p => p.aw).length;
+  $("#pubfilter").innerHTML = [
+    ["all", `${L("ทั้งหมด","All")} · ${PUBS.length}`],
+    ["journal", `${L("วารสาร","Journal")} · ${jn}`],
+    ["conf", `${L("ประชุมวิชาการ","Conference")} · ${PUBS.length - jn}`],
+    ["award", `Best Paper · ${aw}`]
+  ].map(([k,v]) => `<button type="button" data-p="${k}" class="${pubFilter===k?"on":""}">${v}</button>`).join("");
+  paintPubs();
+
+  /* teaching */
+  $("#teachGrid").innerHTML = TEACHING.map((t,i) =>
+    `<div class="chip-i"><i>${String(i+1).padStart(2,"0")}</i><span>${t}</span></div>`).join("");
+
+  /* student projects */
+  const years = [...new Set(PROJECTS.map(p => p.y))].sort((a,b) => a - b);
+  const byYear = y => PROJECTS.filter(p => p.y === y);
+  const maxN = Math.max(...years.map(y => byYear(y).length));
+  $("#spark").innerHTML = years.map((y,i) => {
+    const n = byYear(y).length;
+    return `<button type="button" data-y="${y}" class="${i===years.length-1?"on":""}" aria-label="${y}: ${n}">
+      <span class="cnt">${n}</span><span class="bar" style="height:${Math.round(n/maxN*72)+10}%"></span><span class="yl">${y}</span></button>`;
+  }).join("");
+  paintYear(years[years.length-1]);
+
+  /* credentials */
+  $("#eduList").innerHTML = EDU.map(e => `
+    <div class="edu-i">
+      <span class="deg">${e.deg}</span>
+      <span class="inst">${e.inst}</span>
+      ${e.hon ? `<span class="award-chip hon">${e.hon}</span>` : ""}
+      <span class="note">${e.note}</span>
+    </div>`).join("");
+  $("#certN").textContent = CERTS.length;
+  $("#certList").innerHTML = CERTS.map(c => `<div class="cert"><b>${c.t}</b><span>${c.o}</span></div>`).join("");
+
+  wire();
+}
+
+function paintTraining(){
+  const q = query.trim().toLowerCase();
+  const list = TRAINING.filter(t =>
+    (catFilter === "all" || t.k === catFilter) &&
+    (secFilter === "all" || t.s === secFilter) &&
+    (!q || (t.t + " " + t.d + " " + t.c).toLowerCase().includes(q)));
+  $("#resline").innerHTML = list.length
+    ? `${L("แสดง","Showing")} <b>${list.length}</b> ${L("จาก","of")} ${TRAINING.length} ${L("หลักสูตร","programs")}`
+    : L("ไม่พบหลักสูตรที่ตรงกับเงื่อนไข — ลองคำอื่นดูครับ","No programs match those filters — try another term.");
+  $("#trainRows").innerHTML = list.map(t => `
+    <article class="row-i">
+      <span class="no">#${String(t.n).padStart(3,"0")}</span>
+      <div><h4>${esc(t.t)}</h4><p>${esc(t.d)}</p></div>
+      <div class="side">
+        <span class="cl-badge">${t.c}</span>
+        <span class="kchip k-${t.k}">${L(...CATLABEL[t.k])}</span>
+      </div>
+    </article>`).join("");
+}
+
+function paintPubs(){
+  const list = PUBS.filter(p => pubFilter === "all" || (pubFilter === "award" ? p.aw : p.k === pubFilter));
+  $("#pubList").innerHTML = list.map(p => `
+    <article class="pub">
+      <span class="yr">${p.y}</span>
+      <div>
+        <h4>${esc(p.t)}</h4>
+        <p class="au">${esc(p.a)}</p>
+        <p class="vn">${esc(p.v)}</p>
+        ${p.aw ? `<div class="flags"><span class="award-chip">★ Best Paper Award</span></div>` : ""}
+      </div>
+    </article>`).join("");
+}
+
+function paintYear(y){
+  $("#arcGrid").innerHTML = PROJECTS.filter(p => p.y === y).map(p => `
+    <article class="arc">
+      <span class="yr">${p.y}</span>
+      <h3>${esc(p.t)}</h3>
+      <p class="en">${esc(p.e)}</p>
+      ${p.aw ? `<p class="aw">${esc(p.aw)}</p>` : ""}
+    </article>`).join("");
+}
+
+/* ============ WIRING ============ */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("seen");
+  io.unobserve(e.target);
+}), {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+
+function wire(){
+  $$(".rv,.stat").forEach(el => io.observe(el));
+
+  $$("#catrow button").forEach(b => b.addEventListener("click", () => {
+    catFilter = b.dataset.c;
+    $$("#catrow button").forEach(x => x.classList.toggle("on", x === b));
+    paintTraining();
+  }));
+  $$("#secrow button").forEach(b => b.addEventListener("click", () => {
+    secFilter = b.dataset.s;
+    $$("#secrow button").forEach(x => x.classList.toggle("on", x === b));
+    paintTraining();
+  }));
+  $$("#pubfilter button").forEach(b => b.addEventListener("click", () => {
+    pubFilter = b.dataset.p;
+    $$("#pubfilter button").forEach(x => x.classList.toggle("on", x === b));
+    paintPubs();
+  }));
+  $$("#spark button").forEach(b => b.addEventListener("click", () => {
+    $$("#spark button").forEach(x => x.classList.toggle("on", x === b));
+    paintYear(+b.dataset.y);
+  }));
+
+  $$(".dom").forEach(card => {
+    const spot = card.querySelector(".spot");
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      spot.style.left = (e.clientX - r.left) + "px";
+      spot.style.top = (e.clientY - r.top) + "px";
+    });
+  });
+}
+
+$("#q").addEventListener("input", e => { query = e.target.value; paintTraining(); });
+
+/* counters */
+$$("[data-count]").forEach(el => {
+  new IntersectionObserver((es,ob) => es.forEach(e => {
+    if(!e.isIntersecting) return; ob.disconnect();
+    const target = parseFloat(el.dataset.count), sfx = el.dataset.suffix || "";
+    const t0 = performance.now(), dur = reduce ? 1 : 1500;
+    (function step(t){
+      const p = Math.min(1,(t - t0)/dur), e2 = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target*e2).toLocaleString("en-US") + sfx;
+      if(p < 1) requestAnimationFrame(step);
+    })(t0);
+  }), {threshold:.5}).observe(el);
+});
+
+/* typewriter */
+const ROLES_TH = ["วิทยากร Generative AI สำหรับองค์กร","ที่ปรึกษา AI Transformation & Governance","นักออกแบบการเรียนรู้ยุค AI","ผู้ก่อตั้ง GlurGeek.com","ผู้เขียนหนังสือ ChatGPT x Generative AI"];
+const ROLES_EN = ["Generative AI trainer for enterprises","AI transformation & governance advisor","Learning architect for the AI era","Founder of GlurGeek.com","Author, ChatGPT x Generative AI"];
+let roleIdx = 0, roleChar = 0, roleDel = false;
+(function typeLoop(){
+  const list = lang === "th" ? ROLES_TH : ROLES_EN;
+  const full = list[roleIdx % list.length];
+  roleChar += roleDel ? -1 : 1;
+  $("#role").textContent = full.slice(0, Math.max(0, roleChar));
+  let wait = roleDel ? 26 : 55;
+  if(!roleDel && roleChar >= full.length){ roleDel = true; wait = 1900; }
+  else if(roleDel && roleChar <= 0){ roleDel = false; roleIdx++; wait = 240; }
+  setTimeout(typeLoop, reduce ? 5000 : wait);
+})();
+
+/* nav */
+const topbar = $("#topbar");
+const secIds = ["top","expertise","record","books","research","teaching","studio","credentials","book-me"];
+const secs = secIds.map(id => document.getElementById(id));
+function onScroll(){
+  topbar.classList.toggle("stuck", scrollY > 24);
+  const mid = scrollY + innerHeight * .35;
+  let cur = 0;
+  secs.forEach((s,i) => { if(s && s.offsetTop <= mid) cur = i; });
+  $$(".rail a").forEach((a,i) => a.classList.toggle("on", i === cur));
+  $$(".navlinks a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + secIds[cur]));
+}
+addEventListener("scroll", onScroll, {passive:true});
+$("#burger").addEventListener("click", () => {
+  const n = $("#navlinks"), open = n.classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded", String(open));
+});
+$$(".navlinks a").forEach(a => a.addEventListener("click", () => $("#navlinks").classList.remove("open")));
+
+/* form */
+$("#bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const note = $("#formnote");
+  note.textContent = L("✓ รับคำขอแล้ว (ต้นแบบ) — เว็บจริงจะบันทึกลงฐานข้อมูลและแจ้งเตือนทางอีเมลทันที",
+                       "✓ Request captured (prototype) — the live site saves it and emails you.");
+  note.style.color = "var(--teal)";
+});
+
+/* background constellation */
+const cv = $("#field"), ctx = cv.getContext("2d");
+let pts = [], mx = 0, my = 0, tmx = 0, tmy = 0, scrollK = 0;
+function size(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n = innerWidth < 720 ? 44 : innerWidth < 1200 ? 76 : 112;
+  pts = Array.from({length:n}, () => ({
+    x: Math.random()*innerWidth, y: Math.random()*innerHeight, z: .3 + Math.random()*.7,
+    vx:(Math.random()-.5)*.16, vy:(Math.random()-.5)*.16, r: Math.random()*1.5 + .5
+  }));
+}
+size(); addEventListener("resize", size);
+addEventListener("pointermove", e => { tmx = e.clientX/innerWidth - .5; tmy = e.clientY/innerHeight - .5; }, {passive:true});
+addEventListener("scroll", () => { scrollK = scrollY; }, {passive:true});
+
+function frame(){
+  mx += (tmx - mx) * .045; my += (tmy - my) * .045;
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  const par = scrollK % innerHeight;
+  for(const p of pts){
+    p.x += p.vx * p.z; p.y += p.vy * p.z;
+    if(p.x < -30) p.x = innerWidth+30; if(p.x > innerWidth+30) p.x = -30;
+    if(p.y < -30) p.y = innerHeight+30; if(p.y > innerHeight+30) p.y = -30;
+    const dx = p.x + mx * 70 * p.z, dy = p.y + my * 70 * p.z - par * .12 * p.z;
+    p._x = dx;
+    p._y = ((dy % (innerHeight+60)) + innerHeight+60) % (innerHeight+60) - 30;
+  }
+  for(let i=0;i<pts.length;i++){
+    const a = pts[i];
+    for(let j=i+1;j<pts.length;j++){
+      const b = pts[j], dx = a._x-b._x, dy = a._y-b._y, d2 = dx*dx+dy*dy;
+      if(d2 < 15000){
+        ctx.strokeStyle = `rgba(255,176,32,${((1 - d2/15000) * .28 * Math.min(a.z,b.z)).toFixed(3)})`;
+        ctx.lineWidth = .6;
+        ctx.beginPath(); ctx.moveTo(a._x,a._y); ctx.lineTo(b._x,b._y); ctx.stroke();
+      }
+    }
+  }
+  for(const p of pts){
+    ctx.fillStyle = p.z > .78 ? `rgba(79,216,196,${(p.z*.7).toFixed(2)})` : `rgba(220,230,255,${(p.z*.55).toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(p._x, p._y, p.r * p.z * 1.6, 0, 6.284); ctx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+if(!reduce) frame();
+
+applyLang();
+onScroll();
+})();
+</script>
+</body></html>
