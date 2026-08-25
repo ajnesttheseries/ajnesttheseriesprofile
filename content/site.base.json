@@ -1,0 +1,626 @@
+{
+ "meta": {
+  "brand": "NesT.the Series",
+  "nameTh": "ทศพล บ้านคลองสี่",
+  "nameEn": "Todsapon Banklongsi",
+  "display": "Aj. NesT\nthe Series",
+  "eyebrow": {
+   "th": "Educator · Speaker · Author",
+   "en": "Educator · Speaker · Author"
+  },
+  "position": {
+   "th": "หัวหน้าภาควิชาวิศวกรรมระบบอัจฉริยะและนวัตกรรมดิจิทัล คณะวิศวกรรมศาสตร์ มหาวิทยาลัยกรุงเทพ",
+   "en": "Head of Department, Intelligent Systems and Digital Innovation Engineering, School of Engineering, Bangkok University"
+  },
+  "rolesTh": [
+   "แบ่งปันเรื่อง Generative AI ให้คนทำงาน",
+   "ออกแบบการเรียนรู้ยุค AI",
+   "ผู้ก่อตั้ง GlurGeek.com",
+   "ผู้เขียนหนังสือ ChatGPT × Generative AI"
+  ],
+  "rolesEn": [
+   "Sharing generative AI with working people",
+   "Designing learning for the AI era",
+   "Founder of GlurGeek.com",
+   "Author, ChatGPT × Generative AI"
+  ],
+  "lede": {
+   "th": "หน้านี้คือที่รวมผลงานของผม — หลักสูตรที่เคยไปแบ่งปัน หนังสือที่เขียน งานวิจัยที่ตีพิมพ์ และผลงานนักศึกษาที่ดูแล เก็บไว้ให้ค้นดูได้ทั้งหมด",
+   "en": "This page collects my work — the programs I've shared, the books I've written, the research I've published, and the student projects I've supervised. All of it, searchable."
+  },
+  "portraitNote": {
+   "th": "ใส่รูปจริงตรงนี้",
+   "en": "portrait slot"
+  }
+ },
+ "quick": [
+  {
+   "k": "Focus",
+   "v": {
+    "th": "Generative AI · Data · Learning Design",
+    "en": "Generative AI · Data · Learning Design"
+   }
+  },
+  {
+   "k": "Role",
+   "v": {
+    "th": "หัวหน้าภาควิชา · มหาวิทยาลัยกรุงเทพ",
+    "en": "Head of Department · Bangkok University"
+   }
+  },
+  {
+   "k": "Degrees",
+   "v": {
+    "th": "Ph.D. Candidate · M.Eng (จุฬาฯ) · B.Eng เกียรตินิยมอันดับ 1",
+    "en": "Ph.D. Candidate · M.Eng (Chula) · B.Eng First Class Honors"
+   }
+  },
+  {
+   "k": "Language",
+   "v": {
+    "th": "ไทย / English",
+    "en": "Thai / English"
+   }
+  },
+  {
+   "k": "Community",
+   "v": {
+    "th": "GlurGeek.com",
+    "en": "GlurGeek.com"
+   }
+  }
+ ],
+ "stats": [
+  {
+   "v": 119,
+   "suffix": "",
+   "label": {
+    "th": "หลักสูตรที่ไปแบ่งปัน",
+    "en": "Programs delivered"
+   }
+  },
+  {
+   "v": 50,
+   "suffix": "+",
+   "label": {
+    "th": "องค์กรและสถาบัน",
+    "en": "Organizations reached"
+   }
+  },
+  {
+   "v": 51,
+   "suffix": "",
+   "label": {
+    "th": "รายวิชาที่เคยสอน",
+    "en": "Courses taught"
+   }
+  },
+  {
+   "v": 25,
+   "suffix": "",
+   "label": {
+    "th": "ผลงานตีพิมพ์",
+    "en": "Publications"
+   }
+  },
+  {
+   "v": 4,
+   "suffix": "",
+   "label": {
+    "th": "หนังสือที่เขียน",
+    "en": "Books authored"
+   }
+  },
+  {
+   "v": 18,
+   "suffix": "+",
+   "label": {
+    "th": "ปีในการสอน",
+    "en": "Years teaching"
+   }
+  }
+ ],
+ "orgTypes": [
+  {
+   "id": "plc",
+   "label": {
+    "th": "บริษัทมหาชน",
+    "en": "Public companies"
+   },
+   "color": "#c98500"
+  },
+  {
+   "id": "ltd",
+   "label": {
+    "th": "บริษัทจำกัด",
+    "en": "Private companies"
+   },
+   "color": "#d55181"
+  },
+  {
+   "id": "soe",
+   "label": {
+    "th": "รัฐวิสาหกิจ",
+    "en": "State enterprises"
+   },
+   "color": "#3fa03f"
+  },
+  {
+   "id": "gov",
+   "label": {
+    "th": "หน่วยงานภาครัฐ",
+    "en": "Government agencies"
+   },
+   "color": "#3987e5"
+  },
+  {
+   "id": "edu",
+   "label": {
+    "th": "มหาวิทยาลัยและสถาบันการศึกษา",
+    "en": "Universities & institutes"
+   },
+   "color": "#d95926"
+  },
+  {
+   "id": "assoc",
+   "label": {
+    "th": "สมาคมและองค์กรอื่น ๆ",
+    "en": "Associations & others"
+   },
+   "color": "#199e70"
+  }
+ ],
+ "cats": [
+  {
+   "id": "ai",
+   "label": {
+    "th": "Generative AI",
+    "en": "Generative AI"
+   }
+  },
+  {
+   "id": "data",
+   "label": {
+    "th": "Data & BI",
+    "en": "Data & BI"
+   }
+  },
+  {
+   "id": "design",
+   "label": {
+    "th": "Design & Innovation",
+    "en": "Design & Innovation"
+   }
+  },
+  {
+   "id": "excel",
+   "label": {
+    "th": "Excel",
+    "en": "Excel"
+   }
+  },
+  {
+   "id": "code",
+   "label": {
+    "th": "Programming",
+    "en": "Programming"
+   }
+  },
+  {
+   "id": "other",
+   "label": {
+    "th": "อื่น ๆ",
+    "en": "Other"
+   }
+  }
+ ],
+ "domains": [
+  {
+   "t": {
+    "th": "Generative AI สำหรับคนทำงาน",
+    "en": "Generative AI for working people"
+   },
+   "d": {
+    "th": "73 จาก 119 หลักสูตรเป็นเรื่องนี้ ทั้งผู้บริหาร ผู้จัดการ HR ฝ่ายขาย วิศวกร และบุคลากรทางการแพทย์ ครอบคลุมทั้งการออกแบบ workflow ใหม่และธรรมาภิบาลการใช้ AI",
+    "en": "73 of 119 programs. Executives, managers, HR, sales, engineers and medical staff — covering workflow redesign and AI governance."
+   },
+   "tags": [
+    "ChatGPT",
+    "Copilot",
+    "Gemini",
+    "Prompt Engineering",
+    "AI Agents",
+    "AI Governance"
+   ]
+  },
+  {
+   "t": {
+    "th": "การสร้างภาพและวิเคราะห์ข้อมูล",
+    "en": "Data visualization & analytics"
+   },
+   "d": {
+    "th": "สอน Tableau ให้ธนาคารแห่งประเทศไทยต่อเนื่องหลายรุ่น ทั้ง Basics, Advanced และ Prep Builder รวมถึง Power BI และ Excel Dashboard",
+    "en": "Recurring Tableau instructor at the Bank of Thailand — Basics, Advanced and Prep Builder — plus Power BI and Excel dashboards."
+   },
+   "tags": [
+    "Tableau",
+    "Power BI",
+    "Excel",
+    "ESG Data",
+    "Storytelling"
+   ]
+  },
+  {
+   "t": {
+    "th": "วิศวกรรมซอฟต์แวร์และระบบ",
+    "en": "Software & systems engineering"
+   },
+   "d": {
+    "th": "สอนมาแล้ว 51 รายวิชา ตั้งแต่ C, Java, Python, โครงสร้างข้อมูล, ระบบดิจิทัล, ไมโครโปรเซสเซอร์ ไปจนถึง Full-stack และ Agile/Scrum",
+    "en": "51 university courses — C, Java, Python, data structures, digital systems, microprocessors, full-stack and Agile/Scrum."
+   },
+   "tags": [
+    "Python",
+    "Java",
+    "C/C++",
+    "Arduino",
+    "Agile",
+    "Full-stack"
+   ]
+  },
+  {
+   "t": {
+    "th": "การออกแบบการเรียนรู้และเทคโนโลยีการศึกษา",
+    "en": "Learning design & educational technology"
+   },
+   "d": {
+    "th": "หัวข้อวิจัยปริญญาเอกโดยตรง ทั้ง Project-based Learning, Flipped Classroom, Blended Learning และระบบ e-Learning ที่วัดสมรรถนะได้จริง",
+    "en": "My doctoral research area — project-based learning, flipped classroom, blended learning, and e-learning that measures competency."
+   },
+   "tags": [
+    "PBL",
+    "Flipped Classroom",
+    "Competency Assessment",
+    "e-Learning"
+   ]
+  },
+  {
+   "t": {
+    "th": "การคิดเชิงออกแบบและนวัตกรรม",
+    "en": "Design thinking & innovation"
+   },
+   "d": {
+    "th": "เป็นวิทยากรและ Mentor ให้ SET Hackathon, CEO Chula Beat the Biz, Sci-Soft Power Hackathon และโครงการบ่มเพาะผู้ประกอบการหลายรุ่น",
+    "en": "Facilitator and mentor for SET Hackathon, CEO Chula Beat the Biz, Sci-Soft Power Hackathon and several startup incubation cohorts."
+   },
+   "tags": [
+    "Design Thinking",
+    "Business Model Canvas",
+    "Miro",
+    "Figma",
+    "Hackathon"
+   ]
+  },
+  {
+   "t": {
+    "th": "ความปลอดภัยเว็บเซอร์วิสและงานวิจัย",
+    "en": "Web service security & research"
+   },
+   "d": {
+    "th": "วิทยานิพนธ์ปริญญาโทจากจุฬาฯ ด้าน Security Measurement Model สำหรับ Web Service พร้อมรางวัล Best Paper Award 2 รางวัล",
+    "en": "Chulalongkorn master's thesis on a security measurement model for web services, with two Best Paper Awards."
+   },
+   "tags": [
+    "Web Service Security",
+    "Research Methodology",
+    "Best Paper ×2"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "t": "เก่งงานและฉลาดหาเงินด้วยเอไอ ChatGPT × Generative AI",
+   "vol": "Vol.1",
+   "price": "450.-",
+   "sub": {
+    "th": "เหมาะกับคนทำงานทั่วไปและเฉพาะทาง — เพิ่มประสิทธิภาพงาน พัฒนางานเขียน ค้นคว้า สร้างงานวิจัย บริหารโปรเจกต์",
+    "en": "For professionals — productivity, writing, research and project management with AI"
+   },
+   "c1": "#2A1705",
+   "c2": "#8A5406",
+   "toc": [
+    "เปลี่ยนคนธรรมดาให้เก่งแบบมืออาชีพด้วย AI",
+    "Generative AI Career & Skills",
+    "Prompt Engineering: ศาสตร์แห่งการออกแบบคำสั่ง",
+    "Generative AI Tools: สำรวจเครื่องมือ",
+    "ChatGPT Voice พูดคุยและสั่งงานด้วยเสียง",
+    "Prompt Engineering Frameworks",
+    "AI-Assisted Writing ด้วย ChatGPT & Claude",
+    "AI-Assisted Project Management",
+    "Modern Search Engine: ChatGPT Search & Perplexity",
+    "สร้างงานวิจัยฉลาดล้ำด้วย ChatGPT & SciSpace"
+   ],
+   "buy": [
+    [
+     "Shopee",
+     "https://shope.ee/40GdSo8mwL"
+    ],
+    [
+     "Lazada",
+     "https://s.lazada.co.th/l.34g3"
+    ],
+    [
+     "Serazu",
+     "https://serazu.com/web/S/VSkKR"
+    ],
+    [
+     "TikTok",
+     "https://vt.tiktok.com/ZSkrT2nqg/"
+    ]
+   ]
+  },
+  {
+   "t": "เก่งงานและฉลาดหาเงินด้วยเอไอ ChatGPT × Generative AI",
+   "vol": "Vol.2",
+   "price": "450.-",
+   "sub": {
+    "th": "เหมาะกับสายครีเอทีฟและนักพัฒนา — สร้างคอนเทนต์ ปั้นโฆษณา วิเคราะห์ตลาด พัฒนาซอฟต์แวร์ ขายของออนไลน์",
+    "en": "For creatives and developers — content, ads, market research, software and online selling"
+   },
+   "c1": "#04201C",
+   "c2": "#0E6656",
+   "toc": [
+    "AI-Powered Market Research Assistant",
+    "AI-Powered DataViz: เปลี่ยนข้อมูลเป็นภาพ",
+    "AI-assisted Coding: สร้างโค้ดด้วย AI",
+    "AI Image Synthesis: สร้างภาพตามสั่ง",
+    "Creative AI Videos: เปลี่ยนไอเดียเป็นวิดีโอ",
+    "AI Music + Stock Music: สร้างรายได้ด้วยเพลง",
+    "AI Presentation: งานนำเสนอเสร็จในไม่กี่วินาที",
+    "Scheduled Tasks: ให้ ChatGPT เตือนทุกงาน"
+   ],
+   "buy": [
+    [
+     "Shopee",
+     "https://s.shopee.co.th/3LF2kHy4xz"
+    ],
+    [
+     "Lazada",
+     "https://s.lazada.co.th/s.CUewU"
+    ],
+    [
+     "Serazu",
+     "https://serazu.com/web/S/qOmYR"
+    ],
+    [
+     "TikTok",
+     "https://vt.tiktok.com/ZSkgvSDkF/"
+    ]
+   ]
+  },
+  {
+   "t": "Practical Data Visualization & Analytics with Tableau",
+   "vol": "",
+   "price": "425.-",
+   "sub": {
+    "th": "ปูพื้นฐานถึงประยุกต์ใช้ — นำเข้าข้อมูล สร้างชาร์ต คำสั่งสถิติ Dynamic Dashboard และการเล่าเรื่องด้วยข้อมูล",
+    "en": "Foundations to application — data prep, charts, statistics, dynamic dashboards and data storytelling"
+   },
+   "c1": "#101836",
+   "c2": "#2E4794",
+   "toc": [
+    "รู้จัก Tableau ในฐานะ Business Science ที่มี AI-Powered Analytics",
+    "การติดตั้งและเลือกใช้งานให้เหมาะสม",
+    "การนำเข้าข้อมูลและสร้างชาร์ตรูปแบบต่าง ๆ",
+    "คำสั่งทางสถิติ การสร้างสูตรและเงื่อนไข",
+    "การทำนายข้อมูลและ Dynamic Dashboard",
+    "Workshops: Data Visualization & Storytelling แบบ Step by Step"
+   ],
+   "buy": [
+    [
+     "Shopee",
+     "https://shope.ee/2AhZa26kRG"
+    ],
+    [
+     "Lazada",
+     "https://bit.ly/41yunRY"
+    ],
+    [
+     "Serazu",
+     "https://serazu.com/web/product/4374"
+    ]
+   ]
+  },
+  {
+   "t": "Practical Microcontroller Programming with Arduino",
+   "vol": "",
+   "price": "",
+   "sub": {
+    "th": "เรียนง่ายเป็นเร็ว ออกแบบมาให้เรียนได้ทั้งเด็กและผู้ใหญ่ มีทั้งเล่มกระดาษและ E-Book",
+    "en": "Designed to be learnable by kids and adults alike — print and e-book"
+   },
+   "c1": "#2B0A12",
+   "c2": "#8C2440",
+   "toc": [],
+   "buy": [
+    [
+     "Shopee",
+     "https://shope.ee/89rPOnCvVg"
+    ],
+    [
+     "Lazada",
+     "https://bit.ly/3NGyGTP"
+    ],
+    [
+     "ookbee",
+     "http://bitly.ws/rnRB"
+    ],
+    [
+     "meb",
+     "http://bitly.ws/rnRF"
+    ],
+    [
+     "SE-ED",
+     "http://bitly.ws/rnTq"
+    ]
+   ]
+  }
+ ],
+ "edu": [
+  {
+   "deg": "Ph.D. Candidate — Computer Education",
+   "inst": "Department of Computer Education, Faculty of Technical Education, King Mongkut's University of Technology North Bangkok",
+   "note": {
+    "th": "กำลังศึกษา · งานวิจัย: ระบบ e-Learning เพื่อพัฒนาสมรรถนะการเขียนโปรแกรม",
+    "en": "In progress · Research: e-learning systems for programming competency"
+   },
+   "hon": ""
+  },
+  {
+   "deg": "M.Eng. — Computer Engineering",
+   "inst": "Department of Computer Engineering, Faculty of Engineering, Chulalongkorn University",
+   "note": {
+    "th": "Advisor: Assoc.Prof.Dr. Twittie Senivongse · Thesis: A Security Measurement Model for Web Service Based on Provision of Attack Countermeasures",
+    "en": "Advisor: Assoc.Prof.Dr. Twittie Senivongse · Thesis: A Security Measurement Model for Web Service Based on Provision of Attack Countermeasures"
+   },
+   "hon": ""
+  },
+  {
+   "deg": "B.Eng. — Computer Engineering",
+   "inst": "Department of Computer Engineering, Faculty of Engineering, Bangkok University",
+   "note": {
+    "th": "Advisor: A. Thanomsak Ajjanapanya · Senior Project: A Development of Home Robot (Image Processing and Robot Control)",
+    "en": "Advisor: A. Thanomsak Ajjanapanya · Senior Project: A Development of Home Robot (Image Processing and Robot Control)"
+   },
+   "hon": "First Class Honors"
+  }
+ ],
+ "contacts": [
+  {
+   "k": "Email",
+   "v": "ajnesttheseries@gmail.com",
+   "url": "mailto:ajnesttheseries@gmail.com"
+  },
+  {
+   "k": "Facebook",
+   "v": "Aj. NesT the Series",
+   "url": "https://www.facebook.com/ajnesttheseries/"
+  },
+  {
+   "k": "Instagram",
+   "v": "@ajnesttheseries",
+   "url": "https://www.instagram.com/ajnesttheseries/"
+  },
+  {
+   "k": "YouTube",
+   "v": "@ajnesttheseries",
+   "url": "https://www.youtube.com/ajnesttheseries"
+  },
+  {
+   "k": "Community",
+   "v": "GlurGeek.com",
+   "url": "http://www.glurgeek.com/"
+  }
+ ],
+ "copy": {
+  "expertise": {
+   "eyebrow": "01 — Focus areas",
+   "h2": {
+    "th": "เรื่องที่ผมทำและสนใจ",
+    "en": "What I work on"
+   },
+   "p": {
+    "th": "ผมอยู่ตรงจุดตัดของสามโลก — วิศวกรรมคอมพิวเตอร์ ข้อมูลและการวิเคราะห์ และการออกแบบการเรียนรู้ เนื้อหาจึงลึกพอสำหรับคนสายเทคนิค แต่ยังเล่าให้คนทั่วไปเข้าใจได้",
+    "en": "I sit where three worlds meet — computer engineering, data and analytics, and learning design. Deep enough for technical people, plain enough for everyone else."
+   }
+  },
+  "record": {
+   "eyebrow": "02 — Programs",
+   "h2": {
+    "th": "หลักสูตรที่เคยไปแบ่งปัน 119 ครั้ง",
+    "en": "119 programs I've delivered"
+   },
+   "p": {
+    "th": "บันทึกทั้งหมด ไม่ได้คัดเฉพาะที่ดูดี คลิกที่แท่งกราฟหรือพิมพ์ค้นหาเพื่อดูเฉพาะกลุ่มที่สนใจ",
+    "en": "The complete record, not a highlight reel. Click a bar or type to search."
+   }
+  },
+  "orgs": {
+   "eyebrow": "02b — Organizations",
+   "h2": {
+    "th": "องค์กรและสถาบันที่เคยร่วมงาน",
+    "en": "Organizations I've worked with"
+   },
+   "p": {
+    "th": "จัดกลุ่มตามประเภทองค์กร",
+    "en": "Grouped by organization type."
+   }
+  },
+  "books": {
+   "eyebrow": "03 — Books",
+   "h2": {
+    "th": "หนังสือที่เขียน",
+    "en": "Books I've written"
+   },
+   "p": {
+    "th": "มีจำหน่ายที่ SE-ED Book, B2S, ร้านนายอินทร์, Kinokuniya, ศูนย์หนังสือจุฬาฯ และช่องทางออนไลน์",
+    "en": "Available at SE-ED, B2S, Naiin, Kinokuniya, Chula Book Centre and online."
+   }
+  },
+  "research": {
+   "eyebrow": "04 — Research",
+   "h2": {
+    "th": "ผลงานตีพิมพ์ 25 เรื่อง (2008–2025)",
+    "en": "25 publications (2008–2025)"
+   },
+   "p": {
+    "th": "รวมรางวัล Best Paper Award 2 รางวัล",
+    "en": "Including two Best Paper Awards."
+   }
+  },
+  "teaching": {
+   "eyebrow": "05 — Courses",
+   "h2": {
+    "th": "51 รายวิชาที่เคยสอน",
+    "en": "51 university courses taught"
+   },
+   "p": {
+    "th": "ตั้งแต่แคลคูลัสและวงจรดิจิทัล ไปจนถึง Machine Learning และ Business Intelligence",
+    "en": "From calculus and digital circuits to machine learning and business intelligence."
+   }
+  },
+  "studio": {
+   "eyebrow": "06 — Student work",
+   "h2": {
+    "th": "ผลงานนักศึกษาที่ดูแล",
+    "en": "Student projects I supervised"
+   },
+   "p": {
+    "th": "แท่งกราฟคือจำนวนโปรเจกต์แต่ละปี คลิกเพื่อดูรายการ หลายชิ้นได้รางวัลระดับชาติ NSC และ TRUE LAB CONTEST",
+    "en": "Each bar is a year's projects — click to open. Several won national NSC and TRUE LAB awards."
+   }
+  },
+  "credentials": {
+   "eyebrow": "07 — Background",
+   "h2": {
+    "th": "การศึกษาและการอบรมเพิ่มเติม",
+    "en": "Education & continuing training"
+   },
+   "p": {
+    "th": "",
+    "en": ""
+   }
+  },
+  "contact": {
+   "eyebrow": "08 — Say hello",
+   "h2": {
+    "th": "ทักทายกันได้",
+    "en": "Say hello"
+   },
+   "p": {
+    "th": "อยากคุยเรื่องงาน แลกเปลี่ยนความรู้ หรือชวนไปแบ่งปัน ทักมาทางอีเมลหรือโซเชียลได้เลยครับ ยินดีเสมอ",
+    "en": "Want to talk shop, swap ideas, or invite me to share something? Email or social — always happy to hear from you."
+   }
+  }
+ }
+}
