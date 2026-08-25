@@ -13,20 +13,20 @@
    "en": "Head of Department, Intelligent Systems and Digital Innovation Engineering, School of Engineering, Bangkok University"
   },
   "rolesTh": [
+   "สอนฟรีบน GlurGeek.com",
    "แบ่งปันเรื่อง Generative AI ให้คนทำงาน",
-   "ออกแบบการเรียนรู้ยุค AI",
-   "ผู้ก่อตั้ง GlurGeek.com",
-   "ผู้เขียนหนังสือ ChatGPT × Generative AI"
+   "ผู้เขียนหนังสือ ChatGPT × Generative AI",
+   "ออกแบบการเรียนรู้ยุค AI"
   ],
   "rolesEn": [
+   "Teaching free on GlurGeek.com",
    "Sharing generative AI with working people",
-   "Designing learning for the AI era",
-   "Founder of GlurGeek.com",
-   "Author, ChatGPT × Generative AI"
+   "Author, ChatGPT × Generative AI",
+   "Designing learning for the AI era"
   ],
   "lede": {
-   "th": "หน้านี้คือที่รวมผลงานของผม — หลักสูตรที่เคยไปแบ่งปัน หนังสือที่เขียน งานวิจัยที่ตีพิมพ์ และผลงานนักศึกษาที่ดูแล เก็บไว้ให้ค้นดูได้ทั้งหมด",
-   "en": "This page collects my work — the programs I've shared, the books I've written, the research I've published, and the student projects I've supervised. All of it, searchable."
+   "th": "ที่นี่คือห้องเรียนออนไลน์และคลังผลงานของผม — คอร์สเรียนฟรี หนังสือที่เขียน งานวิจัยที่ตีพิมพ์ และหลักสูตรที่เคยไปแบ่งปันกับองค์กรต่าง ๆ เปิดให้ทุกคนเข้ามาเรียนและแลกเปลี่ยนกันได้",
+   "en": "An open classroom and a record of my work — free courses, books, published research, and the programs I've shared with organizations. Come learn, and come teach."
   },
   "portraitNote": {
    "th": "ใส่รูปจริงตรงนี้",
@@ -71,6 +71,14 @@
   }
  ],
  "stats": [
+  {
+   "v": 8,
+   "suffix": "",
+   "label": {
+    "th": "คอร์สออนไลน์เรียนฟรี",
+    "en": "Free online courses"
+   }
+  },
   {
    "v": 119,
    "suffix": "",
@@ -524,7 +532,7 @@
  ],
  "copy": {
   "expertise": {
-   "eyebrow": "01 — Focus areas",
+   "eyebrow": "02 — Focus areas",
    "h2": {
     "th": "เรื่องที่ผมทำและสนใจ",
     "en": "What I work on"
@@ -535,7 +543,7 @@
    }
   },
   "record": {
-   "eyebrow": "02 — Programs",
+   "eyebrow": "03 — Programs",
    "h2": {
     "th": "หลักสูตรที่เคยไปแบ่งปัน 119 ครั้ง",
     "en": "119 programs I've delivered"
@@ -557,7 +565,7 @@
    }
   },
   "books": {
-   "eyebrow": "03 — Books",
+   "eyebrow": "04 — Books",
    "h2": {
     "th": "หนังสือที่เขียน",
     "en": "Books I've written"
@@ -568,7 +576,7 @@
    }
   },
   "research": {
-   "eyebrow": "04 — Research",
+   "eyebrow": "05 — Research",
    "h2": {
     "th": "ผลงานตีพิมพ์ 25 เรื่อง (2008–2025)",
     "en": "25 publications (2008–2025)"
@@ -579,7 +587,7 @@
    }
   },
   "teaching": {
-   "eyebrow": "05 — Courses",
+   "eyebrow": "06 — Courses",
    "h2": {
     "th": "51 รายวิชาที่เคยสอน",
     "en": "51 university courses taught"
@@ -590,7 +598,7 @@
    }
   },
   "studio": {
-   "eyebrow": "06 — Student work",
+   "eyebrow": "07 — Student work",
    "h2": {
     "th": "ผลงานนักศึกษาที่ดูแล",
     "en": "Student projects I supervised"
@@ -601,7 +609,7 @@
    }
   },
   "credentials": {
-   "eyebrow": "07 — Background",
+   "eyebrow": "08 — Background",
    "h2": {
     "th": "การศึกษาและการอบรมเพิ่มเติม",
     "en": "Education & continuing training"
@@ -612,15 +620,189 @@
    }
   },
   "contact": {
-   "eyebrow": "08 — Say hello",
+   "eyebrow": "10 — Say hello",
    "h2": {
-    "th": "ทักทายกันได้",
-    "en": "Say hello"
+    "th": "ติดต่อผม",
+    "en": "Get in touch"
    },
    "p": {
     "th": "อยากคุยเรื่องงาน แลกเปลี่ยนความรู้ หรือชวนไปแบ่งปัน ทักมาทางอีเมลหรือโซเชียลได้เลยครับ ยินดีเสมอ",
     "en": "Want to talk shop, swap ideas, or invite me to share something? Email or social — always happy to hear from you."
    }
+  },
+  "courses": {
+   "eyebrow": "01 — Learn free",
+   "h2": {
+    "th": "เรียนฟรีกับ GlurGeek",
+    "en": "Learn free with GlurGeek"
+   },
+   "p": {
+    "th": "คอร์สทั้งหมดเปิดให้เรียนฟรี ไม่มีค่าใช้จ่าย ไม่ต้องสมัครสมาชิก กดเข้าไปดูบทเรียนแล้วติ๊กเก็บความคืบหน้าไว้ได้เลย",
+    "en": "Every course is free — no fee, no sign-up. Open a course, watch, and tick off your progress as you go."
+   }
+  },
+  "community": {
+   "eyebrow": "09 — Community",
+   "h2": {
+    "th": "มาแลกเปลี่ยนความรู้กัน",
+    "en": "Come share what you know"
+   },
+   "p": {
+    "th": "ผมเชื่อว่าความรู้ยิ่งแบ่งปันยิ่งงอกงาม ถ้าคุณเรียนแล้วติดตรงไหน หรืออยากแชร์สิ่งที่คุณรู้ให้คนอื่น มาคุยกันได้ทุกช่องทางเลยครับ",
+    "en": "Knowledge grows when it is shared. Stuck on a lesson, or have something to teach the rest of us? Come find me on any of these."
+   }
   }
- }
+ },
+ "courses": [
+  {
+   "t": "Probability and Statistics for Data Science",
+   "sub": {
+    "th": "เรียนรู้และเข้าใจศาสตร์ทางด้านสถิติให้มากขึ้น สถิติไม่ยากอย่างที่คิด",
+    "en": "Statistics for real data work — distributions, testing, and the traps people fall into"
+   },
+   "level": "Intermediate",
+   "hours": "14 ชม.",
+   "c1": "#2A1705",
+   "c2": "#8A5406",
+   "url": "https://www.glurgeek.com/education/statistics/",
+   "yt": "",
+   "lessons": []
+  },
+  {
+   "t": "Data Structures and Algorithms with Python",
+   "sub": {
+    "th": "โครงสร้างข้อมูลและอัลกอริทึม ฉบับลงมือเขียนจริง พร้อมโจทย์ฝึก",
+    "en": "Data structures and algorithms you actually write, with practice problems"
+   },
+   "level": "Intermediate",
+   "hours": "18 ชม.",
+   "c1": "#04201C",
+   "c2": "#0E6656",
+   "url": "https://www.glurgeek.com/education/datastructuresandalgorithms/",
+   "yt": "",
+   "lessons": []
+  },
+  {
+   "t": "Digital System Fundamental",
+   "sub": {
+    "th": "เรียนรู้และทำความเข้าใจระบบดิจิทัลและตรรกะดิจิทัล ปูพื้นสำหรับวิศวกร",
+    "en": "Digital systems and logic, explained visually for engineers"
+   },
+   "level": "Beginner",
+   "hours": "12 ชม.",
+   "c1": "#101836",
+   "c2": "#2E4794",
+   "url": "https://www.glurgeek.com/education/digitalsystems/",
+   "yt": "",
+   "lessons": []
+  },
+  {
+   "t": "Java Programming ฉบับปูพื้นฐานเข้มข้น",
+   "sub": {
+    "th": "เริ่มจากศูนย์จนเขียน Java เป็น พร้อมแบบฝึกหัดทีละขั้น",
+    "en": "Zero to writing Java, step by step"
+   },
+   "level": "Beginner",
+   "hours": "16 ชม.",
+   "c1": "#2B0A12",
+   "c2": "#8C2440",
+   "url": "https://www.glurgeek.com/education/javabasic/",
+   "yt": "",
+   "lessons": []
+  },
+  {
+   "t": "C Programming Lab with NetBeans",
+   "sub": {
+    "th": "เขียนโปรแกรมภาษา C จริงด้วย NetBeans IDE พร้อมแบบฝึกหัดมากมาย",
+    "en": "Hands-on C programming with NetBeans and lots of exercises"
+   },
+   "level": "Beginner",
+   "hours": "15 ชม.",
+   "c1": "#1B1206",
+   "c2": "#6B4A0C",
+   "url": "https://www.glurgeek.com/education/cprogramminglab/",
+   "yt": "",
+   "lessons": []
+  },
+  {
+   "t": "JavaScript ฉบับคนไม่เคยเขียนโปรแกรม",
+   "sub": {
+    "th": "ภาษาแรกของคนอยากทำเว็บ เรียนได้แม้ไม่เคยเขียนโค้ดมาก่อน",
+    "en": "A first language for people who have never coded"
+   },
+   "level": "Beginner",
+   "hours": "10 ชม.",
+   "c1": "#0A1A22",
+   "c2": "#125A70",
+   "url": "https://www.glurgeek.com/education/javascript/",
+   "yt": "",
+   "lessons": []
+  },
+  {
+   "t": "Calculus 1",
+   "sub": {
+    "th": "แคลคูลัสที่อธิบายทีละขั้นจนเข้าใจ ไม่ต้องท่องสูตร",
+    "en": "Calculus explained step by step — no formula memorising"
+   },
+   "level": "Beginner",
+   "hours": "20 ชม.",
+   "c1": "#1A0A22",
+   "c2": "#5A2A78",
+   "url": "https://www.glurgeek.com/education/calculus1/",
+   "yt": "",
+   "lessons": []
+  },
+  {
+   "t": "Pre-Calculus (Basic Mathematics)",
+   "sub": {
+    "th": "ปูพื้นคณิตศาสตร์ให้แน่นก่อนเข้าแคลคูลัส",
+    "en": "The maths foundations you need before calculus"
+   },
+   "level": "Foundation",
+   "hours": "12 ชม.",
+   "c1": "#221503",
+   "c2": "#7A4C05",
+   "url": "https://www.glurgeek.com/education/pre-calculus/",
+   "yt": "",
+   "lessons": []
+  }
+ ],
+ "community": [
+  {
+   "k": "YouTube",
+   "n": "Aj. NesT the Series",
+   "d": {
+    "th": "คลิปสอนทั้งหมดอยู่ที่นี่ กดติดตามแล้วจะได้คลิปใหม่ก่อนใคร",
+    "en": "Every lesson video lives here — subscribe for new ones first"
+   },
+   "url": "https://www.youtube.com/ajnesttheseries"
+  },
+  {
+   "k": "Facebook",
+   "n": "Aj. NesT the Series",
+   "d": {
+    "th": "โพสต์ความรู้สั้น ๆ ทุกสัปดาห์ ถามตอบกันได้ใต้โพสต์",
+    "en": "Short weekly posts — ask anything in the comments"
+   },
+   "url": "https://www.facebook.com/ajnesttheseries/"
+  },
+  {
+   "k": "GlurGeek",
+   "n": "The Creative Knowledge Community",
+   "d": {
+    "th": "บทเรียน บทความ และโค้ดตัวอย่างทั้งหมด เปิดให้อ่านฟรี",
+    "en": "Lessons, articles and sample code — all free to read"
+   },
+   "url": "http://www.glurgeek.com/"
+  },
+  {
+   "k": "Instagram",
+   "n": "@ajnesttheseries",
+   "d": {
+    "th": "เบื้องหลังห้องอบรมและงานที่ไปแบ่งปัน",
+    "en": "Behind the scenes from workshops and talks"
+   },
+   "url": "https://www.instagram.com/ajnesttheseries/"
+  }
+ ]
 }
