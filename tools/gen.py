@@ -1,11 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Build site.json for the Aj. NesT profile site from the plain-text sources."""
+"""Build content/site.json for the Aj. NesT profile site from the plain-text sources.
+
+Run:  python3 tools/gen.py
+Then: python3 tools/build.py   (writes index.html with the data embedded)
+"""
 import json, re, os
 from collections import Counter, OrderedDict
-SRC = os.path.dirname(os.path.abspath(__file__))
 
-# (needle in the raw line, display name, organisation type)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT = os.path.join(ROOT, "content")
+
+# (needle, display name, organisation type) — matched case-insensitively, first hit wins,
+# so put the more specific needle before the one it contains.
 CLIENTS = [
+ ("ISUZU Motors Asia","ISUZU Motors Asia (Thailand)","ltd"),
+ ("Nanyang Textile","Nanyang Textile","ltd"),
  ("Motul","Motul (Thailand)","ltd"),
  ("Innovex","Innovex Holdings","ltd"),
  ("EPE Packaging","EPE Packaging (Thailand)","ltd"),
@@ -19,8 +28,8 @@ CLIENTS = [
  ("การประปานครหลวง","การประปานครหลวง (MWA)","soe"),
  ("Cisco","Cisco Systems (Thailand)","ltd"),
  ("AIG","AIG ประกันภัย (ประเทศไทย) (มหาชน)","plc"),
+ ("Tri Petch","Tri Petch Isuzu Sales","ltd"),
  ("Isuzu Motors","Isuzu Motors (Thailand)","ltd"),
- ("Tri Petch Isuzu","Tri Petch Isuzu Sales","ltd"),
  ("True Corporation","True Corporation · CPF · CPALL (มหาชน)","plc"),
  ("Computer Union","Computer Union","ltd"),
  ("Cargill","Cargill","ltd"),
@@ -71,44 +80,47 @@ CATS = [
  ("data",["Tableau","Power BI","Data Visualization","Data Analytics","DataViz",
           "Data-Driven","ESG","Business Intelligence","Data Science","Visualization"]),
  ("design",["Design Thinking","UX/UI","Miro","Figma","Business Model Canvas",
-            "Notion","ClickUp","Knowledge Management","STARTUP"]),
+            "Notion","ClickUp","Knowledge Management","STARTUP","Agile","Scrum"]),
 ]
 
 def classify(text):
+    low = text.lower()
     for key, kws in CATS:
-        if any(k.lower() in text.lower() for k in kws):
+        if any(k.lower() in low for k in kws):
             return key
     return "other"
 
 def find_client(text):
+    low = text.lower()
     for needle, disp, typ in CLIENTS:
-        if needle in text:
+        if needle.lower() in low:
             return disp, typ
     return "องค์กรชั้นนำต่าง ๆ", "assoc"
 
 def read(name):
-    return [l.rstrip("\n") for l in open(os.path.join(SRC, name), encoding="utf-8") if l.strip()]
+    with open(os.path.join(CONTENT, name), encoding="utf-8") as f:
+        return [l.rstrip("\n") for l in f if l.strip()]
 
+# ---- training: "[n]|TITLE|DESC" ----
 training = []
-for line in read("raw_training.txt"):
-    m = re.match(r"^\[(\d+)\]\s*(.+)$", line.strip())
-    n, rest = int(m.group(1)), m.group(2)
-    parts = rest.split(" - ", 1)
-    org, typ = find_client(rest)
-    training.append({"n":n, "t":parts[0].strip(),
-                     "d":parts[1].strip() if len(parts) > 1 else "",
-                     "org":org, "type":typ, "cat":classify(parts[0])})
+for line in read("training.txt"):
+    m = re.match(r"^\[(\d+)\]\|(.*?)\|(.*)$", line.strip())
+    if not m:
+        raise SystemExit("training.txt line is not [n]|TITLE|DESC:\n  " + line[:120])
+    n, title, desc = int(m.group(1)), m.group(2).strip(), m.group(3).strip()
+    org, typ = find_client(line)
+    training.append({"n":n, "t":title, "d":desc, "org":org, "type":typ, "cat":classify(title)})
 training.sort(key=lambda x: -x["n"])
 
 pubs = []
-for line in read("raw_pubs.txt"):
+for line in read("publications.txt"):
     n, yr, title, venue, authors, kind, award = line.split("|")
     pubs.append({"y":int(yr), "t":title, "v":venue, "a":authors, "k":kind, "aw":int(award)})
 
-teaching = [l.strip() for l in read("raw_teaching.txt")]
-certs = [{"t":a, "o":b} for a,b in (l.split("|") for l in read("raw_certs.txt"))]
+teaching = [l.strip() for l in read("teaching.txt")]
+certs = [{"t":a, "o":b} for a, b in (l.split("|") for l in read("certificates.txt"))]
 projects = []
-for line in read("raw_projects.txt"):
+for line in read("student-projects.txt"):
     p = line.split("|")
     projects.append({"y":int(p[0]), "t":p[1], "e":p[2], "aw":p[3] if len(p) > 3 else ""})
 
@@ -116,22 +128,39 @@ for line in read("raw_projects.txt"):
 seen = OrderedDict()
 for t in training:
     seen.setdefault((t["org"], t["type"]), True)
-orgs = [{"n":n, "type":ty} for (n,ty) in seen.keys()]
-orgs.sort(key=lambda o: (o["type"], o["n"]))
+orgs = sorted(({"n":n, "type":ty} for (n, ty) in seen), key=lambda o: (o["type"], o["n"]))
 
-site = json.load(open(os.path.join(SRC, "site.base.json"), encoding="utf-8"))
-site["training"] = training
-site["pubs"] = pubs
-site["teaching"] = teaching
-site["certs"] = certs
-site["projects"] = projects
-site["orgs"] = orgs
+site = json.load(open(os.path.join(CONTENT, "site.base.json"), encoding="utf-8"))
+site.update(training=training, pubs=pubs, teaching=teaching, certs=certs,
+            projects=projects, orgs=orgs)
 
-with open(os.path.join(SRC, "site.json"), "w", encoding="utf-8") as f:
+# keep the headline numbers honest: they are derived, never typed by hand
+counts = {"programs":len(training), "orgs":len(orgs), "teaching":len(teaching),
+          "pubs":len(pubs), "books":len(site.get("books", [])),
+          "courses":len(site.get("courses", [])), "projects":len(projects),
+          "certs":len(certs)}
+for s in site["stats"]:
+    key = s.get("from")
+    if key in counts:
+        s["v"] = counts[key]
+
+def fill(node):
+    if isinstance(node, dict):
+        return {k: fill(v) for k, v in node.items()}
+    if isinstance(node, list):
+        return [fill(v) for v in node]
+    if isinstance(node, str):
+        for k, v in counts.items():
+            node = node.replace("{" + k + "}", str(v))
+        return node
+    return node
+site["copy"] = fill(site["copy"])
+site["meta"] = fill(site["meta"])
+
+with open(os.path.join(CONTENT, "site.json"), "w", encoding="utf-8") as f:
     json.dump(site, f, ensure_ascii=False, separators=(",", ":"))
 
-print("training", len(training), "| orgs", len(orgs), "| pubs", len(pubs),
-      "| teaching", len(teaching), "| certs", len(certs), "| projects", len(projects))
+print("counts:", counts)
 print("org types:", dict(Counter(o["type"] for o in orgs)))
 print("programs by type:", dict(Counter(t["type"] for t in training)))
 print("programs by cat:", dict(Counter(t["cat"] for t in training)))

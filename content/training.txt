@@ -1,119 +1,125 @@
-[119] AI & Digital Transformation with Microsoft Copilot for Work ปลดล็อกศักยภาพการทำงานด้วย MS Copilot - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน MS Copilot เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงานฝ่าย Sales และ Supply Chain บริษัท Motul (Thailand) จำกัด
-[118] AI for Managers: Equipping the Modern Manager with AI ติดอาวุธผู้จัดการยุคใหม่ด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI Workflow Redesign และ AI Governance ให้กับกลุ่มผู้จัดการฝ่าย บริษัท Innovex Holdings จำกัด
-[117] AI & Digital Transformation with Microsoft Copilot for Work ปลดล็อกศักยภาพการทำงานด้วย MS Copilot - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน MS Copilot เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงานฝ่าย Finance, Marketing, Product, Technical, HR และ Admin บริษัท Motul (Thailand) จำกัด
-[116] AI for Executives: Empowering the Modern Executive with AI ยกระดับการบริหารองค์กรยุคใหม่ด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI Transformation และ AI Governance ให้กับผู้บริหารระดับสูง C-Levels บริษัท Innovex Holdings จำกัด
-[115] AI-Powered Productivity ปลดล็อกศักยภาพการทำงานด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับผู้บริหารพนักงาน บริษัท EPE Packaging (Thailand) จำกัด
-[114] Working with AI Agents ทักษะใหม่ของการทำงานแห่งอนาคต - วิทยากรบรรยายความรู้รูปแบบออนไลน์ เรื่อง การนำเทคโนโลยี AI Agents มาประยุกต์ใช้ในการทำงานให้กับองค์กรชั้นนำต่าง ๆ
-[113] Intelligent HR Transformation Preparing for the AI Era - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้านทรัพยากรบุคคล ให้กับพนักงานฝ่าย HR การไฟฟ้านครหลวง MEA
-[112] AI & Automation for Everyone ปลดล็อกศักยภาพการทำงานด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับพนักงาน บริษัท บุญถาวร รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)
-[111] AI-Powered Productivity ปลดล็อกศักยภาพการทำงานด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับพนักงาน บริษัท SCG Chemical จำกัด (มหาชน)
-[110] AI & Digital Transformation for Work ปลดล็อกศักยภาพการทำงานด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับผู้บริหารและพนักงาน บริษัท Loxley จำกัด (มหาชน)
-[109] AI for Executives for Family Business - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพการทำงาน ให้กับผู้บริหารธุรกิจครอบครัว ในหลักสูตร IMFAM By HOWE : Integrated Management Of Family Business รุ่นที่ 6
-[108] Tableau Basics Workshop for Data Analysts - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand
-[107] AI ในระบบสุขภาพ - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับบุคลากรทางการแพทย์ โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร
-[106] เริ่มใช้ AI แบบง่าย ๆ แต่เวิร์กมาก - วิทยากรบรรยายออนไลน์เรื่องการรู้เท่าทันการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและคืนความสุขในการทำงานให้กับพนักงานองค์กรต่าง ๆ
-[105] Smart Excel for Modern Business เจาะลึกเทคนิคการใช้ Excel เพื่อวิเคราะห์ข้อมูลธุรกิจสมัยใหม่ - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Microsoft Excel เพื่อบริหารจัดการโครงสร้างข้อมูล สร้างระบบค้นหาและวิเคราะห์ข้อมูลทางธุรกิจ ให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)
-[104] AI Application in Supply Chain and Manufacturing - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI และเทคนิค Prompt Engineering สำหรับงานการจัดการห่วงโซ่อุปทานและการปฏิบัติการ ให้กับทีมวิศวกร บริษัท Cisco Systems (Thailand) จำกัด
-[103] Tableau Basics Workshop for Data Analysts - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand
-[102] AI-Powered Productivity Hacking ปลดล็อกศักยภาพการบริหารสู่การเป็นผู้นำยุค AI - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการบริหารงานยุคใหม่ให้กับผู้บริหาร Directors การไฟฟ้านครหลวง MEA
-[101] AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR องค์การเภสัชกรรม GPO
-[100] Tableau Advanced Workshop for Data Experts - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นสูง สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand
-[99] AI for PR and Creative Content Creator หลักสูตรการพัฒนาศักยภาพการสื่อสารองค์กรยุคดิจิทัล - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อการประชาสัมพันธ์และสร้างสื่อมัลติมีเดียเชิงสร้างสรรค์ให้กับฝ่ายสื่อสารองค์กร มหาวิทยาลัยราชภัฏสวนสุนันทา
-[98] Excel Essentials for Modern Business Productivity ปูพื้นฐานงาน Excel เพื่อการทำงานธุรกิจสมัยใหม่ - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Microsoft Excel เพื่อการทำงานธุรกิจสมัยใหม่ให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)
-[97] Smart Selling with AI Prompt Engineering & Hackathon ปลดล็อกศักยภาพงานขายด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)
-[96] AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR การไฟฟ้านครหลวง MEA
-[95] AI-Powered Prototyping สร้างต้นแบบธุรกิจด้วยเครื่องมือ AI - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI ให้กับทีมพัฒนานวัตกรรม การประปาส่วนภูมิภาค PWA
-[94] AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI - วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR การประปานครหลวง MWA
-[93] Smart Engineering with GenAI & Prompting Techniques on Supply Chain - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI และเทคนิค Prompt Engineering ให้กับทีมวิศวกร บริษัท Cisco Systems (Thailand) จำกัด
-[92] AI Prompt Engineering Workshop for AI Business รุ่นที่ 8 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ให้กับเจ้าของธุรกิจ นักศึกษา อาจารย์ นักวิชาการ และบุคคลทั่วไป จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[91] Tableau Workshop for Data Analysts - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[90] Generative AI for Productivity for Workplace - วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI for Productivity เพิ่มประสิทธิภาพในการทำงานสำหรับองค์กร ให้กับผู้บริหาร พนักงาน บริษัท Computer Union จำกัด
-[89] Unlock Your Potential with Gemini รุ่นที่ 2 - วิทยากรอบรมเชิงปฏิบัติการสอนการใช้งาน Gemini เพิ่ม Productivity ในการทำงานให้กับพนักงานบริษัท Tri Petch Isuzu Sales จำกัด
-[88] AI for Productivity Boost รุ่นที่ 2 - วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Isuzu Motors (Thailand) จำกัด
-[87] AI for Productivity Boost รุ่นที่ 1 - วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Isuzu Motors (Thailand) จำกัด
-[86] AI for Workplace - วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Innovex Holdings จำกัด
-[85] Unlock Your Potential with Gemini รุ่นที่ 1 - วิทยากรอบรมเชิงปฏิบัติการสอนการใช้งาน Gemini เพิ่ม Productivity ในการทำงานให้กับพนักงานบริษัท Tri Petch Isuzu Sales จำกัด
-[84] AI Prompt Engineering for Professional - วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI เพื่อเพิ่มประสิทธิภาพในการทำงาน ให้กับแพทย์ พยาบาล และบุคลากรทางการแพทย์ จัดโดยสำนักการแพทย์ กรุงเทพมหานคร
-[83] AI Prompt Engineering - วิทยากรอบรมเชิงปฏิบัติการสอนการใช้ Software สั่งงาน LLM ด้วยเทคนิค Prompt Engineering ให้กับหัวหน้าและพนักงานการไฟฟ้านครหลวง MEA ร่วมกับบริษัท MFEC จำกัด (มหาชน)
-[82] AI Prompt Engineering Workshop for AI Business รุ่นที่ 7 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[81] Tableau Basics Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[80] Generative AI for Productivity สำหรับคนทำงานในองค์กร รุ่นที่ 1 - วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI for Productivity ให้กับผู้บริหาร พนักงาน บริษัท Computer Union จำกัด
-[79] Tableau Basics Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[78] AI Prompt Engineering Workshop for AI Business รุ่นที่ 6 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[77] AI Prompt Workshop - วิทยากรอบรมเชิงปฏิบัติการเขียน Prompt สั่งงาน AI เพิ่ม Productivity ให้กับอาจารย์ฝ่ายวิชาการ ฝ่ายสนับสนุนวิชาการ และนักเรียนทุน ของมหาวิทยาลัยกรุงเทพ
-[76] AI Prompt Engineering Workshop for AI Business รุ่นที่ 5 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[75] Canva AI สร้างงาน Presentation ด้วยเอไอให้สุดปัง - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Canva AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
-[74] Tableau Basics Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[73] Knowledge Management for Project Development - วิทยากรเสวนาเรื่อง Knowledge Management และกรรมการตัดสินการประกวดการแลกเปลี่ยนเรียนรู้แนวปฏิบัติที่ดี VRU KM Day 2025
-[72] Tableau Advanced Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[71] AI101 Battle of Screens สื่อไทยจะอยู่รอดอย่างไรในยุค AI DISRUPTION - วิทยากรอบรมการใช้งาน AI101 ให้กับนักศึกษา อาจารย์ นักข่าว บรรณาธิการ จัดโดยคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
-[70] การใช้ Generative AI สร้างรูปภาพวิดีโอและเสียงสำหรับงาน Multimedia - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
-[69] AI Prompt Engineering Workshop for AI Business รุ่นที่ 4 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[68] AI Technology for Event Production and MICE Management - วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์สำหรับการผลิตอีเว้นท์และการจัดการธุรกิจไมซ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
-[67] การใช้งานโปรแกรม Miro Workshop for Brainstorming and UX/UI Design - วิทยากรอบรมเชิงปฏิบัติการการใช้โปรแกรม Miro ให้กับนักวิชาการ ขององค์การพิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ National Science Museum
-[66] AI Prompt Engineering Workshop for AI Business รุ่นที่ 3 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[65] เปิดโลก AI เสริมอาวุธการท่องเที่ยว - วิทยากรอบรมเรื่องการใช้งาน Generative AI สำหรับธุรกิจท่องเที่ยว จัดโดยสมาคมธุรกิจท่องเที่ยวภายในประเทศ (สทน.)
-[64] การใช้ Generative AI สร้างสรรค์ไอเดียและงานเขียน - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
-[63] AI Prompt Engineering Workshop for AI Business รุ่นที่ 2 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[62] AI Prompt Engineering Workshop for AI Business รุ่นที่ 1 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[61] Tableau Prep Builder Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Prep Builder ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[60] AI Prompt Workshop - วิทยากรอบรมเชิงปฏิบัติการเขียน Prompt สั่งงาน AI เพิ่ม Productivity ให้กับอาจารย์ฝ่ายวิชาการ ฝ่ายสนับสนุนวิชาการ และนักเรียนทุน ของมหาวิทยาลัยกรุงเทพ
-[59] Tableau Basics Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[58] Design Thinking Workshop for Value & Soft Power Transforming Ideas into Impact - วิทยากรอบรมเชิงปฏิบัติการคิดและสร้างนวัตกรรมใหม่ด้วยการคิดเชิงออกแบบ โครงการ Sci-Soft Power Innovation Hackathon 2024 จัดโดยคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต
-[57] MS Excel for Data Visualization and Analysis - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม MS Excel สำหรับการสร้างภาพข้อมูลและวิเคราะห์ข้อมูล ให้กับพนักงาน บริษัท HIKVision จำกัด
-[56] Generative AI Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ในงานสัมมนาเชิงปฏิบัติการเพื่อพัฒนาสมรรถนะนักวิจัยกองทัพบก สำนักงานวิจัยและพัฒนาการทางทหารกองทัพบก
-[55] AI Prompt Engineering Workshop รุ่นที่ 1 - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
-[54] Generative AI Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
-[53] Tableau Advanced Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[52] เปลี่ยนคนธรรมดาให้ทำงานเก่งด้วย ChatGPT x Generative AI - วิทยากรอบรมเชิงปฏิบัติการใช้เครื่องมือ Generative AI เพิ่มประสิทธิภาพในการทำงานให้กับอาจารย์และหัวหน้าสายบริหาร มหาวิทยาลัยกรุงเทพ
-[51] Notion and ClickUp for Creating Work Life Balance and Project Management - วิทยากรอบรมเชิงปฏิบัติการใช้โปรแกรม Notion และ ClickUp ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
-[50] Generative AI for Increasing Productivity in the Workplace - วิทยากรอบรมเชิงปฏิบัติการใช้เครื่องมือ Generative AI ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
-[49] Tableau Basics Training for Data Experts - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นพื้นฐานให้กับพนักงานและผู้เชี่ยวชาญด้านข้อมูล ธนาคารแห่งประเทศไทย Bank of Thailand
-[48] Tableau Advanced Training for Data Experts - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นสูงให้กับพนักงานและผู้เชี่ยวชาญด้านข้อมูล ธนาคารแห่งประเทศไทย Bank of Thailand
-[47] Miro and Figma Innovative Applications for Increasing Productivity - วิทยากรอบรมเชิงปฏิบัติการใช้โปรแกรม Miro และ Figma ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
-[46] UX/UI Design เพื่อเตรียมพร้อมในการประกอบอาชีพ - วิทยากรอบรมการออกแบบ UX/UI ให้กับนักศึกษามหาวิทยาลัยธรรมศาสตร์ ในงาน TU Tutoring and Jobfair
-[45] Artificial Intelligence Technology for Event Production and MICE Management - วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์สำหรับการผลิตอีเว้นท์และการจัดการธุรกิจไมซ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
-[44] Technology Mentor for SET Hackathon 2023 - Mentor ทางด้านเทคโนโลยี ให้คำปรึกษารอบชิงชนะเลิศโครงการ SET Hackathon 2023 จัดโดย RISE และตลาดหลักทรัพย์แห่งประเทศไทย
-[43] Data Visualization with ESG Data และ Tableau Workshop - วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ด้วย ESG Data สำหรับโครงการ SET Hackathon 2023 จัดโดย RISE และตลาดหลักทรัพย์แห่งประเทศไทย
-[42] Data Visualization and Power BI Workshop for MICE Business - วิทยากรอบรมเชิงปฏิบัติการ Data Visualization และการใช้งานโปรแกรม Power BI ให้กับนิสิตคณะมนุษยศาสตร์ มหาวิทยาลัยเกษตรศาสตร์
-[41] Exclusive Power BI Workshop - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI Data Visualization, Data Preparation, DAX ให้กับพนักงานบริษัท Cargill จำกัด
-[40] Business Data Visualization and Analytics with MS Excel - วิทยากรอบรมเชิงปฏิบัติการใช้ Excel เพื่อสร้างภาพและวิเคราะห์ข้อมูลเชิงธุรกิจ ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
-[39] Ma Make Money ด้วย ChatGPT หาเงินง่าย ๆ ฉบับจับมือทำ - วิทยากรอบรมเชิงปฏิบัติการใช้ ChatGPT เพื่อส่งเสริมการสร้างรายได้ ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
-[38] Work Hard Work Smart ด้วย ChatGPT เพิ่มประสิทธิภาพในการทำงาน - วิทยากรอบรมเชิงปฏิบัติการใช้ ChatGPT เพิ่มประสิทธิภาพในการทำงาน ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
-[37] Data Visualization and Analytics with Tableau - วิทยากรอบรมโครงการบัณฑิตพันธุ์ใหม่ หลักสูตรยกระดับทักษะและสมรรถนะทางด้านดิจิทัล จัดโดยกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม
-[36] Tableau Data Visualization and Analytics - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau เพื่อสร้างภาพข้อมูล ให้กับตัวแทนพนักงานของบริษัทชั้นนำในประเทศไทย
-[35] Power BI Data Cleaning Bootcamp - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI เพื่อทำความสะอาดข้อมูล ให้กับตัวแทนกลุ่มพนักงานของบริษัทชั้นนำในประเทศไทย
-[34] Data Visualization with Power BI Bootcamp - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI เพื่อสร้างภาพข้อมูล ให้กับตัวแทนกลุ่มพนักงานของบริษัทชั้นนำในประเทศไทย
-[33] Excel HR Dashboard Bootcamp - วิทยากรอบรมเชิงปฏิบัติการสร้าง Dashboard ด้วยโปรแกรม MS Excel ให้กับตัวแทนฝ่ายทรัพยากรมนุษย์ ของบริษัทชั้นนำในประเทศไทย
-[32] Data Visualization - วิทยากรอบรม Data Visualization ให้กับนักศึกษาปริญญาโท สาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์อุตสาหกรรม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
-[31] Data Visualization and Analytics Training - วิทยากรอบรมเชิงปฏิบัติการ Data Visualization และ Analytics ให้กับกลุ่มผู้บริหาร Supervisor บริษัท เจียไต๋ จำกัด
-[30] Artificial Intelligence Applications for Event Production and MICE Management - วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
-[29] Business Model Canvas Workshop - วิทยากรอบรมเชิงปฏิบัติการการเขียนแผนธุรกิจให้กับนักศึกษาสาขา Games and Interactive Media คณะเทคโนโลยีสารสนเทศและนวัตกรรม มหาวิทยาลัยกรุงเทพ
-[28] Tableau Desktop Training - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[27] Visualization Analytics Design Training รุ่นที่ 2 - วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ให้กับพนักงานกลุ่ม Talent บริษัท เจียไต๋ จำกัด
-[26] Visualization Analytics Design Training รุ่นที่ 1 - วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ให้กับพนักงานกลุ่ม Talent บริษัท เจียไต๋ จำกัด
-[25] Tableau Prep Builder Training - วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Prep Builder ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
-[24] Python Programming for Data Science - วิทยากรอบรมการเขียนโปรแกรมภาษาไพธอนสำหรับงานวิทยาศาสตร์ข้อมูลให้กับคุณครู โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม
-[23] โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP) SEASON 3 - วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
-[22] Data Visualization for MICE Business - วิทยากรอบรมเชิงปฏิบัติการการสร้างภาพข้อมูลสำหรับธุรกิจไมซ์ จัดโดย TCEB สำนักงานส่งเสริมการจัดประชุมและนิทรรศการ (องค์การมหาชน) และ RISE
-[21] Artificial Intelligence Technology for Event Production and MICE Management - วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
-[20] Design Thinking Builds Strong Teams - วิทยากรอบรมการคิดเชิงออกแบบให้กับนักศึกษาคณะศิลปศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลกรุงเทพ
-[19] Python Data Wrangling with Pandas - วิทยากรอบรมเชิงปฏิบัติการการเขียนโปรแกรมภาษาไพธอนสำหรับงานทำความสะอาดข้อมูล ให้กับข้าราชการและพนักงาน กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม
-[18] Microsoft Excel for Data Visualization - วิทยากรอบรมเชิงปฏิบัติการการสร้างภาพข้อมูลด้วยโปรแกรม Microsoft Excel จัดโดย RISE Corporate Innovation Powerhouse
-[17] Artificial Intelligence, Machine Learning Applied Skill for Business - วิทยากรอบรมเชิงปฏิบัติการทักษะการประยุกต์ใช้เทคโนโลยีปัญญาประดิษฐ์ ในโครงการ Brain Power Skill Up จัดโดย STEM CMU อุทยานวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยเชียงใหม่
-[16] โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP) SEASON 2 - วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
-[15] Data-Driven Marketing การทำธุรกิจให้ประสบความสำเร็จด้วยการตลาดที่ขับเคลื่อนด้วยข้อมูล - วิทยากรอบรมออนไลน์ให้กับคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
-[14] Design Thinking Workshop for Start-UP of CEO Chula - วิทยากรอบรมเชิงปฏิบัติการการคิดเชิงออกแบบให้กับนิสิตจุฬาลงกรณ์มหาวิทยาลัย ในโครงการ Beat the Biz 2020
-[13] Business Model Canvas Workshop - วิทยากรอบรมเชิงปฏิบัติการการเขียนแผนธุรกิจให้กับนักศึกษาสาขา Games and Interactive Media มหาวิทยาลัยกรุงเทพ
-[12] Google Apps & E-Sport Training for Digital Transformation - วิทยากรอบรมให้กับข้าราชการ พนักงานราชการ ลูกจ้างประจำ กระทรวงการคลัง
-[11] โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP) - วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
-[10] Online Data Visualization Training with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA) - อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง
-[9] Enrich Data Solution Marketing Data Visualization Workshop for International Students - วิทยากรอบรมให้กับนักศึกษาต่างชาติที่ Bangkok University International
-[8] Design Thinking Training Workshop for Social Innovation Education - วิทยากรอบรมเชิงปฏิบัติการการคิดเชิงออกแบบให้กับผู้บริหารและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
-[7] Data Visualization Training with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA) - อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง
-[6] Data Analytics Training with Tableau - วิทยากรอบรมให้กับพนักงานฝ่าย Business ฝ่าย IT และฝ่ายวิจัย บริษัท ซัมมิท คอมพิวเตอร์ จำกัด
-[5] Design Thinking for Effective Data Visualization หลักสูตร BADS คณะสถิติประยุกต์ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA) - อาจารย์บรรยายพิเศษ วิชา Exploratory Data Analysis and Data Visualization
-[4] Data Visualization for Data Analytics with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA) - อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง
-[3] Data Analytics Training with Tableau - วิทยากรอบรมให้กับอาจารย์และนักศึกษาสาขาวิชาการบัญชี คณะบริหารธุรกิจ มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน
-[2] Tableau Training for Data Science at SCG - วิทยากรอบรมให้กับพนักงานฝ่าย Engineering ฝ่าย IT และฝ่ายวิจัย บริษัท SCG จำกัด (มหาชน)
-[1] Data Visualization with Tableau Desktop Basic and Advanced - วิทยากรอบรมให้กับพนักงานฝ่ายวิเคราะห์ข้อมูล บริษัท Baania จำกัด
+[125]|Agile & Scrum Transformation บริหารจัดการโครงการด้วย Scrum Framework|วิทยากรอบรมเชิงปฏิบัติการการนำแนวคิดแบบ Agile โดยวิธี Scrum มาช่วยบริหารจัดการโครงการยุคใหม่ ให้กับพนักงานฝ่าย IT กลุ่มบริษัท Nanyang Textile
+[124]|Digital Tools Study: Generative AI – Intermediate to Advanced สร้างเครื่องมือช่วยในการทำงานด้วย Gemini|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Gemini เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงาน บริษัท Tri Petch ISUZU Sales จำกัด
+[123]|AI-Powered Productivity|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI ด้วย MS Copilot และ ChatGPT ให้กับพนักงาน บริษัท ISUZU Motors Asia (Thailand) จำกัด
+[122]|AI for All Employees: Empowering Employees with AI เพิ่มศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI สำหรับการทำงานออฟฟิศ ให้กับพนักงาน บริษัท Innovex Holdings จำกัด
+[121]|Excel Data Visualization & Dynamic Dashboard|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Microsoft Excel เพื่อการสร้างภาพข้อมูลยุคใหม่ ให้กับพนักงาน บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)
+[120]|Digital Tools Study: Generative AI – Basic to Intermediate ปลดล็อกศักยภาพการทำงานด้วย Gemini|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Gemini เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงาน บริษัท Tri Petch ISUZU Sales จำกัด
+[119]|AI & Digital Transformation with Microsoft Copilot for Work ปลดล็อกศักยภาพการทำงานด้วย MS Copilot|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน MS Copilot เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงานฝ่าย Sales และ Supply Chain บริษัท Motul (Thailand) จำกัด
+[118]|AI for Managers: Equipping the Modern Manager with AI ติดอาวุธผู้จัดการยุคใหม่ด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI Workflow Redesign และ AI Governance ให้กับกลุ่มผู้จัดการฝ่าย บริษัท Innovex Holdings จำกัด
+[117]|AI & Digital Transformation with Microsoft Copilot for Work ปลดล็อกศักยภาพการทำงานด้วย MS Copilot|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน MS Copilot เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้วย AI ให้กับพนักงานฝ่าย Finance, Marketing, Product, Technical, HR และ Admin บริษัท Motul (Thailand) จำกัด
+[116]|AI for Executives: Empowering the Modern Executive with AI ยกระดับการบริหารองค์กรยุคใหม่ด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้งาน AI Transformation และ AI Governance ให้กับผู้บริหารระดับสูง C-Levels บริษัท Innovex Holdings จำกัด
+[115]|AI-Powered Productivity ปลดล็อกศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับผู้บริหารพนักงาน บริษัท EPE Packaging (Thailand) จำกัด
+[114]|Working with AI Agents ทักษะใหม่ของการทำงานแห่งอนาคต|วิทยากรบรรยายความรู้รูปแบบออนไลน์ เรื่อง การนำเทคโนโลยี AI Agents มาประยุกต์ใช้ในการทำงานให้กับองค์กรชั้นนำต่าง ๆ
+[113]|Intelligent HR Transformation Preparing for the AI Era|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงานด้านทรัพยากรบุคคล ให้กับพนักงานฝ่าย HR การไฟฟ้านครหลวง MEA
+[112]|AI & Automation for Everyone ปลดล็อกศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับพนักงาน บริษัท บุญถาวร รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)
+[111]|AI-Powered Productivity ปลดล็อกศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับพนักงาน บริษัท SCG Chemical จำกัด (มหาชน)
+[110]|AI & Digital Transformation for Work ปลดล็อกศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและความปลอดภัยในการทำงาน ให้กับผู้บริหารและพนักงาน บริษัท Loxley จำกัด (มหาชน)
+[109]|AI for Executives for Family Business|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพการทำงาน ให้กับผู้บริหารธุรกิจครอบครัว ในหลักสูตร IMFAM By HOWE : Integrated Management Of Family Business รุ่นที่ 6
+[108]|Tableau Basics Workshop for Data Analysts|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand
+[107]|AI ในระบบสุขภาพ|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับบุคลากรทางการแพทย์ โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร
+[106]|เริ่มใช้ AI แบบง่าย ๆ แต่เวิร์กมาก|วิทยากรบรรยายออนไลน์เรื่องการรู้เท่าทันการใช้งาน AI เพื่อเพิ่มประสิทธิภาพและคืนความสุขในการทำงานให้กับพนักงานองค์กรต่าง ๆ
+[105]|Smart Excel for Modern Business เจาะลึกเทคนิคการใช้ Excel เพื่อวิเคราะห์ข้อมูลธุรกิจสมัยใหม่|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Microsoft Excel เพื่อบริหารจัดการโครงสร้างข้อมูล สร้างระบบค้นหาและวิเคราะห์ข้อมูลทางธุรกิจ ให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)
+[104]|AI Application in Supply Chain and Manufacturing|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI และเทคนิค Prompt Engineering สำหรับงานการจัดการห่วงโซ่อุปทานและการปฏิบัติการ ให้กับทีมวิศวกร บริษัท Cisco Systems (Thailand) จำกัด
+[103]|Tableau Basics Workshop for Data Analysts|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand
+[102]|AI-Powered Productivity Hacking ปลดล็อกศักยภาพการบริหารสู่การเป็นผู้นำยุค AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการบริหารงานยุคใหม่ให้กับผู้บริหาร Directors การไฟฟ้านครหลวง MEA
+[101]|AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR องค์การเภสัชกรรม GPO
+[100]|Tableau Advanced Workshop for Data Experts|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นสูง สำหรับงาน Data Visualization และ Analytics ให้กับกลุ่ม Data Analytics ของธนาคารแห่งประเทศไทย Bank of Thailand
+[99]|AI for PR and Creative Content Creator หลักสูตรการพัฒนาศักยภาพการสื่อสารองค์กรยุคดิจิทัล|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อการประชาสัมพันธ์และสร้างสื่อมัลติมีเดียเชิงสร้างสรรค์ให้กับฝ่ายสื่อสารองค์กร มหาวิทยาลัยราชภัฏสวนสุนันทา
+[98]|Excel Essentials for Modern Business Productivity ปูพื้นฐานงาน Excel เพื่อการทำงานธุรกิจสมัยใหม่|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Microsoft Excel เพื่อการทำงานธุรกิจสมัยใหม่ให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)
+[97]|Smart Selling with AI Prompt Engineering & Hackathon ปลดล็อกศักยภาพงานขายด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย Sales บริษัท AIG ประกันภัย (ประเทศไทย) จำกัด (มหาชน)
+[96]|AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR การไฟฟ้านครหลวง MEA
+[95]|AI-Powered Prototyping สร้างต้นแบบธุรกิจด้วยเครื่องมือ AI|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI ให้กับทีมพัฒนานวัตกรรม การประปาส่วนภูมิภาค PWA
+[94]|AI-Driven-Future Ready HR & Hackathon ปลดล็อกศักยภาพการทำงานด้วย AI|วิทยากรอบรมเชิงปฏิบัติการการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพการทำงานให้กับฝ่าย HR การประปานครหลวง MWA
+[93]|Smart Engineering with GenAI & Prompting Techniques on Supply Chain|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน AI และเทคนิค Prompt Engineering ให้กับทีมวิศวกร บริษัท Cisco Systems (Thailand) จำกัด
+[92]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 8|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ให้กับเจ้าของธุรกิจ นักศึกษา อาจารย์ นักวิชาการ และบุคคลทั่วไป จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[91]|Tableau Workshop for Data Analysts|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[90]|Generative AI for Productivity for Workplace|วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI for Productivity เพิ่มประสิทธิภาพในการทำงานสำหรับองค์กร ให้กับผู้บริหาร พนักงาน บริษัท Computer Union จำกัด
+[89]|Unlock Your Potential with Gemini รุ่นที่ 2|วิทยากรอบรมเชิงปฏิบัติการสอนการใช้งาน Gemini เพิ่ม Productivity ในการทำงานให้กับพนักงานบริษัท Tri Petch Isuzu Sales จำกัด
+[88]|AI for Productivity Boost รุ่นที่ 2|วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Isuzu Motors (Thailand) จำกัด
+[87]|AI for Productivity Boost รุ่นที่ 1|วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Isuzu Motors (Thailand) จำกัด
+[86]|AI for Workplace|วิทยากรอบรมเชิงปฏิบัติการปลดล็อกศักยภาพการทำงานด้วย AI ให้กับพนักงานบริษัท Innovex Holdings จำกัด
+[85]|Unlock Your Potential with Gemini รุ่นที่ 1|วิทยากรอบรมเชิงปฏิบัติการสอนการใช้งาน Gemini เพิ่ม Productivity ในการทำงานให้กับพนักงานบริษัท Tri Petch Isuzu Sales จำกัด
+[84]|AI Prompt Engineering for Professional|วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI เพื่อเพิ่มประสิทธิภาพในการทำงาน ให้กับแพทย์ พยาบาล และบุคลากรทางการแพทย์ จัดโดยสำนักการแพทย์ กรุงเทพมหานคร
+[83]|AI Prompt Engineering|วิทยากรอบรมเชิงปฏิบัติการสอนการใช้ Software สั่งงาน LLM ด้วยเทคนิค Prompt Engineering ให้กับหัวหน้าและพนักงานการไฟฟ้านครหลวง MEA ร่วมกับบริษัท MFEC จำกัด (มหาชน)
+[82]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 7|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[81]|Tableau Basics Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[80]|Generative AI for Productivity สำหรับคนทำงานในองค์กร รุ่นที่ 1|วิทยากรอบรมเชิงปฏิบัติการใช้งาน Generative AI for Productivity ให้กับผู้บริหาร พนักงาน บริษัท Computer Union จำกัด
+[79]|Tableau Basics Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[78]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 6|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[77]|AI Prompt Workshop|วิทยากรอบรมเชิงปฏิบัติการเขียน Prompt สั่งงาน AI เพิ่ม Productivity ให้กับอาจารย์ฝ่ายวิชาการ ฝ่ายสนับสนุนวิชาการ และนักเรียนทุน ของมหาวิทยาลัยกรุงเทพ
+[76]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 5|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[75]|Canva AI สร้างงาน Presentation ด้วยเอไอให้สุดปัง|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Canva AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
+[74]|Tableau Basics Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[73]|Knowledge Management for Project Development|วิทยากรเสวนาเรื่อง Knowledge Management และกรรมการตัดสินการประกวดการแลกเปลี่ยนเรียนรู้แนวปฏิบัติที่ดี VRU KM Day 2025
+[72]|Tableau Advanced Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[71]|AI101 Battle of Screens สื่อไทยจะอยู่รอดอย่างไรในยุค AI DISRUPTION|วิทยากรอบรมการใช้งาน AI101 ให้กับนักศึกษา อาจารย์ นักข่าว บรรณาธิการ จัดโดยคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
+[70]|การใช้ Generative AI สร้างรูปภาพวิดีโอและเสียงสำหรับงาน Multimedia|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
+[69]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 4|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[68]|AI Technology for Event Production and MICE Management|วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์สำหรับการผลิตอีเว้นท์และการจัดการธุรกิจไมซ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
+[67]|การใช้งานโปรแกรม Miro Workshop for Brainstorming and UX/UI Design|วิทยากรอบรมเชิงปฏิบัติการการใช้โปรแกรม Miro ให้กับนักวิชาการ ขององค์การพิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ National Science Museum
+[66]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 3|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[65]|เปิดโลก AI เสริมอาวุธการท่องเที่ยว|วิทยากรอบรมเรื่องการใช้งาน Generative AI สำหรับธุรกิจท่องเที่ยว จัดโดยสมาคมธุรกิจท่องเที่ยวภายในประเทศ (สทน.)
+[64]|การใช้ Generative AI สร้างสรรค์ไอเดียและงานเขียน|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
+[63]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 2|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[62]|AI Prompt Engineering Workshop for AI Business รุ่นที่ 1|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[61]|Tableau Prep Builder Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Prep Builder ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[60]|AI Prompt Workshop|วิทยากรอบรมเชิงปฏิบัติการเขียน Prompt สั่งงาน AI เพิ่ม Productivity ให้กับอาจารย์ฝ่ายวิชาการ ฝ่ายสนับสนุนวิชาการ และนักเรียนทุน ของมหาวิทยาลัยกรุงเทพ
+[59]|Tableau Basics Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[58]|Design Thinking Workshop for Value & Soft Power Transforming Ideas into Impact|วิทยากรอบรมเชิงปฏิบัติการคิดและสร้างนวัตกรรมใหม่ด้วยการคิดเชิงออกแบบ โครงการ Sci-Soft Power Innovation Hackathon 2024 จัดโดยคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต
+[57]|MS Excel for Data Visualization and Analysis|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม MS Excel สำหรับการสร้างภาพข้อมูลและวิเคราะห์ข้อมูล ให้กับพนักงาน บริษัท HIKVision จำกัด
+[56]|Generative AI Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ในงานสัมมนาเชิงปฏิบัติการเพื่อพัฒนาสมรรถนะนักวิจัยกองทัพบก สำนักงานวิจัยและพัฒนาการทางทหารกองทัพบก
+[55]|AI Prompt Engineering Workshop รุ่นที่ 1|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI สำหรับใช้สร้างงานสร้างสรรค์ จัดโดยศูนย์การเรียนรู้ตลอดชีวิต (BULLC) มหาวิทยาลัยกรุงเทพ
+[54]|Generative AI Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งาน Generative AI ให้กับบรรณารักษ์ ครู อาจารย์ นักวิชาการ ของ TK Park สำนักงานบริหารและพัฒนาองค์ความรู้ (องค์การมหาชน)
+[53]|Tableau Advanced Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[52]|เปลี่ยนคนธรรมดาให้ทำงานเก่งด้วย ChatGPT x Generative AI|วิทยากรอบรมเชิงปฏิบัติการใช้เครื่องมือ Generative AI เพิ่มประสิทธิภาพในการทำงานให้กับอาจารย์และหัวหน้าสายบริหาร มหาวิทยาลัยกรุงเทพ
+[51]|Notion and ClickUp for Creating Work Life Balance and Project Management|วิทยากรอบรมเชิงปฏิบัติการใช้โปรแกรม Notion และ ClickUp ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
+[50]|Generative AI for Increasing Productivity in the Workplace|วิทยากรอบรมเชิงปฏิบัติการใช้เครื่องมือ Generative AI ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
+[49]|Tableau Basics Training for Data Experts|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นพื้นฐานให้กับพนักงานและผู้เชี่ยวชาญด้านข้อมูล ธนาคารแห่งประเทศไทย Bank of Thailand
+[48]|Tableau Advanced Training for Data Experts|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau ขั้นสูงให้กับพนักงานและผู้เชี่ยวชาญด้านข้อมูล ธนาคารแห่งประเทศไทย Bank of Thailand
+[47]|Miro and Figma Innovative Applications for Increasing Productivity|วิทยากรอบรมเชิงปฏิบัติการใช้โปรแกรม Miro และ Figma ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
+[46]|UX/UI Design เพื่อเตรียมพร้อมในการประกอบอาชีพ|วิทยากรอบรมการออกแบบ UX/UI ให้กับนักศึกษามหาวิทยาลัยธรรมศาสตร์ ในงาน TU Tutoring and Jobfair
+[45]|Artificial Intelligence Technology for Event Production and MICE Management|วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์สำหรับการผลิตอีเว้นท์และการจัดการธุรกิจไมซ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
+[44]|Technology Mentor for SET Hackathon 2023|Mentor ทางด้านเทคโนโลยี ให้คำปรึกษารอบชิงชนะเลิศโครงการ SET Hackathon 2023 จัดโดย RISE และตลาดหลักทรัพย์แห่งประเทศไทย
+[43]|Data Visualization with ESG Data และ Tableau Workshop|วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ด้วย ESG Data สำหรับโครงการ SET Hackathon 2023 จัดโดย RISE และตลาดหลักทรัพย์แห่งประเทศไทย
+[42]|Data Visualization and Power BI Workshop for MICE Business|วิทยากรอบรมเชิงปฏิบัติการ Data Visualization และการใช้งานโปรแกรม Power BI ให้กับนิสิตคณะมนุษยศาสตร์ มหาวิทยาลัยเกษตรศาสตร์
+[41]|Exclusive Power BI Workshop|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI Data Visualization, Data Preparation, DAX ให้กับพนักงานบริษัท Cargill จำกัด
+[40]|Business Data Visualization and Analytics with MS Excel|วิทยากรอบรมเชิงปฏิบัติการใช้ Excel เพื่อสร้างภาพและวิเคราะห์ข้อมูลเชิงธุรกิจ ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
+[39]|Ma Make Money ด้วย ChatGPT หาเงินง่าย ๆ ฉบับจับมือทำ|วิทยากรอบรมเชิงปฏิบัติการใช้ ChatGPT เพื่อส่งเสริมการสร้างรายได้ ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
+[38]|Work Hard Work Smart ด้วย ChatGPT เพิ่มประสิทธิภาพในการทำงาน|วิทยากรอบรมเชิงปฏิบัติการใช้ ChatGPT เพิ่มประสิทธิภาพในการทำงาน ให้กับพนักงานบริษัท True Corporation, CPF, CPALL และบริษัทในเครือเจริญโภคภัณฑ์
+[37]|Data Visualization and Analytics with Tableau|วิทยากรอบรมโครงการบัณฑิตพันธุ์ใหม่ หลักสูตรยกระดับทักษะและสมรรถนะทางด้านดิจิทัล จัดโดยกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม
+[36]|Tableau Data Visualization and Analytics|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau เพื่อสร้างภาพข้อมูล ให้กับตัวแทนพนักงานของบริษัทชั้นนำในประเทศไทย
+[35]|Power BI Data Cleaning Bootcamp|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI เพื่อทำความสะอาดข้อมูล ให้กับตัวแทนกลุ่มพนักงานของบริษัทชั้นนำในประเทศไทย
+[34]|Data Visualization with Power BI Bootcamp|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Power BI เพื่อสร้างภาพข้อมูล ให้กับตัวแทนกลุ่มพนักงานของบริษัทชั้นนำในประเทศไทย
+[33]|Excel HR Dashboard Bootcamp|วิทยากรอบรมเชิงปฏิบัติการสร้าง Dashboard ด้วยโปรแกรม MS Excel ให้กับตัวแทนฝ่ายทรัพยากรมนุษย์ ของบริษัทชั้นนำในประเทศไทย
+[32]|Data Visualization|วิทยากรอบรม Data Visualization ให้กับนักศึกษาปริญญาโท สาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์อุตสาหกรรม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
+[31]|Data Visualization and Analytics Training|วิทยากรอบรมเชิงปฏิบัติการ Data Visualization และ Analytics ให้กับกลุ่มผู้บริหาร Supervisor บริษัท เจียไต๋ จำกัด
+[30]|Artificial Intelligence Applications for Event Production and MICE Management|วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
+[29]|Business Model Canvas Workshop|วิทยากรอบรมเชิงปฏิบัติการการเขียนแผนธุรกิจให้กับนักศึกษาสาขา Games and Interactive Media คณะเทคโนโลยีสารสนเทศและนวัตกรรม มหาวิทยาลัยกรุงเทพ
+[28]|Tableau Desktop Training|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Desktop ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[27]|Visualization Analytics Design Training รุ่นที่ 2|วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ให้กับพนักงานกลุ่ม Talent บริษัท เจียไต๋ จำกัด
+[26]|Visualization Analytics Design Training รุ่นที่ 1|วิทยากรอบรมเชิงปฏิบัติการ Data Visualization ให้กับพนักงานกลุ่ม Talent บริษัท เจียไต๋ จำกัด
+[25]|Tableau Prep Builder Training|วิทยากรอบรมเชิงปฏิบัติการการใช้งานโปรแกรม Tableau Prep Builder ให้กับพนักงาน ธนาคารแห่งประเทศไทย Bank of Thailand
+[24]|Python Programming for Data Science|วิทยากรอบรมการเขียนโปรแกรมภาษาไพธอนสำหรับงานวิทยาศาสตร์ข้อมูลให้กับคุณครู โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม
+[23]|โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP) SEASON 3|วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
+[22]|Data Visualization for MICE Business|วิทยากรอบรมเชิงปฏิบัติการการสร้างภาพข้อมูลสำหรับธุรกิจไมซ์ จัดโดย TCEB สำนักงานส่งเสริมการจัดประชุมและนิทรรศการ (องค์การมหาชน) และ RISE
+[21]|Artificial Intelligence Technology for Event Production and MICE Management|วิทยากรอบรมเทคโนโลยีปัญญาประดิษฐ์ ให้กับนักศึกษาคณะนิเทศศาสตร์ มหาวิทยาลัยกรุงเทพ
+[20]|Design Thinking Builds Strong Teams|วิทยากรอบรมการคิดเชิงออกแบบให้กับนักศึกษาคณะศิลปศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลกรุงเทพ
+[19]|Python Data Wrangling with Pandas|วิทยากรอบรมเชิงปฏิบัติการการเขียนโปรแกรมภาษาไพธอนสำหรับงานทำความสะอาดข้อมูล ให้กับข้าราชการและพนักงาน กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม
+[18]|Microsoft Excel for Data Visualization|วิทยากรอบรมเชิงปฏิบัติการการสร้างภาพข้อมูลด้วยโปรแกรม Microsoft Excel จัดโดย RISE Corporate Innovation Powerhouse
+[17]|Artificial Intelligence, Machine Learning Applied Skill for Business|วิทยากรอบรมเชิงปฏิบัติการทักษะการประยุกต์ใช้เทคโนโลยีปัญญาประดิษฐ์ ในโครงการ Brain Power Skill Up จัดโดย STEM CMU อุทยานวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยเชียงใหม่
+[16]|โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP) SEASON 2|วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
+[15]|Data-Driven Marketing การทำธุรกิจให้ประสบความสำเร็จด้วยการตลาดที่ขับเคลื่อนด้วยข้อมูล|วิทยากรอบรมออนไลน์ให้กับคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
+[14]|Design Thinking Workshop for Start-UP of CEO Chula|วิทยากรอบรมเชิงปฏิบัติการการคิดเชิงออกแบบให้กับนิสิตจุฬาลงกรณ์มหาวิทยาลัย ในโครงการ Beat the Biz 2020
+[13]|Business Model Canvas Workshop|วิทยากรอบรมเชิงปฏิบัติการการเขียนแผนธุรกิจให้กับนักศึกษาสาขา Games and Interactive Media มหาวิทยาลัยกรุงเทพ
+[12]|Google Apps & E-Sport Training for Digital Transformation|วิทยากรอบรมให้กับข้าราชการ พนักงานราชการ ลูกจ้างประจำ กระทรวงการคลัง
+[11]|โครงการบ่มเพาะให้บัณฑิตมีทักษะเป็นผู้ประกอบการรุ่นใหม่ (STARTUP)|วิทยากรอบรมออนไลน์ให้กับนักศึกษาและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
+[10]|Online Data Visualization Training with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)|อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง
+[9]|Enrich Data Solution Marketing Data Visualization Workshop for International Students|วิทยากรอบรมให้กับนักศึกษาต่างชาติที่ Bangkok University International
+[8]|Design Thinking Training Workshop for Social Innovation Education|วิทยากรอบรมเชิงปฏิบัติการการคิดเชิงออกแบบให้กับผู้บริหารและคณาจารย์ มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
+[7]|Data Visualization Training with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)|อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง
+[6]|Data Analytics Training with Tableau|วิทยากรอบรมให้กับพนักงานฝ่าย Business ฝ่าย IT และฝ่ายวิจัย บริษัท ซัมมิท คอมพิวเตอร์ จำกัด
+[5]|Design Thinking for Effective Data Visualization หลักสูตร BADS คณะสถิติประยุกต์ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)|อาจารย์บรรยายพิเศษ วิชา Exploratory Data Analysis and Data Visualization
+[4]|Data Visualization for Data Analytics with Tableau หลักสูตร YMBA คณะบริหารธุรกิจ สถาบันบัณฑิตพัฒนบริหารศาสตร์ (NIDA)|อาจารย์พิเศษสอนนักศึกษาปริญญาโท วิชาการบริหารการตลาดขั้นสูง
+[3]|Data Analytics Training with Tableau|วิทยากรอบรมให้กับอาจารย์และนักศึกษาสาขาวิชาการบัญชี คณะบริหารธุรกิจ มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน
+[2]|Tableau Training for Data Science at SCG|วิทยากรอบรมให้กับพนักงานฝ่าย Engineering ฝ่าย IT และฝ่ายวิจัย บริษัท SCG จำกัด (มหาชน)
+[1]|Data Visualization with Tableau Desktop Basic and Advanced|วิทยากรอบรมให้กับพนักงานฝ่ายวิเคราะห์ข้อมูล บริษัท Baania จำกัด
