@@ -7,13 +7,46 @@ index.html is the same page wrapped in one, for GitHub Pages or any static host.
 
 Run:  python3 tools/gen.py && python3 tools/build.py
 """
-import json, os
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "src", "page.html")
 MARK = '<script id="site-data" type="application/json">'
-HEAD = ('<!doctype html><html lang="th"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">')
+SITE_URL = "https://ajnesttheseries.github.io/ajnesttheseriesprofile/"
+TITLE = "Aj. NesT the Series — ทศพล บ้านคลองสี่"
+DESC = ("ห้องเรียนออนไลน์และคลังผลงานของ ทศพล บ้านคลองสี่ (Aj. NesT the Series) — "
+        "คอร์สเรียนฟรี หนังสือ หลักสูตรอบรมองค์กร และงานวิจัยที่ตีพิมพ์")
+
+# a tiny monogram so the tab and bookmarks are not a blank page icon
+FAVICON = ("data:image/svg+xml,"
+  "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+  "%3Crect width='64' height='64' fill='%23070A12'/%3E"
+  "%3Cpath d='M8 0h56v48l-16 16H0V8z' fill='none' stroke='%23FFB020' stroke-width='3'/%3E"
+  "%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700'"
+  " fill='%23FFB020' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E")
+
+HEAD = (
+  '<!doctype html><html lang="th"><head><meta charset="utf-8">'
+  '<meta name="viewport" content="width=device-width,initial-scale=1">'
+  f'<meta name="description" content="{DESC}">'
+  '<meta name="author" content="Todsapon Banklongsi">'
+  '<meta name="theme-color" content="#070A12">'
+  f'<link rel="canonical" href="{SITE_URL}">'
+  f'<link rel="icon" href="{FAVICON}">'
+  f'<link rel="apple-touch-icon" href="{SITE_URL}assets/portrait-square.jpg">'
+  '<meta property="og:type" content="profile">'
+  f'<meta property="og:title" content="{TITLE}">'
+  f'<meta property="og:description" content="{DESC}">'
+  f'<meta property="og:url" content="{SITE_URL}">'
+  f'<meta property="og:image" content="{SITE_URL}assets/portrait-square.jpg">'
+  '<meta property="og:image:width" content="720">'
+  '<meta property="og:image:height" content="720">'
+  '<meta property="og:locale" content="th_TH">'
+  '<meta name="twitter:card" content="summary_large_image">'
+  f'<meta name="twitter:title" content="{TITLE}">'
+  f'<meta name="twitter:description" content="{DESC}">'
+  f'<meta name="twitter:image" content="{SITE_URL}assets/portrait-square.jpg">'
+)
 
 page = open(PAGE, encoding="utf-8").read()
 site = json.load(open(os.path.join(ROOT, "content", "site.json"), encoding="utf-8"))
@@ -24,8 +57,11 @@ b = page.index("</script>", a)
 page = page[:a] + data + page[b:]
 open(PAGE, "w", encoding="utf-8").write(page)
 
-split = page.index("\n<canvas")
-html = HEAD + page[:split] + "</head><body>" + page[split:] + "</body></html>"
+# the page carries its own <title> for the artifact viewer; the wrapper supplies
+# the document title here, so drop the duplicate rather than ship two
+body = re.sub(r"^<title>.*?</title>\s*", "", page, count=1)
+split = body.index("\n<canvas")
+html = HEAD + f"<title>{TITLE}</title>" + body[:split] + "</head><body>" + body[split:] + "</body></html>"
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
 
 print("page:  %6.1f KB" % (len(page.encode()) / 1024))
