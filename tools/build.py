@@ -61,9 +61,14 @@ open(PAGE, "w", encoding="utf-8").write(page)
 # the document title here, so drop the duplicate rather than ship two
 body = re.sub(r"^<title>.*?</title>\s*", "", page, count=1)
 split = body.index("\n<canvas")
-SEARCH = 'A personal site for Todsapon Banklongsi, known online as Aj. NesT the Series, a Thai engineering lecturer and corporate trainer. Visitors browse eight free online courses, seven published books, 125 corporate training programs filtered by organisation type and topic, 25 publications, and supervised student projects. Dark navy layout with amber accents, a moving constellation background and a Thai/English toggle; a portfolio or academic CV site.'
+SEARCH = 'A personal site for Todsapon Banklongsi, known online as Aj. NesT the Series, a Thai engineering lecturer and corporate trainer. Visitors browse eight free online courses, seven published books, 135 corporate training programmes filtered by organisation type and topic, 25 publications, 53 certificates and supervised student projects, and can print the whole thing as a CV. Light layout with a moving constellation background, a dark mode and a Thai, English, Chinese and Japanese toggle; a portfolio or academic CV site.'
 html = HEAD + f"<title>{TITLE}</title>" + f'<meta name="claude:search" content="{SEARCH}">' + body[:split] + "</head><body>" + body[split:] + "</body></html>"
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
+
+# the editing console ships beside the page, as its own two files
+import shutil
+for f in ("admin.html", "admin.js"):
+    shutil.copyfile(os.path.join(ROOT, "src", f), os.path.join(ROOT, f))
 
 print("page:  %6.1f KB" % (len(page.encode()) / 1024))
 print("index: %6.1f KB" % (len(html.encode()) / 1024))

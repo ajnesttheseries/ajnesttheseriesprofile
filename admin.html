@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Aj. NesT the Series</title>
+<meta name="claude:search" content="The private editing console for the Aj. NesT the Series profile site. Behind a PIN, it lists every part of the site - profile, courses, programs, books, publications, certificates, contacts and section wording - and edits each as a form, with image upload, YouTube fields and four-language tabs. A content management screen or admin panel.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#F7F8FB; --card:#FFFFFF; --sunk:#EEF1F7; --line:#CDD3E0; --line-soft:#E4E8F0;
+  --text:#10131A; --text-2:#39404E; --muted:#666D7D;
+  --accent:#8A5500; --accent-soft:rgba(138,85,0,.09); --ok:#0A6050; --bad:#9C3520;
+  --r:3px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);
+  font-family:"IBM Plex Sans Thai","Bai Jamjuree",system-ui,sans-serif;font-size:15px;line-height:1.6}
+h1,h2,h3{font-family:"Bai Jamjuree",sans-serif;margin:0;line-height:1.2}
+button,input,textarea,select{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:var(--accent)}
+
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;display:grid;place-items:center;background:var(--ink);z-index:50}
+.gatebox{width:min(400px,92vw);background:var(--card);border:1px solid var(--line);padding:2rem;display:grid;gap:1rem}
+.gatebox h1{font-size:1.3rem}
+.gatebox p{margin:0;font-size:.88rem;color:var(--text-2)}
+.gatebox input{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;letter-spacing:.4em;text-align:center;
+  padding:.6rem;background:var(--sunk);border:1px solid var(--line)}
+.gatebox input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.err{color:var(--bad);font-size:.85rem;min-height:1.2em}
+
+/* ---------- shell ---------- */
+#app{display:none;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+#app.on{display:grid}
+aside{background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;
+  overflow-y:auto;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:.6rem;padding:1.1rem 1.1rem .9rem;border-bottom:1px solid var(--line-soft)}
+.sigil{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--accent);
+  color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:.8rem;background:var(--accent-soft);
+  clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%)}
+.brand b{font-family:"Bai Jamjuree",sans-serif;font-size:.95rem}
+.brand span{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{padding:.5rem 0;flex:1}
+nav button{display:flex;width:100%;gap:.6rem;align-items:baseline;background:none;border:0;cursor:pointer;
+  text-align:left;padding:.5rem 1.1rem;color:var(--text-2);border-left:2px solid transparent}
+nav button:hover{background:var(--sunk);color:var(--text)}
+nav button.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:500}
+nav button i{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--muted);margin-left:auto}
+nav button.on i{color:var(--accent)}
+.navgroup{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);padding:1rem 1.1rem .35rem}
+
+main{min-width:0;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;background:rgba(247,248,251,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:.85rem clamp(1rem,2.5vw,1.8rem);
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header h2{font-size:1.1rem;flex:1;min-width:140px}
+.status{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;color:var(--muted)}
+.status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:.5rem 1rem;cursor:pointer;
+  border-radius:var(--r);font-weight:600;font-size:.88rem;transition:.15s}
+.btn:hover{filter:brightness(1.12)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft);filter:none}
+.btn.sm{padding:.3rem .6rem;font-size:.78rem;font-weight:500}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:none}
+.btn.danger:hover{background:rgba(156,53,32,.08)}
+
+.body{padding:clamp(1rem,2.5vw,1.8rem);display:grid;gap:1rem;align-content:start}
+.hint{font-size:.85rem;color:var(--text-2);background:var(--card);border:1px solid var(--line-soft);
+  border-left:3px solid var(--accent);padding:.7rem .9rem}
+
+/* ---------- items ---------- */
+.item{background:var(--card);border:1px solid var(--line);display:grid}
+.item > summary{padding:.7rem .9rem;cursor:pointer;display:flex;gap:.7rem;align-items:center;list-style:none}
+.item > summary::-webkit-details-marker{display:none}
+.item > summary::before{content:"▸";color:var(--muted);font-size:.8rem}
+.item[open] > summary::before{content:"▾"}
+.item[open] > summary{border-bottom:1px solid var(--line-soft);background:var(--sunk)}
+.item .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:.92rem}
+.item .no{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--muted)}
+.tools{display:flex;gap:.3rem}
+.tools button{background:var(--card);border:1px solid var(--line);color:var(--muted);cursor:pointer;
+  padding:.1rem .4rem;font-size:.75rem;border-radius:var(--r);line-height:1.6}
+.tools button:hover{border-color:var(--accent);color:var(--accent)}
+.tools button.del:hover{border-color:var(--bad);color:var(--bad)}
+.fields{padding:.9rem;display:grid;gap:.85rem}
+
+.f{display:grid;gap:.3rem}
+.f > label{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.f input[type=text],.f textarea,.f select{width:100%;background:var(--card);border:1px solid var(--line);
+  padding:.45rem .6rem;border-radius:var(--r)}
+.f input:focus,.f textarea:focus,.f select:focus{outline:2px solid var(--accent);outline-offset:-2px;border-color:transparent}
+.f textarea{resize:vertical;min-height:62px;line-height:1.55}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem}
+.langtabs{display:flex;gap:.25rem;margin-bottom:.1rem}
+.langtabs button{background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer;
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;padding:.12rem .45rem;border-radius:var(--r)}
+.langtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.langtabs button.empty{border-style:dashed}
+
+.imgrow{display:flex;gap:.8rem;align-items:flex-start}
+.imgrow .prev{width:88px;height:88px;flex:none;border:1px solid var(--line);background:var(--sunk);
+  display:grid;place-items:center;overflow:hidden}
+.imgrow .prev img{width:100%;height:100%;object-fit:cover;display:block}
+.imgrow .prev span{font-size:.66rem;color:var(--muted)}
+.imgrow .side{display:grid;gap:.35rem;align-content:start}
+.imgrow .meta{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--muted)}
+
+.ytrow{display:grid;gap:.4rem}
+.ytrow .peek{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--muted);word-break:break-all}
+.ytrow .peek b{color:var(--ok)}
+
+.pairs{display:grid;gap:.35rem}
+.pair{display:grid;grid-template-columns:120px 1fr auto;gap:.4rem}
+.addrow{background:none;border:1px dashed var(--line);color:var(--muted);cursor:pointer;padding:.45rem;
+  border-radius:var(--r);font-size:.85rem}
+.addrow:hover{border-color:var(--accent);color:var(--accent)}
+.empty{color:var(--muted);font-size:.88rem;padding:.6rem 0}
+.count{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted)}
+.search{display:flex;gap:.5rem;align-items:center;background:var(--card);border:1px solid var(--line);padding:.45rem .7rem}
+.search input{flex:1;border:0;background:none;outline:none}
+@media (max-width:860px){
+  #app.on{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  nav{display:flex;flex-wrap:wrap;padding:.4rem}
+  nav button{width:auto;border-left:0;border-bottom:2px solid transparent;padding:.4rem .7rem}
+  nav button.on{border-left:0;border-bottom-color:var(--accent)}
+  .navgroup{width:100%;padding:.5rem .7rem .2rem}
+  .row2,.row3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form class="gatebox" id="gateForm">
+    <h1 id="gateTitle">เข้าสู่หน้าแก้ไขข้อมูล</h1>
+    <p id="gateDesc">ใส่ PIN ที่ตั้งไว้ในเว็บ</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN">
+    <input id="pin2" type="password" inputmode="numeric" maxlength="12" autocomplete="off" style="display:none" aria-label="PIN again">
+    <p class="err" id="gateErr"></p>
+    <button class="btn" type="submit" id="gateOk">เข้าสู่ระบบ</button>
+    <p style="font-size:.78rem;color:var(--muted);margin:0">
+      PIN กันคนที่บังเอิญเปิดหน้านี้เท่านั้น หน้าเว็บแบบ static เก็บความลับจากคนที่เปิดดูซอร์สโค้ดไม่ได้
+    </p>
+  </form>
+</div>
+
+<div id="app">
+  <aside>
+    <div class="brand"><span class="sigil">N</span>
+      <div><b>Admin</b><span>Aj. NesT the Series</span></div></div>
+    <nav id="nav"></nav>
+    <div style="padding:.9rem 1.1rem;border-top:1px solid var(--line-soft);display:grid;gap:.4rem">
+      <a class="btn ghost sm" href="index.html" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">ดูเว็บไซต์ ↗</a>
+      <button class="btn ghost sm" type="button" id="changePin">เปลี่ยน PIN</button>
+      <button class="btn ghost sm" type="button" id="dlJson">ดาวน์โหลด site.json</button>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <h2 id="secTitle"></h2>
+      <span class="status" id="status"></span>
+      <button class="btn" type="button" id="save" disabled>บันทึก</button>
+    </header>
+    <div class="body" id="body"></div>
+  </main>
+</div>
+
+<input type="file" id="picker" accept="image/*" style="display:none">
+<script src="admin.js"></script>
+</body>
+</html>
