@@ -559,8 +559,12 @@ async function saveToGitHub(){
   let token = "";
   try{ token = localStorage.getItem("nest.ghtoken") || ""; }catch(e){}
   if(!token){
-    token = prompt("วาง GitHub token (fine-grained, สิทธิ์ Contents: Read and write เฉพาะ repo นี้)\n" +
-                   "เก็บไว้ในเบราว์เซอร์นี้เครื่องเดียว ไม่ถูกส่งไปที่อื่น") || "";
+    token = prompt(
+      "วาง GitHub fine-grained token\n\n" +
+      "ตอนสร้างต้องตั้งสองอย่างนี้ให้ถูก:\n" +
+      `1) Repository access → Only select repositories → ${cfg.owner}/${cfg.name}\n` +
+      '2) Permissions → Repository permissions → Contents → "Read and write"\n\n' +
+      "token เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ถูกส่งไปที่อื่น") || "";
     if(!token) throw new Error("ยกเลิก");
     try{ localStorage.setItem("nest.ghtoken", token.trim()); }catch(e){}
     token = token.trim();
@@ -570,17 +574,40 @@ async function saveToGitHub(){
   const api = `https://api.github.com/repos/${cfg.owner}/${cfg.name}/contents/${path}`;
   const head = {Authorization:"Bearer " + token, Accept:"application/vnd.github+json"};
 
+  const forget = () => { try{ localStorage.removeItem("nest.ghtoken"); }catch(e){} };
+
   const cur = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, {headers:head, cache:"no-store"});
-  if(cur.status === 401 || cur.status === 403){
-    try{ localStorage.removeItem("nest.ghtoken"); }catch(e){}
-    throw new Error("token ใช้ไม่ได้ ลองกดบันทึกอีกครั้งเพื่อใส่ใหม่");
+  if(cur.status === 401){
+    forget();
+    throw new Error("token ไม่ถูกต้องหรือหมดอายุ · กดบันทึกอีกครั้งเพื่อใส่ token ใหม่");
+  }
+  if(cur.status === 403 || cur.status === 404){
+    forget();
+    throw new Error(`token นี้เข้าถึง ${cfg.owner}/${cfg.name} ไม่ได้ · ตอน generate ต้องเลือก repo นี้ใน Repository access ` +
+                    "· กดบันทึกอีกครั้งเพื่อใส่ token ใหม่");
   }
   const sha = cur.ok ? (await cur.json()).sha : undefined;
+
   const bytes = new TextEncoder().encode(jsonText());
   let bin = ""; bytes.forEach(x => bin += String.fromCharCode(x));
   const r = await fetch(api, {method:"PUT", headers:{...head, "Content-Type":"application/json"},
     body: JSON.stringify({message:"Update site content from the admin console", content: btoa(bin), sha, branch})});
-  if(!r.ok) throw new Error("GitHub ตอบ " + r.status + " " + (await r.text()).slice(0, 120));
+
+  if(r.status === 401 || r.status === 403){
+    // the read worked and the write did not, so the token reaches the repo
+    // but carries Contents: Read-only
+    forget();
+    throw new Error('token อ่าน repo ได้แต่เขียนไม่ได้ · ต้องตั้ง Permissions → Contents เป็น "Read and write" ' +
+                    "(ของเดิมเป็น Read-only) · แก้แล้วกดบันทึกอีกครั้งเพื่อใส่ token ใหม่");
+  }
+  if(r.status === 409){
+    throw new Error("มีคนบันทึกก่อนหน้า · กดรีเฟรชหน้านี้แล้วแก้ใหม่อีกครั้ง");
+  }
+  if(!r.ok){
+    let detail = "";
+    try{ detail = (JSON.parse(await r.text()).message || ""); }catch(e){}
+    throw new Error(`GitHub ตอบ ${r.status}${detail ? " · " + detail : ""}`);
+  }
   return "บันทึกขึ้น GitHub แล้ว · เว็บจะอัปเดตภายใน 1–2 นาที";
 }
 
@@ -616,6 +643,11 @@ async function save(){
 /* ---------------- boot ---------------- */
 $("#save").addEventListener("click", save);
 $("#dlJson").addEventListener("click", saveToFile);
+$("#forgetToken").addEventListener("click", () => {
+  let had = false;
+  try{ had = !!localStorage.getItem("nest.ghtoken"); localStorage.removeItem("nest.ghtoken"); }catch(e){}
+  setStatus(had ? "ลบ token แล้ว · ครั้งต่อไปที่กดบันทึกจะถามใหม่" : "ยังไม่มี token เก็บไว้", "ok");
+});
 $("#changePin").addEventListener("click", async () => {
   const a = prompt("PIN ใหม่ (4–12 หลัก)");
   if(a === null) return;
