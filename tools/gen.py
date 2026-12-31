@@ -118,7 +118,11 @@ for line in read("publications.txt"):
     pubs.append({"y":int(yr), "t":title, "v":venue, "a":authors, "k":kind, "aw":int(award)})
 
 teaching = [l.strip() for l in read("teaching.txt")]
-certs = [{"t":a, "o":b} for a, b in (l.split("|") for l in read("certificates.txt"))]
+# certificates.txt: NAME|ISSUER[|YEAR[|CREDENTIAL URL]]
+certs = []
+for line in read("certificates.txt"):
+    f = [x.strip() for x in line.split("|")] + ["", ""]
+    certs.append({"t": f[0], "o": f[1], "y": f[2], "url": f[3]})
 projects = []
 for line in read("student-projects.txt"):
     p = line.split("|")
