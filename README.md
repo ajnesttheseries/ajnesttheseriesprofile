@@ -22,7 +22,7 @@
 | Teaching | 51 รายวิชาที่เคยสอน |
 | Student work | โปรเจกต์นักศึกษา 2012–2025 พร้อมกราฟรายปีและรางวัล NSC / TRUE LAB |
 | Credentials | การศึกษา 3 ระดับ และประกาศนียบัตร 29 รายการ |
-| Say hello | ช่องทางติดต่อ — อีเมล Facebook Instagram YouTube และ GlurGeek |
+| Say hello | ช่องทางติดต่อ — อีเมล Facebook Instagram LinkedIn และ YouTube |
 
 ### ความสามารถเชิงเทคนิค
 

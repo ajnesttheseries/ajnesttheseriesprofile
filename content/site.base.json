@@ -13,13 +13,13 @@
    "en": "Head of Department, Intelligent Systems and Digital Innovation Engineering, School of Engineering, Bangkok University"
   },
   "rolesTh": [
-   "สอนฟรีบน GlurGeek.com",
+   "สอนออนไลน์ฟรีให้ทุกคน",
    "แบ่งปันเรื่อง Generative AI ให้คนทำงาน",
    "ผู้เขียนหนังสือ ChatGPT × Generative AI",
    "ออกแบบการเรียนรู้ยุค AI"
   ],
   "rolesEn": [
-   "Teaching free on GlurGeek.com",
+   "Teaching free, online, for everyone",
    "Sharing generative AI with working people",
    "Author, ChatGPT × Generative AI",
    "Designing learning for the AI era"
@@ -61,13 +61,6 @@
    "v": {
     "th": "ไทย / English",
     "en": "Thai / English"
-   }
-  },
-  {
-   "k": "Community",
-   "v": {
-    "th": "GlurGeek.com",
-    "en": "GlurGeek.com"
    }
   }
  ],
@@ -588,11 +581,6 @@
    "k": "YouTube",
    "v": "@ajnesttheseries",
    "url": "https://www.youtube.com/ajnesttheseries"
-  },
-  {
-   "k": "Community",
-   "v": "GlurGeek.com",
-   "url": "http://www.glurgeek.com/"
   }
  ],
  "copy": {
@@ -698,8 +686,8 @@
   "courses": {
    "eyebrow": "01 — Learn free",
    "h2": {
-    "th": "เรียนฟรีกับ GlurGeek",
-    "en": "Learn free with GlurGeek"
+    "th": "คอร์สเรียนฟรี",
+    "en": "Free courses"
    },
    "p": {
     "th": "คอร์สทั้งหมดเปิดให้เรียนฟรี ไม่มีค่าใช้จ่าย ไม่ต้องสมัครสมาชิก กดเข้าไปดูบทเรียนแล้วติ๊กเก็บความคืบหน้าไว้ได้เลย",
@@ -729,7 +717,7 @@
    "hours": "14 ชม.",
    "c1": "#2A1705",
    "c2": "#8A5406",
-   "url": "https://www.glurgeek.com/education/statistics/",
+   "url": "",
    "yt": "",
    "lessons": []
   },
@@ -743,7 +731,7 @@
    "hours": "18 ชม.",
    "c1": "#04201C",
    "c2": "#0E6656",
-   "url": "https://www.glurgeek.com/education/datastructuresandalgorithms/",
+   "url": "",
    "yt": "",
    "lessons": []
   },
@@ -757,7 +745,7 @@
    "hours": "12 ชม.",
    "c1": "#101836",
    "c2": "#2E4794",
-   "url": "https://www.glurgeek.com/education/digitalsystems/",
+   "url": "",
    "yt": "",
    "lessons": []
   },
@@ -771,7 +759,7 @@
    "hours": "16 ชม.",
    "c1": "#2B0A12",
    "c2": "#8C2440",
-   "url": "https://www.glurgeek.com/education/javabasic/",
+   "url": "",
    "yt": "",
    "lessons": []
   },
@@ -785,7 +773,7 @@
    "hours": "15 ชม.",
    "c1": "#1B1206",
    "c2": "#6B4A0C",
-   "url": "https://www.glurgeek.com/education/cprogramminglab/",
+   "url": "",
    "yt": "",
    "lessons": []
   },
@@ -799,7 +787,7 @@
    "hours": "10 ชม.",
    "c1": "#0A1A22",
    "c2": "#125A70",
-   "url": "https://www.glurgeek.com/education/javascript/",
+   "url": "",
    "yt": "",
    "lessons": []
   },
@@ -813,7 +801,7 @@
    "hours": "20 ชม.",
    "c1": "#1A0A22",
    "c2": "#5A2A78",
-   "url": "https://www.glurgeek.com/education/calculus1/",
+   "url": "",
    "yt": "",
    "lessons": []
   },
@@ -827,7 +815,7 @@
    "hours": "12 ชม.",
    "c1": "#221503",
    "c2": "#7A4C05",
-   "url": "https://www.glurgeek.com/education/pre-calculus/",
+   "url": "",
    "yt": "",
    "lessons": []
   }
@@ -850,15 +838,6 @@
     "en": "Short weekly posts — ask anything in the comments"
    },
    "url": "https://www.facebook.com/ajnesttheseries/"
-  },
-  {
-   "k": "GlurGeek",
-   "n": "The Creative Knowledge Community",
-   "d": {
-    "th": "บทเรียน บทความ และโค้ดตัวอย่างทั้งหมด เปิดให้อ่านฟรี",
-    "en": "Lessons, articles and sample code — all free to read"
-   },
-   "url": "http://www.glurgeek.com/"
   },
   {
    "k": "Instagram",
