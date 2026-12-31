@@ -143,6 +143,9 @@ counts = {"programs":len(training), "orgs":len(orgs), "teaching":len(teaching),
           "pubs":len(pubs), "books":len(site.get("books", [])),
           "courses":len(site.get("courses", [])), "projects":len(projects),
           "certs":len(certs)}
+# one per topic, so a sentence like "{cat_ai} of {programs}" stays true
+for cid, n in Counter(t["cat"] for t in training).items():
+    counts["cat_" + cid] = n
 for s in site["stats"]:
     key = s.get("from")
     if key in counts:
@@ -158,8 +161,8 @@ def fill(node):
             node = node.replace("{" + k + "}", str(v))
         return node
     return node
-site["copy"] = fill(site["copy"])
-site["meta"] = fill(site["meta"])
+for key in ("copy", "meta", "domains"):
+    site[key] = fill(site[key])
 
 with open(os.path.join(CONTENT, "site.json"), "w", encoding="utf-8") as f:
     json.dump(site, f, ensure_ascii=False, separators=(",", ":"))

@@ -1,3 +1,27 @@
+AI Foundations|OpenAI
+Applied AI Foundations|OpenAI
+Scope AI Solutions|OpenAI
+Agents and Workflows|OpenAI
+Design and Build Agentic Systems|OpenAI
+Build with Retrieval-Augmented Generation|OpenAI
+Evaluate AI Applications|OpenAI
+Optimize AI Application Performance|OpenAI
+Get Started with Codex|OpenAI
+Extend Codex Workflows|OpenAI
+Scale Codex Across Teams and Systems|OpenAI
+AI Leadership|OpenAI
+AI for Educators|OpenAI
+AI for College Students|OpenAI
+Claude Academy: Claude 101|Anthropic
+Claude Academy: Claude Platform 101|Anthropic
+Claude Academy: Claude Code 101|Anthropic
+Claude Academy: Introduction to Claude Cowork|Anthropic
+Claude Academy: Introduction to Claude Tag|Anthropic
+Claude Academy: AI Fluency: Framework and foundations|Anthropic
+Gemini Certified Educator|Google for Education
+Gemini Certified Faculty|Google for Education
+Introduction to Gemini Notebook|Google for Education
+Introduction to Vibe Coding with Gemini|Google for Education
 AI Governance & Ethics|TDGA: Thailand Digital Government Academy
 Practical AI Development Boot Camp (ทุน 12,000 บาท)|Thai Programmer Association
 Big Data Certificate 120 Hrs (ทุน 59,000 บาท)|IMC Institute

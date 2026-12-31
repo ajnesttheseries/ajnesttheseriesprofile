@@ -271,8 +271,8 @@
     "en": "Software & systems engineering"
    },
    "d": {
-    "th": "สอนมาแล้ว 51 รายวิชา ตั้งแต่ C, Java, Python, โครงสร้างข้อมูล, ระบบดิจิทัล, ไมโครโปรเซสเซอร์ ไปจนถึง Full-stack และ Agile/Scrum",
-    "en": "51 university courses — C, Java, Python, data structures, digital systems, microprocessors, full-stack and Agile/Scrum."
+    "th": "สอนมาแล้ว {teaching} รายวิชา ตั้งแต่ C, Java, Python, โครงสร้างข้อมูล, ระบบดิจิทัล, ไมโครโปรเซสเซอร์ ไปจนถึง Full-stack และ Agile/Scrum",
+    "en": "{teaching} university courses — C, Java, Python, data structures, digital systems, microprocessors, full-stack and Agile/Scrum."
    },
    "tags": [
     "Python",
