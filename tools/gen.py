@@ -14,6 +14,9 @@ CONTENT = os.path.join(ROOT, "content")
 # so put the more specific needle before the one it contains.
 CLIENTS = [
  ("ISUZU Motors Asia","ISUZU Motors Asia (Thailand)","ltd"),
+ ("United Information Highway","United Information Highway (UIH)","ltd"),
+ ("บสย","บรรษัทประกันสินเชื่ออุตสาหกรรมขนาดย่อม (บสย.)","soe"),
+ ("บรรษัทประกันสินเชื่อ","บรรษัทประกันสินเชื่ออุตสาหกรรมขนาดย่อม (บสย.)","soe"),
  ("Nanyang Textile","Nanyang Textile","ltd"),
  ("Motul","Motul (Thailand)","ltd"),
  ("Innovex","Innovex Holdings","ltd"),
