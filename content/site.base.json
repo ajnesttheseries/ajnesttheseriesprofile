@@ -701,10 +701,10 @@
     "ja": "携わった組織"
    },
    "p": {
-    "th": "จัดกลุ่มตามประเภทองค์กร",
-    "en": "Grouped by organization type.",
-    "zh": "按机构类型分组。",
-    "ja": "組織の種類ごとにまとめています。"
+    "th": "จัดกลุ่มตามประเภทธุรกิจขององค์กร · กดปุ่มด้านบนเพื่อดูเฉพาะประเภทที่สนใจ",
+    "en": "Grouped by what each organization does · use the buttons above to narrow by type",
+    "zh": "按机构所属行业分组 · 可用上方按钮筛选机构类型",
+    "ja": "組織の業種ごとにまとめています · 上のボタンで組織タイプを絞り込めます"
    }
   },
   "books": {
@@ -1012,5 +1012,88 @@
    "branch": "claude/aj-nest-profile-webapp-z9s8dp",
    "path": "content/site.json"
   }
- }
+ },
+ "sectors": [
+  {
+   "id": "fin",
+   "label": {
+    "th": "การเงิน ประกันภัย และตลาดทุน",
+    "en": "Finance, insurance & capital markets",
+    "zh": "金融、保险与资本市场",
+    "ja": "金融・保険・資本市場"
+   }
+  },
+  {
+   "id": "util",
+   "label": {
+    "th": "พลังงาน น้ำ และสาธารณูปโภค",
+    "en": "Energy, water & utilities",
+    "zh": "能源、供水与公用事业",
+    "ja": "エネルギー・水道・公益事業"
+   }
+  },
+  {
+   "id": "mfg",
+   "label": {
+    "th": "การผลิตและอุตสาหกรรม",
+    "en": "Manufacturing & industry",
+    "zh": "制造与工业",
+    "ja": "製造・工業"
+   }
+  },
+  {
+   "id": "agri",
+   "label": {
+    "th": "เกษตร อาหาร และค้าปลีก",
+    "en": "Agriculture, food & retail",
+    "zh": "农业、食品与零售",
+    "ja": "農業・食品・小売"
+   }
+  },
+  {
+   "id": "tech",
+   "label": {
+    "th": "เทคโนโลยีและโทรคมนาคม",
+    "en": "Technology & telecoms",
+    "zh": "科技与电信",
+    "ja": "テクノロジー・通信"
+   }
+  },
+  {
+   "id": "gov",
+   "label": {
+    "th": "ภาครัฐและนโยบาย",
+    "en": "Government & public policy",
+    "zh": "政府与公共政策",
+    "ja": "行政・公共政策"
+   }
+  },
+  {
+   "id": "health",
+   "label": {
+    "th": "สาธารณสุขและการแพทย์",
+    "en": "Health & medicine",
+    "zh": "医疗与公共卫生",
+    "ja": "医療・公衆衛生"
+   }
+  },
+  {
+   "id": "edu",
+   "label": {
+    "th": "มหาวิทยาลัยและสถาบันการศึกษา",
+    "en": "Universities & education",
+    "zh": "高校与教育机构",
+    "ja": "大学・教育機関"
+   }
+  },
+  {
+   "id": "assoc",
+   "label": {
+    "th": "สมาคมและองค์กรอื่น ๆ",
+    "en": "Associations & others",
+    "zh": "协会及其他组织",
+    "ja": "団体・その他"
+   }
+  }
+ ]
 }

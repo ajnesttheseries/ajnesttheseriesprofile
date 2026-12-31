@@ -131,6 +131,7 @@ const F = {
 };
 const typeOpts = () => (SITE.orgTypes || []).map(o => [o.id, o.label.th || o.id]);
 const catOpts  = () => (SITE.cats || []).map(c => [c.id, c.label.th || c.id]);
+const secOpts  = () => (SITE.sectors || []).map(x => [x.id, x.label.th || x.id]);
 
 const SECTIONS = [
  {g:"หน้าเว็บ", id:"profile", t:"โปรไฟล์และหัวเว็บ", kind:"obj", path:"meta", fields:[
@@ -173,9 +174,11 @@ const SECTIONS = [
 
  {id:"training", t:"หลักสูตรองค์กร", kind:"list", path:"training", search:true,
   title:x => `[${x.n}] ${x.t}`, blank:() => ({n:(Math.max(0,...SITE.training.map(t=>t.n))+1),
-    t:"หลักสูตรใหม่", d:"", org:"", type:"ltd", cat:"ai"}),
+    t:"หลักสูตรใหม่", d:"", org:"", type:"ltd", sector:"tech", cat:"ai"}),
   fields:[F.num("n","ลำดับ"), F.text("t","ชื่อหลักสูตร"), F.area("d","รายละเอียด"),
-          F.text("org","องค์กร"), F.sel("type","ประเภทองค์กร", typeOpts), F.sel("cat","หมวดเนื้อหา", catOpts)]},
+          F.text("org","องค์กร (เว้นว่างได้ถ้าไม่เปิดเผยชื่อลูกค้า)"),
+          F.sel("type","ประเภทองค์กร", typeOpts), F.sel("sector","กลุ่มอุตสาหกรรม", secOpts),
+          F.sel("cat","หมวดเนื้อหา", catOpts)]},
 
  {id:"books", t:"หนังสือ", kind:"list", path:"books",
   title:x => `${x.t} ${x.vol || ""}`, blank:() => ({t:"หนังสือใหม่", vol:"", year:"", price:"",
@@ -207,9 +210,10 @@ const SECTIONS = [
           F.text("y","ปี"), F.text("url","ลิงก์ใบรับรอง")]},
 
  {id:"orgs", t:"องค์กรที่ร่วมงาน", kind:"list", path:"orgs", search:true,
-  title:x => x.n, blank:() => ({n:"", type:"ltd"}),
+  title:x => x.n, blank:() => ({n:"", type:"ltd", sector:"tech"}),
   hint:"รายการนี้สร้างใหม่ทุกครั้งที่รัน tools/gen.py จากชื่อองค์กรในหลักสูตร — แก้ที่หลักสูตรจะยั่งยืนกว่า",
-  fields:[F.text("n","ชื่อองค์กร"), F.sel("type","ประเภท", typeOpts)]},
+  fields:[F.text("n","ชื่อองค์กร"), F.sel("type","ประเภทองค์กร", typeOpts),
+          F.sel("sector","กลุ่มอุตสาหกรรม (ใช้จัดกลุ่มบนหน้าเว็บ)", secOpts)]},
 
  {g:"ติดต่อ", id:"contacts", t:"ช่องทางติดต่อ", kind:"list", path:"contacts",
   title:x => `${x.k} · ${x.v}`, blank:() => ({k:"", v:"", url:""}),
@@ -219,8 +223,11 @@ const SECTIONS = [
   title:x => `${x.k} · ${x.n}`, blank:() => ({k:"", n:"", d:{th:"",en:"",zh:"",ja:""}, url:""}),
   fields:[F.text("k","ชื่อช่องทาง"), F.text("n","ชื่อที่แสดง"), F.i18na("d","คำอธิบาย"), F.text("url","ลิงก์")]},
 
- {g:"ตั้งค่า", id:"labels", t:"ชื่อกลุ่มองค์กรและหมวด", kind:"two",
-  a:{path:"orgTypes", t:"ประเภทองค์กร"}, b:{path:"cats", t:"หมวดเนื้อหา"}},
+ {g:"ตั้งค่า", id:"labels", t:"ชื่อกลุ่มและหมวด", kind:"two",
+  hint:"ลำดับของกลุ่มอุตสาหกรรมที่นี่ คือลำดับที่แสดงบนหน้าเว็บ",
+  a:{path:"sectors", t:"กลุ่มอุตสาหกรรม (จัดกลุ่มองค์กรบนหน้าเว็บ)"},
+  b:{path:"orgTypes", t:"ประเภทองค์กร (ใช้เป็นตัวกรอง)"},
+  c:{path:"cats", t:"หมวดเนื้อหาของหลักสูตร"}},
 
  {id:"repo", t:"ที่เก็บข้อมูล (GitHub)", kind:"obj", path:"admin.repo",
   hint:"ใช้ตอนเปิดหน้านี้จากเว็บจริง เพื่อบันทึกกลับขึ้น GitHub",
@@ -372,8 +379,10 @@ function render(){
       <div class="f"><textarea data-strings="1" rows="${Math.min(30, a.length + 2)}">${esc(a.join("\n"))}</textarea></div>`;
   }
   else if(sec.kind === "two"){
-    for(const side of ["a", "b"]){
-      const cfg = sec[side], a = getPath(cfg.path) || [];
+    for(const side of ["a", "b", "c"]){
+      const cfg = sec[side];
+      if(!cfg) continue;
+      const a = getPath(cfg.path) || [];
       html += `<h3 style="margin-top:.6rem">${esc(cfg.t)}</h3>` + a.map((o, i) =>
         `<details class="item"><summary><span class="no">${String(i + 1).padStart(2, "0")}</span>
           <span class="ttl">${esc(o.id)} · ${esc(o.label.th || "")}</span></summary>
