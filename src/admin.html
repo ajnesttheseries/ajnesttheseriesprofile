@@ -127,6 +127,27 @@ header h2{font-size:1.1rem;flex:1;min-width:140px}
 .count{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted)}
 .search{display:flex;gap:.5rem;align-items:center;background:var(--card);border:1px solid var(--line);padding:.45rem .7rem}
 .search input{flex:1;border:0;background:none;outline:none}
+#tokenModal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;
+  background:rgba(16,19,26,.55);padding:1rem}
+#tokenModal[hidden]{display:none}
+#tokenModal .sheet{width:min(560px,96vw);max-height:92vh;overflow:auto;background:var(--card);
+  border:1px solid var(--line);padding:1.5rem;display:grid;gap:.9rem}
+#tokenModal h2{font-size:1.15rem}
+#tokenModal p{margin:0;font-size:.88rem;color:var(--text-2)}
+.pickone{display:grid;gap:.6rem}
+.opt{display:grid;gap:.25rem;padding:.85rem .95rem;border:1px solid var(--line);text-decoration:none;
+  color:var(--text);transition:.15s}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt b{font-size:.95rem;color:var(--accent)}
+.opt span{font-size:.84rem;color:var(--text-2);line-height:1.5}
+.opt em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--muted)}
+.opt code{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--sunk);padding:.05rem .3rem}
+.pastelbl{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted)}
+#tokenInput{background:var(--sunk);border:1px solid var(--line);padding:.55rem .7rem;
+  font-family:"IBM Plex Mono",monospace}
+#tokenInput:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.sheetbtns{display:flex;gap:.5rem;justify-content:flex-end}
 @media (max-width:860px){
   #app.on{grid-template-columns:1fr}
   aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
@@ -174,6 +195,36 @@ header h2{font-size:1.1rem;flex:1;min-width:140px}
     </header>
     <div class="body" id="body"></div>
   </main>
+</div>
+
+<div id="tokenModal" hidden>
+  <div class="sheet">
+    <h2>ให้หน้านี้บันทึกขึ้น GitHub ได้</h2>
+    <p>ต้องมี token หนึ่งอัน เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ถูกส่งไปที่อื่น</p>
+
+    <div class="pickone">
+      <a class="opt" id="tokClassic" target="_blank" rel="noopener">
+        <b>วิธีง่าย · ตั้งค่าให้แล้ว</b>
+        <span>กดแล้วเลื่อนลงไปกด <i>Generate token</i> ได้เลย สิทธิ์ที่ต้องใช้ติ๊กไว้ให้แล้ว</span>
+        <em>ข้อแลกเปลี่ยน · token แบบนี้เข้าถึง repo ทุกอันในบัญชี</em>
+      </a>
+      <a class="opt" id="tokFine" target="_blank" rel="noopener">
+        <b>วิธีปลอดภัยกว่า · ตั้งเอง 2 จุด</b>
+        <span>1 · Repository access → Only select repositories → <code id="tokRepo"></code><br>
+              2 · Permissions → Contents → <code>Read and write</code></span>
+        <em>จำกัดสิทธิ์ไว้ที่ repo นี้อันเดียว</em>
+      </a>
+    </div>
+
+    <label class="pastelbl" for="tokenInput">วาง token ที่ได้มาตรงนี้</label>
+    <input type="password" id="tokenInput" autocomplete="off" spellcheck="false"
+           placeholder="ghp_… หรือ github_pat_…">
+    <p class="err" id="tokenErr"></p>
+    <div class="sheetbtns">
+      <button class="btn ghost" type="button" id="tokenCancel">ยกเลิก</button>
+      <button class="btn" type="button" id="tokenOk">บันทึก token</button>
+    </div>
+  </div>
 </div>
 
 <input type="file" id="picker" accept="image/*" style="display:none">

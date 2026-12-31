@@ -559,15 +559,9 @@ async function saveToGitHub(){
   let token = "";
   try{ token = localStorage.getItem("nest.ghtoken") || ""; }catch(e){}
   if(!token){
-    token = prompt(
-      "วาง GitHub fine-grained token\n\n" +
-      "ตอนสร้างต้องตั้งสองอย่างนี้ให้ถูก:\n" +
-      `1) Repository access → Only select repositories → ${cfg.owner}/${cfg.name}\n` +
-      '2) Permissions → Repository permissions → Contents → "Read and write"\n\n' +
-      "token เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ถูกส่งไปที่อื่น") || "";
+    token = await askForToken(cfg);
     if(!token) throw new Error("ยกเลิก");
-    try{ localStorage.setItem("nest.ghtoken", token.trim()); }catch(e){}
-    token = token.trim();
+    try{ localStorage.setItem("nest.ghtoken", token); }catch(e){}
   }
   const path = cfg.path || "content/site.json";
   const branch = cfg.branch || "main";
@@ -609,6 +603,38 @@ async function saveToGitHub(){
     throw new Error(`GitHub ตอบ ${r.status}${detail ? " · " + detail : ""}`);
   }
   return "บันทึกขึ้น GitHub แล้ว · เว็บจะอัปเดตภายใน 1–2 นาที";
+}
+
+/* GitHub's classic-token page takes the scope in the URL, so the step that
+   actually goes wrong - choosing the permission - can be made for the user.
+   The fine-grained page has no such parameter, hence the two routes. */
+function askForToken(cfg){
+  const repo = `${cfg.owner}/${cfg.name}`;
+  $("#tokRepo").textContent = repo;
+  $("#tokClassic").href = "https://github.com/settings/tokens/new?scopes=repo&description=" +
+    encodeURIComponent("Aj. NesT profile site - " + repo);
+  $("#tokFine").href = "https://github.com/settings/personal-access-tokens/new";
+  $("#tokenErr").textContent = "";
+  $("#tokenInput").value = "";
+  $("#tokenModal").hidden = false;
+  setTimeout(() => $("#tokenInput").focus(), 60);
+
+  return new Promise(resolve => {
+    const done = v => {
+      $("#tokenModal").hidden = true;
+      $("#tokenOk").onclick = $("#tokenCancel").onclick = null;
+      $("#tokenInput").onkeydown = null;
+      resolve(v);
+    };
+    const take = () => {
+      const v = $("#tokenInput").value.trim();
+      if(v.length < 20) return ($("#tokenErr").textContent = "ดูสั้นเกินกว่าจะเป็น token · ลองคัดลอกใหม่");
+      done(v);
+    };
+    $("#tokenOk").onclick = take;
+    $("#tokenCancel").onclick = () => done("");
+    $("#tokenInput").onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); take(); } };
+  });
 }
 
 async function saveToFile(){
